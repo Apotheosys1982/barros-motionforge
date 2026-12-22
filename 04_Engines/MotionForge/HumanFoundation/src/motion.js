@@ -89,7 +89,8 @@ export function evaluate(a,b=a,t=0,opt={}){
   const kneeBend=knee.clone().sub(hip).angleTo(ankle.clone().sub(knee))
   lower.multiply(rot(0,s*7*Math.sin(kneeBend)))
   add('Hip','Pelvis',hip,upper);add('Knee','Hip',knee,lower);add('Ankle','Knee',ankle,footQ)
-  appendFoot(s,side,add,footQ,ankle,at,rot,flex)
+  const load=a.board||b.board?0:smooth(clamp(-flex/12))*smooth(clamp((minimum+.012-ankle.y)/.010))*smooth(clamp((.025-air)/.025))
+  appendFoot(s,side,add,footQ,ankle,at,rot,flex,load)
   contacts.push({joint:side+'Ankle',goal,kind:a.board?'binding':goal.y<=minimum+.005?'plant':'target'})
   const lift=mix(a.clav,b.clav,t)
   const clav=at(nodes.Thorax.p,chest,s*.032,.127,.059)
@@ -185,6 +186,16 @@ export function evaluate(a,b=a,t=0,opt={}){
  for(const [key,n] of Object.entries(nodes)){
   if(!edits[key]||digitKey(key)||autoBone(key)||['Pelvis','Lumbar','Thorax','Clavicle','Cervical','Head'].includes(suffix(key)))continue
   const v=edits[key].map((x,i)=>clamp(x,-limits(key)[i],limits(key)[i]))
+  // The independent fifth hinge opens away from the fourth when raised.
+  // Base this coupling on differential extension, never on collective roll.
+  if(key.endsWith('FifthToeMTP')){
+   const side=key.startsWith('Left')?'Left':'Right',sign=side==='Left'?1:-1
+   const fourth=edits[side+'FourthToeMTP']||[0,0,0]
+   const spread=smooth(clamp((Math.min(0,fourth[0]||0)-v[0])/32))
+   const inward=Math.max(-1.5,Math.min(3,sign*(fourth[1]||0))-2.5)
+   // Limit the clearance response separately from the manual yaw input.
+   v[1]=sign*Math.min(15,Math.max(inward,sign*v[1])+15*spread)
+  }
   if(key.endsWith('Knee')||key.endsWith('Elbow')){
    const isK=key.endsWith('Knee'),u=n.p.clone().sub(nodes[n.parent].p).normalize(),d=down.clone().applyQuaternion(n.q)
    const axis=u.clone().cross(d),angle=u.angleTo(d)/rad

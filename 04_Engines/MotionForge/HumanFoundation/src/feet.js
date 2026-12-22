@@ -25,16 +25,41 @@ export function sole(q,flex){
  }
  return -low
 }
-export function appendFoot(s,side,add,footQ,ankle,at,rot,flex){
+// Each planted ray has its own target height and interphalangeal bend.
+// Solve the two projected components of the entire bent digit about its MTP.
+// All distances are metres. Tuning values are animation approximations.
+const ease=v=>{const t=Math.max(0,Math.min(1,v));return t*t*(3-2*t)}
+const padTargets=[.00045,.00015,.00045,.00065,.00020]
+function loadRay(n,p,base,l,r,load){
+ const lift=new V(0,1,0).applyQuaternion(base).y
+ const forward=new V(0,0,1).applyQuaternion(base).y
+ const weight=load*ease((lift-.65)/.31)*ease((.023+r-p.y)/.009)
+ if(!weight)return [0,0,0]
+ const curl=[2.2,3.6,4.1,5.2,6.2][n]*weight
+ const distal=l.length===3?-.55*curl:0
+ let y=0,z=0
+ for(let i=0;i<l.length;i++){
+  const a=(i===0?0:i===1?curl:curl+distal)*rad
+  y-=l[i]*Math.sin(a);z+=l[i]*Math.cos(a)
+ }
+ const A=lift*y+forward*z,B=lift*z-forward*y
+ const goal=A+weight*(r+padTargets[n]-p.y-A)
+ const angle=(Math.asin(Math.max(-1,Math.min(1,A/Math.hypot(A,B))))-
+              Math.asin(Math.max(-1,Math.min(1,goal/Math.hypot(A,B)))))/rad
+ return [Math.max(-6,Math.min(17,angle)),curl,distal]
+}
+export function appendFoot(s,side,add,footQ,ankle,at,rot,flex,load=0){
  const heel=add('Heel','Ankle',at(ankle,footQ,0,-.034,-.022),footQ)
  const mid=add('Midfoot','Ankle',at(ankle,footQ,0,-.032,.044),footQ)
  const front=add('Forefoot','Midfoot',at(mid,footQ,0,-.024,.074),footQ)
  // Preserve C03's virtual Toe pivot as a separate collective flexor.
  add('Toe','Ankle',at(ankle,footQ,0,-.044,.159),footQ)
- for(const [name,x,z,lengths,r] of toes){
+ for(const [n,[name,x,z,lengths,r]] of toes.entries()){
   let p=at(front,footQ,s*x,-.026+r,z-.118),parent='Forefoot'
   const q=footQ.clone().multiply(rot(flex))
+  const angles=loadRay(n,p,q,lengths,r,load)
   for(const [j,stage] of joints(name).entries()){
+   if(angles[j])q.multiply(rot(angles[j]))
    const id=name+stage
    add(id,parent,p,q);parent=id
    if(j<lengths.length)p=at(p,q,0,0,lengths[j])

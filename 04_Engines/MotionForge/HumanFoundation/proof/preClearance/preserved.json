@@ -1,0 +1,16 @@
+{
+  "src/page.html": "02b541fc79aab9e08fd91a7c7d8fcf5b53e6b6b471ba8ed6f39ce379fb0e39f0",
+  "src/poses.js": "7aa9f89b40fd96b79a8301c87c2f1a44e2ce51b31f14c0df9ed227bc3743da4f",
+  "src/runtime.js": "4f94346aadedab4c40af2ce74d0bba366fe8425cb0512b9535cf38aeaa3dd51e",
+  "src/export.js": "ddb6737cd99111076e9b6e2e77882c45f2d168862b3a8322336bd692ba754b27",
+  "src/ink.js": "ede1765421c225b0e01167356d80a012080b6d1d12e309bde02358e00874c5bc",
+  "src/sequences.js": "1b569897d31da554b9de3747544421ce36b9aa94d9c15c304af533a17b71e736",
+  "src/whole.js": "5882f8279b52e96cd76343484b1cf99e076b8fe0c0448421466b012e9f9ec914",
+  "src/digits.js": "0e8a8a0c50e1d9f41701fdbb130204b119394f3df2acc500d0813df53e4339d1",
+  "src/contact.js": "a45a658ca02c2490f543df5e8d0306bf05deebd0f68684c4f4694534fa973a63",
+  "src/style.css": "542ce79848cbf36e9317713cb89f329573a5fab0f8d7117db5093435bcf53e6d",
+  "src/feet.js": "a842fede9b17a2b63efcfff4fb47b1cfa5b9ec92711881eaaad2ff0af8ee2c5b",
+  "src/app.js": "c6e09d558cc4160b164228e8dfca6f83d440d7fc5db6ab9522fb3bb2f86ed756",
+  "Postures.json": "2f34e22446d1127bc16dd1d4dd3c614ad1191a352615724cbd0eedfbbbda32a3",
+  "HandProfiles.json": "9e97320918e2583a4b7f3c12698b6be97fe2f42aed1518cd43aca7827f35dd28"
+}

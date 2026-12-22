@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-22T19:28:28.018Z",
+  "at": "2026-12-22T21:48:29.308Z",
   "units": "m, degrees. Clearance below zero is a screening flag. Body capsules exclude connected parts. Plane test uses deformed vertices, board proxy has finite width. Temporal mesh samples at quarters. Support proximity within 12 mm. Slide measured between consecutive anchors with identical prescribed targets.",
   "mesh": [
-    166734,
-    333512,
+    166834,
+    333672,
     1
   ],
   "postures": {
@@ -150,8 +150,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -177,7 +177,7 @@
           "thumb": 0.093983829,
           "digitClearance": 0.002525663,
           "foot": 0,
-          "hallux": 23
+          "hallux": 23.423687991
         }
       ],
       "spine": [
@@ -193,8 +193,8 @@
       },
       "margin": 0.021211568,
       "loads": {
-        "Left": 0.276451874,
-        "Right": 0.723548126
+        "Left": 0.276555071,
+        "Right": 0.723444929
       },
       "warnings": [],
       "clearance": {
@@ -267,35 +267,35 @@
         },
         {
           "id": "RightHalluxTip",
-          "gap": 0.002233708,
-          "alignment": 1
+          "gap": 0.00175,
+          "alignment": 0.999519461
         },
         {
           "id": "RightSecondToeTip",
-          "gap": 0.001,
-          "alignment": 1
+          "gap": 0.00115,
+          "alignment": 0.99999998
         },
         {
           "id": "RightThirdToeTip",
-          "gap": 0.002153739,
-          "alignment": 1
+          "gap": 0.00136,
+          "alignment": 0.99979501
         },
         {
           "id": "RightFourthToeTip",
-          "gap": 0.004093041,
-          "alignment": 1
+          "gap": 0.00149,
+          "alignment": 0.997739344
         },
         {
           "id": "RightFifthToeTip",
-          "gap": 0.007599369,
-          "alignment": 1
+          "gap": 0.00099,
+          "alignment": 0.983367941
         }
       ],
       "target": 0,
       "locked": [],
       "geometry": {
         "low": 0,
-        "key": "LeftForefoot",
+        "key": "RightForefoot",
         "seat": 1,
         "wall": 1
       }
@@ -349,7 +349,7 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.216339499,
+        "low": 0.212900683,
         "key": "RightHalluxIP",
         "seat": 1,
         "wall": 1
@@ -498,8 +498,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -653,8 +653,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 0.000879798,
         "wall": 1
       }
@@ -881,8 +881,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -1030,8 +1030,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -1179,8 +1179,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -1328,8 +1328,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -1355,7 +1355,7 @@
           "thumb": 0.093983829,
           "digitClearance": 0.002525663,
           "foot": 0,
-          "hallux": 28
+          "hallux": 25.665304757
         }
       ],
       "spine": [
@@ -1369,10 +1369,10 @@
         "y": 0.689306208,
         "z": 0.132740971
       },
-      "margin": 0.016560394,
+      "margin": 0.024598072,
       "loads": {
-        "Left": 0.815188071,
-        "Right": 0.184811929
+        "Left": 0.771036565,
+        "Right": 0.228963435
       },
       "warnings": [],
       "clearance": {
@@ -1430,25 +1430,30 @@
         },
         {
           "id": "RightHalluxTip",
-          "gap": 0.011181126,
-          "alignment": 1
+          "gap": 0.008770878,
+          "alignment": 0.998754858
         },
         {
           "id": "RightSecondToeTip",
-          "gap": 0.009823868,
-          "alignment": 1
+          "gap": 0.007521861,
+          "alignment": 0.998946637
         },
         {
           "id": "RightThirdToeTip",
-          "gap": 0.01124763,
-          "alignment": 1
+          "gap": 0.008642588,
+          "alignment": 0.998418083
+        },
+        {
+          "id": "RightFourthToeTip",
+          "gap": 0.010444388,
+          "alignment": 0.99706687
         }
       ],
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "LeftForefoot",
+        "low": 1.4e-8,
+        "key": "LeftHeel",
         "seat": 1,
         "wall": 1
       }
@@ -1596,8 +1601,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -1745,8 +1750,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -1800,7 +1805,7 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.01408583,
+        "low": 0.012415797,
         "key": "RightSecondToeMTP",
         "seat": 1,
         "wall": 1
@@ -1855,8 +1860,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.168436095,
-        "key": "RightSecondToeDIP",
+        "low": 0.16426897,
+        "key": "RightHalluxIP",
         "seat": 1,
         "wall": 1
       }
@@ -1910,7 +1915,7 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.090504892,
+        "low": 0.088963434,
         "key": "RightSecondToeMTP",
         "seat": 1,
         "wall": 1
@@ -2059,8 +2064,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -2208,8 +2213,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -2357,8 +2362,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.000081029,
-        "key": "RightForefoot",
+        "low": 0.000450014,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -2506,8 +2511,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.000081027,
-        "key": "LeftForefoot",
+        "low": 0.000450014,
+        "key": "LeftHeel",
         "seat": 1,
         "wall": 1
       }
@@ -2655,8 +2660,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.000081027,
-        "key": "RightForefoot",
+        "low": 0.000450013,
+        "key": "LeftHeel",
         "seat": 1,
         "wall": 1
       }
@@ -2804,8 +2809,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.000081029,
-        "key": "RightForefoot",
+        "low": 0.000450014,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -2953,8 +2958,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.000081028,
-        "key": "LeftForefoot",
+        "low": 0.000450013,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -3102,8 +3107,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.000081029,
-        "key": "RightForefoot",
+        "low": 0.000450014,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -3251,8 +3256,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.000081029,
-        "key": "RightForefoot",
+        "low": 0.000450014,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -3400,8 +3405,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.000081021,
-        "key": "RightForefoot",
+        "low": 0.000450003,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -3552,7 +3557,7 @@
       ],
       "geometry": {
         "low": -2.9e-8,
-        "key": "LeftLittleDIP",
+        "key": "LeftThumbIP",
         "seat": 1,
         "wall": 1
       }
@@ -3702,8 +3707,8 @@
         true
       ],
       "geometry": {
-        "low": -2.9e-8,
-        "key": "RightLittleDIP",
+        "low": -3e-8,
+        "key": "RightIndexDIP",
         "seat": 1,
         "wall": 1
       }
@@ -4005,7 +4010,7 @@
       ],
       "geometry": {
         "low": -3e-8,
-        "key": "RightLittleDIP",
+        "key": "RightThumbIP",
         "seat": 1,
         "wall": 1
       }
@@ -4153,8 +4158,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.000081023,
-        "key": "RightForefoot",
+        "low": 0.000450006,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -4302,8 +4307,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.000081033,
-        "key": "RightForefoot",
+        "low": 0.000450016,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -4451,8 +4456,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.000081029,
-        "key": "RightForefoot",
+        "low": 0.000450014,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -4600,8 +4605,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0.000081029,
-        "key": "RightForefoot",
+        "low": 0.000450014,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -4749,8 +4754,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -4898,8 +4903,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -5047,8 +5052,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -5196,8 +5201,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -5299,8 +5304,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -5402,8 +5407,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -6268,8 +6273,8 @@
       "target": 0,
       "locked": [],
       "geometry": {
-        "low": 0,
-        "key": "RightForefoot",
+        "low": 1.4e-8,
+        "key": "RightHeel",
         "seat": 1,
         "wall": 1
       }
@@ -6285,7 +6290,7 @@
           "thumb": 0.089318287,
           "digitClearance": 0.00336121,
           "foot": 0,
-          "hallux": 53
+          "hallux": 53.139639188
         },
         {
           "knee": 22.863615481,
@@ -6295,7 +6300,7 @@
           "thumb": 0.089318287,
           "digitClearance": 0.00336121,
           "foot": 0,
-          "hallux": 53
+          "hallux": 53.139639188
         }
       ],
       "spine": [
@@ -6309,7 +6314,7 @@
         "y": 0.443022252,
         "z": 0.117863989
       },
-      "margin": 0.188807774,
+      "margin": 0.195266933,
       "loads": {
         "Left": 0.5,
         "Right": 0.5
@@ -6325,23 +6330,28 @@
       "sites": [
         {
           "id": "LeftHalluxTip",
-          "gap": 0.002501352,
-          "alignment": 1
+          "gap": 0.00175,
+          "alignment": 0.999353506
         },
         {
           "id": "LeftSecondToeTip",
-          "gap": 0.001,
-          "alignment": 1
+          "gap": 0.00115,
+          "alignment": 0.99999998
         },
         {
           "id": "LeftThirdToeTip",
-          "gap": 0.003664273,
-          "alignment": 1
+          "gap": 0.00136,
+          "alignment": 0.99862632
         },
         {
           "id": "LeftFourthToeTip",
-          "gap": 0.00786618,
-          "alignment": 1
+          "gap": 0.00149,
+          "alignment": 0.987589963
+        },
+        {
+          "id": "LeftFifthToeTip",
+          "gap": 0.002715189,
+          "alignment": 0.941040796
         },
         {
           "id": "LeftPalm",
@@ -6350,23 +6360,28 @@
         },
         {
           "id": "RightHalluxTip",
-          "gap": 0.002501352,
-          "alignment": 1
+          "gap": 0.00175,
+          "alignment": 0.999353506
         },
         {
           "id": "RightSecondToeTip",
-          "gap": 0.001,
-          "alignment": 1
+          "gap": 0.00115,
+          "alignment": 0.99999998
         },
         {
           "id": "RightThirdToeTip",
-          "gap": 0.003664273,
-          "alignment": 1
+          "gap": 0.00136,
+          "alignment": 0.99862632
         },
         {
           "id": "RightFourthToeTip",
-          "gap": 0.00786618,
-          "alignment": 1
+          "gap": 0.00149,
+          "alignment": 0.987589963
+        },
+        {
+          "id": "RightFifthToeTip",
+          "gap": 0.002715189,
+          "alignment": 0.941040796
         },
         {
           "id": "RightPalm",
@@ -6697,15 +6712,25 @@
               "alignment": 1
             },
             {
+              "id": "RightHalluxTip",
+              "gap": 0.011939218,
+              "alignment": 0.999882155
+            },
+            {
               "id": "RightSecondToeTip",
-              "gap": 0.011458368,
-              "alignment": 1
+              "gap": 0.01072218,
+              "alignment": 0.999892887
+            },
+            {
+              "id": "RightThirdToeTip",
+              "gap": 0.0118111,
+              "alignment": 0.999851087
             }
           ],
-          "margin": -0.016660023,
+          "margin": -0.005327678,
           "loads": {
-            "Left": 0.711603471,
-            "Right": 0.288396529
+            "Left": 0.448959348,
+            "Right": 0.551040652
           }
         },
         {
@@ -7376,8 +7401,8 @@
         "bend": 0.000001479
       },
       "where": [
-        0,
-        "RightForefoot"
+        90,
+        "RightFifthToeDIP"
       ],
       "pair": [
         420,
@@ -7829,28 +7854,28 @@
             },
             {
               "id": "LeftHalluxTip",
-              "gap": 0.001775368,
-              "alignment": 1
+              "gap": 0.00169132,
+              "alignment": 0.999758735
             },
             {
               "id": "LeftSecondToeTip",
-              "gap": 0.001,
-              "alignment": 1
+              "gap": 0.001051015,
+              "alignment": 0.999998177
             },
             {
               "id": "LeftThirdToeTip",
-              "gap": 0.001444618,
-              "alignment": 1
+              "gap": 0.001273315,
+              "alignment": 0.999977224
             },
             {
               "id": "LeftFourthToeTip",
-              "gap": 0.002253493,
-              "alignment": 1
+              "gap": 0.001443941,
+              "alignment": 0.999709756
             },
             {
               "id": "LeftFifthToeTip",
-              "gap": 0.003773923,
-              "alignment": 1
+              "gap": 0.001084665,
+              "alignment": 0.997058301
             },
             {
               "id": "RightPadA",
@@ -7869,28 +7894,28 @@
             },
             {
               "id": "RightHalluxTip",
-              "gap": 0.001775368,
-              "alignment": 1
+              "gap": 0.00169132,
+              "alignment": 0.999758735
             },
             {
               "id": "RightSecondToeTip",
-              "gap": 0.001,
-              "alignment": 1
+              "gap": 0.001051015,
+              "alignment": 0.999998177
             },
             {
               "id": "RightThirdToeTip",
-              "gap": 0.001444618,
-              "alignment": 1
+              "gap": 0.001273315,
+              "alignment": 0.999977224
             },
             {
               "id": "RightFourthToeTip",
-              "gap": 0.002253493,
-              "alignment": 1
+              "gap": 0.001443941,
+              "alignment": 0.999709756
             },
             {
               "id": "RightFifthToeTip",
-              "gap": 0.003773923,
-              "alignment": 1
+              "gap": 0.001084665,
+              "alignment": 0.997058301
             }
           ],
           "margin": -0.074683278,
@@ -8125,8 +8150,8 @@
         "bend": 0.000001479
       },
       "where": [
-        0,
-        "RightForefoot"
+        195,
+        "RightFifthToeMTP"
       ],
       "pair": [
         0,
@@ -8151,7 +8176,7 @@
         "Crouching",
         "Neutral Standing"
       ],
-      "rotation": 4.105907796,
+      "rotation": 4.645953093,
       "delta": 0.024956127,
       "drift": 0,
       "contactPairs": 240,
@@ -8366,13 +8391,13 @@
           "sites": [
             {
               "id": "LeftHalluxTip",
-              "gap": 0.00013,
-              "alignment": 0.913545458
+              "gap": 0.000261518,
+              "alignment": 0.913358285
             },
             {
               "id": "LeftSecondToeTip",
-              "gap": 0.000574842,
-              "alignment": 0.913545458
+              "gap": 0.000502913,
+              "alignment": 0.912656322
             },
             {
               "id": "LeftThirdToeTip",
@@ -8381,13 +8406,13 @@
             },
             {
               "id": "RightHalluxTip",
-              "gap": 0.00013,
-              "alignment": 0.913545458
+              "gap": 0.000261518,
+              "alignment": 0.913358285
             },
             {
               "id": "RightSecondToeTip",
-              "gap": 0.000574842,
-              "alignment": 0.913545458
+              "gap": 0.000502913,
+              "alignment": 0.912656322
             },
             {
               "id": "RightThirdToeTip",
@@ -8395,7 +8420,7 @@
               "alignment": 0.913545458
             }
           ],
-          "margin": -0.357823734,
+          "margin": -0.357765601,
           "loads": {
             "Left": 0.5,
             "Right": 0.5
@@ -8486,23 +8511,28 @@
           "sites": [
             {
               "id": "LeftHalluxTip",
-              "gap": 0.002501352,
-              "alignment": 1
+              "gap": 0.00175,
+              "alignment": 0.999353506
             },
             {
               "id": "LeftSecondToeTip",
-              "gap": 0.001,
-              "alignment": 1
+              "gap": 0.00115,
+              "alignment": 0.99999998
             },
             {
               "id": "LeftThirdToeTip",
-              "gap": 0.003664273,
-              "alignment": 1
+              "gap": 0.00136,
+              "alignment": 0.99862632
             },
             {
               "id": "LeftFourthToeTip",
-              "gap": 0.00786618,
-              "alignment": 1
+              "gap": 0.00149,
+              "alignment": 0.987589963
+            },
+            {
+              "id": "LeftFifthToeTip",
+              "gap": 0.002715189,
+              "alignment": 0.941040796
             },
             {
               "id": "LeftPalm",
@@ -8511,23 +8541,28 @@
             },
             {
               "id": "RightHalluxTip",
-              "gap": 0.002501352,
-              "alignment": 1
+              "gap": 0.00175,
+              "alignment": 0.999353506
             },
             {
               "id": "RightSecondToeTip",
-              "gap": 0.001,
-              "alignment": 1
+              "gap": 0.00115,
+              "alignment": 0.99999998
             },
             {
               "id": "RightThirdToeTip",
-              "gap": 0.003664273,
-              "alignment": 1
+              "gap": 0.00136,
+              "alignment": 0.99862632
             },
             {
               "id": "RightFourthToeTip",
-              "gap": 0.00786618,
-              "alignment": 1
+              "gap": 0.00149,
+              "alignment": 0.987589963
+            },
+            {
+              "id": "RightFifthToeTip",
+              "gap": 0.002715189,
+              "alignment": 0.941040796
             },
             {
               "id": "RightPalm",
@@ -8535,7 +8570,7 @@
               "alignment": 1
             }
           ],
-          "margin": 0.188807774,
+          "margin": 0.195266933,
           "loads": {
             "Left": 0.5,
             "Right": 0.5
@@ -8626,13 +8661,13 @@
           "sites": [
             {
               "id": "LeftHalluxTip",
-              "gap": 0.00013,
-              "alignment": 0.913545458
+              "gap": 0.000261518,
+              "alignment": 0.913358285
             },
             {
               "id": "LeftSecondToeTip",
-              "gap": 0.000574842,
-              "alignment": 0.913545458
+              "gap": 0.000502913,
+              "alignment": 0.912656322
             },
             {
               "id": "LeftThirdToeTip",
@@ -8641,13 +8676,13 @@
             },
             {
               "id": "RightHalluxTip",
-              "gap": 0.00013,
-              "alignment": 0.913545458
+              "gap": 0.000261518,
+              "alignment": 0.913358285
             },
             {
               "id": "RightSecondToeTip",
-              "gap": 0.000574842,
-              "alignment": 0.913545458
+              "gap": 0.000502913,
+              "alignment": 0.912656322
             },
             {
               "id": "RightThirdToeTip",
@@ -8655,7 +8690,7 @@
               "alignment": 0.913545458
             }
           ],
-          "margin": -0.357823734,
+          "margin": -0.357765601,
           "loads": {
             "Left": 0.5,
             "Right": 0.5
@@ -8869,8 +8904,8 @@
         "bend": 72.408109544
       },
       "where": [
-        0,
-        "RightForefoot"
+        75,
+        "RightFifthToeDIP"
       ],
       "pair": [
         240,
@@ -10213,7 +10248,7 @@
         "bend": 45.230798205
       },
       "where": [
-        480,
+        450,
         "LeftThumbIP"
       ],
       "pair": [
@@ -11376,8 +11411,8 @@
         "bend": 60.51405815
       },
       "where": [
-        0,
-        "RightForefoot"
+        360,
+        "RightLittleDIP"
       ],
       "pair": [
         0,
@@ -11401,7 +11436,7 @@
       "stretch": 0,
       "warningFrames": 0,
       "meshSamples": 17,
-      "minimum": 0,
+      "minimum": 1.4e-8,
       "clearance": 0.046722752,
       "active": [
         {
@@ -11913,7 +11948,7 @@
       },
       "where": [
         0,
-        "RightForefoot"
+        "RightHeel"
       ],
       "pair": [
         240,
@@ -11934,7 +11969,7 @@
       "stretch": 0,
       "warningFrames": 0,
       "meshSamples": 5,
-      "minimum": 0,
+      "minimum": 1.4e-8,
       "clearance": 0.062,
       "active": [
         {
@@ -12166,7 +12201,7 @@
       },
       "where": [
         0,
-        "RightForefoot"
+        "RightHeel"
       ],
       "pair": [
         0,
@@ -12331,7 +12366,7 @@
       "stretch": 0,
       "warningFrames": 0,
       "meshSamples": 13,
-      "minimum": -3e-8,
+      "minimum": -3.1e-8,
       "clearance": 0.05284884,
       "active": [
         {
@@ -13647,7 +13682,7 @@
         "Pelvis"
       ],
       "where": [
-        480,
+        435,
         "RightThumbIP"
       ]
     },
@@ -14991,8 +15026,8 @@
         "LeftHip"
       ],
       "where": [
-        450,
-        "LeftThumbIP"
+        420,
+        "LeftLittleDIP"
       ]
     },
     "Stalefish": {
@@ -16335,7 +16370,7 @@
         "Pelvis"
       ],
       "where": [
-        435,
+        420,
         "RightThumbIP"
       ]
     }
@@ -16343,115 +16378,115 @@
   "toeChecks": {
     "LeftHalluxMTP": {
       "delta": 0.017825141,
-      "skin": 0.021161334
+      "skin": 0.022120489
     },
     "LeftHalluxIP": {
       "delta": 0.00759219,
-      "skin": 0.010929195
+      "skin": 0.011892244
     },
     "LeftSecondToeMTP": {
       "delta": 0.016834856,
-      "skin": 0.019310407
+      "skin": 0.020170336
     },
     "LeftSecondToePIP": {
       "delta": 0.008912571,
-      "skin": 0.011388124
+      "skin": 0.012248069
     },
     "LeftSecondToeDIP": {
       "delta": 0.003961143,
-      "skin": 0.006436696
+      "skin": 0.007296672
     },
     "LeftThirdToeMTP": {
       "delta": 0.015514475,
-      "skin": 0.017675978
+      "skin": 0.018581541
     },
     "LeftThirdToePIP": {
       "delta": 0.00825238,
-      "skin": 0.010415011
+      "skin": 0.011332236
     },
     "LeftThirdToeDIP": {
       "delta": 0.003631047,
-      "skin": 0.005795868
+      "skin": 0.006733411
     },
     "LeftFourthToeMTP": {
       "delta": 0.013863999,
-      "skin": 0.015767462
+      "skin": 0.016627187
     },
     "LeftFourthToePIP": {
       "delta": 0.007262095,
-      "skin": 0.00916896
+      "skin": 0.010033888
     },
     "LeftFourthToeDIP": {
       "delta": 0.003300952,
-      "skin": 0.005213996
+      "skin": 0.006086872
     },
     "LeftFifthToeMTP": {
-      "delta": 0.01237857,
-      "skin": 0.01421337
+      "delta": 0.013796763,
+      "skin": 0.016763701
     },
     "LeftFifthToePIP": {
       "delta": 0.006601904,
-      "skin": 0.008439244
+      "skin": 0.009280327
     },
     "LeftFifthToeDIP": {
       "delta": 0.002970857,
-      "skin": 0.004812918
+      "skin": 0.005661425
     },
     "RightHalluxMTP": {
       "delta": 0.017825141,
-      "skin": 0.021161334
+      "skin": 0.022120489
     },
     "RightHalluxIP": {
       "delta": 0.00759219,
-      "skin": 0.010929195
+      "skin": 0.011892244
     },
     "RightSecondToeMTP": {
       "delta": 0.016834856,
-      "skin": 0.019310407
+      "skin": 0.020170336
     },
     "RightSecondToePIP": {
       "delta": 0.008912571,
-      "skin": 0.011388124
+      "skin": 0.012248069
     },
     "RightSecondToeDIP": {
       "delta": 0.003961143,
-      "skin": 0.006436696
+      "skin": 0.007296672
     },
     "RightThirdToeMTP": {
       "delta": 0.015514475,
-      "skin": 0.017675978
+      "skin": 0.018581541
     },
     "RightThirdToePIP": {
       "delta": 0.00825238,
-      "skin": 0.010415011
+      "skin": 0.011332236
     },
     "RightThirdToeDIP": {
       "delta": 0.003631047,
-      "skin": 0.005795868
+      "skin": 0.006733411
     },
     "RightFourthToeMTP": {
       "delta": 0.013863999,
-      "skin": 0.015767462
+      "skin": 0.016627187
     },
     "RightFourthToePIP": {
       "delta": 0.007262095,
-      "skin": 0.00916896
+      "skin": 0.010033888
     },
     "RightFourthToeDIP": {
       "delta": 0.003300952,
-      "skin": 0.005213996
+      "skin": 0.006086872
     },
     "RightFifthToeMTP": {
-      "delta": 0.01237857,
-      "skin": 0.01421337
+      "delta": 0.013796763,
+      "skin": 0.016763701
     },
     "RightFifthToePIP": {
       "delta": 0.006601904,
-      "skin": 0.008439244
+      "skin": 0.009280327
     },
     "RightFifthToeDIP": {
       "delta": 0.002970857,
-      "skin": 0.004812918
+      "skin": 0.005661425
     }
   },
   "soleGuard": [

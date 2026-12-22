@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T19:07:16.037Z",
+  "at": "2026-12-22T21:48:17.279Z",
   "library": {
     "General.NeutralStanding": {
       "lengthError": 0,
@@ -635,11 +635,11 @@
       "maxConstraintError": 1.3877787807814457e-16,
       "maxKnee": 93.13711917154622,
       "maxElbow": 75.00000000000001,
-      "angle": 2.0541642921784766,
+      "angle": 2.381387357831797,
       "where": [
-        "LeftThumbCMC",
-        54,
-        "Hover"
+        "LeftFifthToePIP",
+        257,
+        "Plank"
       ],
       "delta": 0.005946187097407829,
       "at": [
@@ -1221,7 +1221,7 @@
     {
       "joint": "LeftFifthToeMTP",
       "angle": -30,
-      "lengthError": 2.6020852139652106e-17,
+      "lengthError": 1.0408340855860843e-17,
       "maxConstraintError": 4.163336342344337e-17,
       "maxContactError": 4.163336342344337e-17,
       "maxKnee": 8.778277658263866,
@@ -2157,7 +2157,7 @@
     {
       "joint": "RightFifthToeMTP",
       "angle": -30,
-      "lengthError": 2.6020852139652106e-17,
+      "lengthError": 1.0408340855860843e-17,
       "maxConstraintError": 4.163336342344337e-17,
       "maxContactError": 4.163336342344337e-17,
       "maxKnee": 8.778277658263866,

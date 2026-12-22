@@ -1,0 +1,166 @@
+{
+  "Right": [
+    {
+      "degree": 8,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        4.919857565372877
+      ]
+    },
+    {
+      "degree": 16,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        10.828695899856593
+      ]
+    },
+    {
+      "degree": 24,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        16.732597870600006
+      ]
+    },
+    {
+      "degree": 32,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        21.271771370924917
+      ]
+    },
+    {
+      "degree": 24,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        16.732597870600006
+      ]
+    },
+    {
+      "degree": 16,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        10.828695899856593
+      ]
+    },
+    {
+      "degree": 8,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        4.919857565372877
+      ]
+    },
+    {
+      "degree": 0,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "Left": [
+    {
+      "degree": 8,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        4.919857565372877
+      ]
+    },
+    {
+      "degree": 16,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        10.828695899856593
+      ]
+    },
+    {
+      "degree": 24,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        16.732597870600006
+      ]
+    },
+    {
+      "degree": 32,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        21.271771370924917
+      ]
+    },
+    {
+      "degree": 24,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        16.732597870600006
+      ]
+    },
+    {
+      "degree": 16,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        10.828695899856593
+      ]
+    },
+    {
+      "degree": 8,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        4.919857565372877
+      ]
+    },
+    {
+      "degree": 0,
+      "maxDistalSurfaceDeltaMm": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ]
+}

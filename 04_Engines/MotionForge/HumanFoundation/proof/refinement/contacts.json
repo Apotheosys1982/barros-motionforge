@@ -3,219 +3,219 @@
   "out": {
     "Neutral Standing Left": {
       "Heel": 0,
-      "Forefoot": 0.02,
-      "Hallux": 0.517,
-      "SecondToe": 0.589,
-      "ThirdToe": 0.594,
-      "FourthToe": 0.623,
-      "FifthToe": 0.676
+      "Forefoot": 0.014,
+      "Hallux": 0.229,
+      "SecondToe": 0.252,
+      "ThirdToe": 0.222,
+      "FourthToe": 0.298,
+      "FifthToe": 0.379
     },
     "Walking Left": {
       "Heel": 0,
-      "Forefoot": 0.02,
-      "Hallux": 0.517,
-      "SecondToe": 0.589,
-      "ThirdToe": 0.594,
-      "FourthToe": 0.623,
-      "FifthToe": 0.676
+      "Forefoot": 0.014,
+      "Hallux": 0.229,
+      "SecondToe": 0.252,
+      "ThirdToe": 0.222,
+      "FourthToe": 0.298,
+      "FifthToe": 0.379
     },
     "Warrior Three Left": {
-      "Heel": 981.192,
-      "Forefoot": 938.772,
-      "Hallux": 935.42,
-      "SecondToe": 937.027,
-      "ThirdToe": 941.586,
-      "FourthToe": 947.272,
-      "FifthToe": 955.222
+      "Heel": 979.812,
+      "Forefoot": 937.774,
+      "Hallux": 930.984,
+      "SecondToe": 936.584,
+      "ThirdToe": 942.188,
+      "FourthToe": 947.359,
+      "FifthToe": 953.998
     },
     "Push off Left": {
-      "Heel": 25.142,
-      "Forefoot": 0.111,
+      "Heel": 24.995,
+      "Forefoot": 0.077,
       "Hallux": 0,
       "SecondToe": 0,
-      "ThirdToe": 0.128,
-      "FourthToe": 1.036,
-      "FifthToe": 2.66
+      "ThirdToe": 0,
+      "FourthToe": 0,
+      "FifthToe": 0
     },
     "Takeoff Left": {
-      "Heel": 75.75,
-      "Forefoot": 15.947,
-      "Hallux": 14.392,
-      "SecondToe": 13.478,
-      "ThirdToe": 14.835,
-      "FourthToe": 17.042,
-      "FifthToe": 20.946
+      "Heel": 75.773,
+      "Forefoot": 15.929,
+      "Hallux": 14.105,
+      "SecondToe": 13.141,
+      "ThirdToe": 14.463,
+      "FourthToe": 16.718,
+      "FifthToe": 20.649
     },
     "Landing Compression Left": {
       "Heel": 0,
-      "Forefoot": 0.02,
-      "Hallux": 0.517,
-      "SecondToe": 0.589,
-      "ThirdToe": 0.594,
-      "FourthToe": 0.623,
-      "FifthToe": 0.676
+      "Forefoot": 0.014,
+      "Hallux": 0.229,
+      "SecondToe": 0.252,
+      "ThirdToe": 0.222,
+      "FourthToe": 0.298,
+      "FifthToe": 0.379
     },
     "Heel Side Carve Left": {
       "Heel": 0.45,
-      "Forefoot": 0.47,
+      "Forefoot": 0.464,
       "Hallux": null,
       "SecondToe": null,
-      "ThirdToe": 1.9,
-      "FourthToe": 1.154,
-      "FifthToe": 1.126
+      "ThirdToe": 1.991,
+      "FourthToe": 1.014,
+      "FifthToe": 0.829
     },
     "Toe Side Carve Left": {
       "Heel": 0.45,
-      "Forefoot": 0.47,
+      "Forefoot": 0.464,
       "Hallux": null,
       "SecondToe": null,
-      "ThirdToe": 1.9,
-      "FourthToe": 1.154,
-      "FifthToe": 1.126
+      "ThirdToe": 1.991,
+      "FourthToe": 1.014,
+      "FifthToe": 0.829
     },
     "Weddle Left": {
       "Heel": 0.45,
-      "Forefoot": 0.47,
+      "Forefoot": 0.464,
       "Hallux": null,
       "SecondToe": null,
-      "ThirdToe": 1.9,
-      "FourthToe": 1.154,
-      "FifthToe": 1.126
+      "ThirdToe": 1.991,
+      "FourthToe": 1.014,
+      "FifthToe": 0.829
     },
     "Indy Left": {
       "Heel": 0.45,
-      "Forefoot": 0.47,
+      "Forefoot": 0.464,
       "Hallux": null,
       "SecondToe": null,
-      "ThirdToe": 1.9,
-      "FourthToe": 1.154,
-      "FifthToe": 1.126
+      "ThirdToe": 1.991,
+      "FourthToe": 1.014,
+      "FifthToe": 0.829
     },
     "Melon Left": {
       "Heel": 0.45,
-      "Forefoot": 0.47,
+      "Forefoot": 0.464,
       "Hallux": null,
       "SecondToe": null,
-      "ThirdToe": 1.9,
-      "FourthToe": 1.154,
-      "FifthToe": 1.126
+      "ThirdToe": 1.991,
+      "FourthToe": 1.014,
+      "FifthToe": 0.829
     },
     "Stalefish Left": {
       "Heel": 0.45,
-      "Forefoot": 0.47,
+      "Forefoot": 0.464,
       "Hallux": null,
       "SecondToe": null,
-      "ThirdToe": 1.9,
-      "FourthToe": 1.154,
-      "FifthToe": 1.126
+      "ThirdToe": 1.991,
+      "FourthToe": 1.014,
+      "FifthToe": 0.829
     },
     "Neutral Standing Right": {
       "Heel": 0,
-      "Forefoot": 0.02,
-      "Hallux": 0.517,
-      "SecondToe": 0.589,
-      "ThirdToe": 0.594,
-      "FourthToe": 0.623,
-      "FifthToe": 0.676
+      "Forefoot": 0.014,
+      "Hallux": 0.229,
+      "SecondToe": 0.252,
+      "ThirdToe": 0.222,
+      "FourthToe": 0.298,
+      "FifthToe": 0.379
     },
     "Walking Right": {
-      "Heel": 57.117,
-      "Forefoot": 1.831,
-      "Hallux": 0.45,
+      "Heel": 57.143,
+      "Forefoot": 1.813,
+      "Hallux": 0,
       "SecondToe": 0,
-      "ThirdToe": 0.838,
-      "FourthToe": 2.876,
-      "FifthToe": 6.485
+      "ThirdToe": 0,
+      "FourthToe": 0,
+      "FifthToe": 0
     },
     "Warrior Three Right": {
       "Heel": 0,
-      "Forefoot": 0.02,
-      "Hallux": 0.517,
-      "SecondToe": 0.589,
-      "ThirdToe": 0.594,
-      "FourthToe": 0.623,
-      "FifthToe": 0.676
+      "Forefoot": 0.014,
+      "Hallux": 0.229,
+      "SecondToe": 0.252,
+      "ThirdToe": 0.222,
+      "FourthToe": 0.298,
+      "FifthToe": 0.379
     },
     "Push off Right": {
-      "Heel": 25.142,
-      "Forefoot": 0.111,
+      "Heel": 24.995,
+      "Forefoot": 0.077,
       "Hallux": 0,
       "SecondToe": 0,
-      "ThirdToe": 0.128,
-      "FourthToe": 1.036,
-      "FifthToe": 2.66
+      "ThirdToe": 0,
+      "FourthToe": 0,
+      "FifthToe": 0
     },
     "Takeoff Right": {
-      "Heel": 75.75,
-      "Forefoot": 15.947,
-      "Hallux": 14.392,
-      "SecondToe": 13.478,
-      "ThirdToe": 14.835,
-      "FourthToe": 17.042,
-      "FifthToe": 20.946
+      "Heel": 75.773,
+      "Forefoot": 15.929,
+      "Hallux": 14.105,
+      "SecondToe": 13.141,
+      "ThirdToe": 14.463,
+      "FourthToe": 16.718,
+      "FifthToe": 20.649
     },
     "Landing Compression Right": {
       "Heel": 0,
-      "Forefoot": 0.02,
-      "Hallux": 0.517,
-      "SecondToe": 0.589,
-      "ThirdToe": 0.594,
-      "FourthToe": 0.623,
-      "FifthToe": 0.676
+      "Forefoot": 0.014,
+      "Hallux": 0.229,
+      "SecondToe": 0.252,
+      "ThirdToe": 0.222,
+      "FourthToe": 0.298,
+      "FifthToe": 0.379
     },
     "Heel Side Carve Right": {
       "Heel": 0.45,
-      "Forefoot": 0.47,
+      "Forefoot": 0.464,
       "Hallux": null,
       "SecondToe": null,
       "ThirdToe": null,
-      "FourthToe": 1.473,
-      "FifthToe": 1.126
+      "FourthToe": 1.386,
+      "FifthToe": 0.829
     },
     "Toe Side Carve Right": {
       "Heel": 0.45,
-      "Forefoot": 0.47,
+      "Forefoot": 0.464,
       "Hallux": null,
       "SecondToe": null,
       "ThirdToe": null,
-      "FourthToe": 1.473,
-      "FifthToe": 1.126
+      "FourthToe": 1.386,
+      "FifthToe": 0.829
     },
     "Weddle Right": {
       "Heel": 0.45,
-      "Forefoot": 0.47,
+      "Forefoot": 0.464,
       "Hallux": null,
       "SecondToe": null,
       "ThirdToe": null,
-      "FourthToe": 1.473,
-      "FifthToe": 1.126
+      "FourthToe": 1.386,
+      "FifthToe": 0.829
     },
     "Indy Right": {
       "Heel": 0.45,
-      "Forefoot": 0.47,
+      "Forefoot": 0.464,
       "Hallux": null,
       "SecondToe": null,
       "ThirdToe": null,
-      "FourthToe": 1.473,
-      "FifthToe": 1.126
+      "FourthToe": 1.386,
+      "FifthToe": 0.829
     },
     "Melon Right": {
       "Heel": 0.45,
-      "Forefoot": 0.47,
+      "Forefoot": 0.464,
       "Hallux": null,
       "SecondToe": null,
       "ThirdToe": null,
-      "FourthToe": 1.473,
-      "FifthToe": 1.126
+      "FourthToe": 1.386,
+      "FifthToe": 0.829
     },
     "Stalefish Right": {
       "Heel": 0.45,
-      "Forefoot": 0.47,
+      "Forefoot": 0.464,
       "Hallux": null,
       "SecondToe": null,
       "ThirdToe": null,
-      "FourthToe": 1.473,
-      "FifthToe": 1.126
+      "FourthToe": 1.386,
+      "FifthToe": 0.829
     }
   }
 }

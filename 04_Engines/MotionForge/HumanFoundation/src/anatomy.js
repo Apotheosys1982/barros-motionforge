@@ -297,8 +297,7 @@ export function body(){
   weights.sort((a,b)=>b[1]-a[1]).forEach(([k,v],j)=>{ids[4*i+j]=keys.indexOf(side+k);wt[4*i+j]=v})
  }
  // Bind the compressible outer pads to the same branches as the toes.
- const fifth=[],fifthRoot=[]
- const outerPads={Left:[],Right:[]}
+ const toePads={Left:[],Right:[]}
  // Independent toe skin. Separate the surface branches distal to the metatarsal pad.
  for(let i=0;i<count;i++){
   if(smooth[3*i+1]>.069||smooth[3*i+2]<.093)continue
@@ -307,28 +306,11 @@ export function body(){
   const local=smooth[3*i]-rest.nodes[side+'Ankle'].p.x
   const {index,shift}=toeSection(sign*local*1000,smooth[3*i+2]*1000)
   smooth[3*i]+=sign*shift*.001
-  // Isolate the pinky on its side of the fourth cleft. Units here are mm.
-  if(index===4){
-   const x=sign*(smooth[3*i]-rest.nodes[side+'Ankle'].p.x)*1000
-   const y=smooth[3*i+1]*1000, z=smooth[3*i+2]*1000
-   if(x>40 && z>109 && y<34){
-    const fade=ease(z-117,8)*ease(28-y,6)*ease(x-42,2)
-    const outer=ease(x-45,5)
-    const root=outer*fade*ease(142-z,13)
-    if(root)fifthRoot.push([i,root])
-    const joint=Math.exp(-(((z-145)/5.8)**2))
-    const tip=ease(z-157,11)
-    const trim=2.95*Math.exp(-(((z-125)/16)**2))+.4*ease(z-135,12)-.24*joint
-    const dx=-outer*trim-.33*tip
-    const dy=ease(y-9,7)*(.76*joint+1.32*tip)
-    fifth.push([i,V(sign*dx,dy,-1.93*tip).multiplyScalar(fade*.001)])
-   }
-  }
   const [name,,z,l]=toes[index]
   const t=smooth[3*i+2]-z
-  if(index>=2&&t>0&&smooth[3*i+1]<.037){
+  if(t>0&&smooth[3*i+1]<.037){
    const fade=ease(t-.011,.011)*ease(.026-smooth[3*i+1],.011)
-   if(fade)outerPads[side].push([3*i,fade])
+   if(fade)toePads[side].push([3*i,fade,index])
   }
   // Round the convex transition on the extended upper surface. Keep
   // the plantar weight window short so that the underside can remain planted.
@@ -383,7 +365,12 @@ export function body(){
  const cuffs={LeftWrist:[],RightWrist:[]}
  for(let i=0;i<count;i++){
   if(smooth[3*i+1]<.075&&smooth[3*i+2]>.084&&smooth[3*i+2]<.167){
-   const u=ease(smooth[3*i+2]-.104,.020)*ease(.165-smooth[3*i+2],.014)
+   const side=smooth[3*i]>0?'Left':'Right'
+   const z=smooth[3*i+2]
+   // Fade smoothing out before each toe's first bending joint.
+   const lateral=(smooth[3*i]-rest.nodes[side+'Ankle'].p.x)*Math.sign(smooth[3*i])
+   const end=.163-.022*ease(lateral-.032,.022)
+   const u=ease(z-.104,.020)*ease(end-z,.012)
    toeWeb.push([i,u*ease(smooth[3*i+1]-.010,.008)])
   }
   const key=keys[ids[i*4]]
@@ -490,25 +477,19 @@ export function body(){
   relax(saddleZone,12,.62)
   // Round the dorsal break at toe extension while leaving bearing pads fixed.
   relax(toeWeb,15,.55)
-  // Transport the local contour with existing skin weights. Apply after
-  // web smoothing so adjacent digits receive no displacement.
-  for(const [i,delta] of fifth){
-   const d=i*4
-   L.set(0,0,0)
-   for(let j=d;j<d+4&&wt[j]>0;j++)
-    L.addScaledVector(U.copy(delta).applyQuaternion(dq[ids[j]]),wt[j])
-   P.fromBufferAttribute(pos,i).add(L)
-   pos.setXYZ(i,P.x,P.y,P.z)
-  }
-  relax(fifthRoot,28,.58)
   // During roll, compress the underside of a loaded pad progressively,
   // then taper displacement toward the upper surface. Leave unloaded toes,
   // joint transforms and board contacts alone. Maximum flattening 1.35 mm.
   if(!state.board)for(const side of ['Left','Right']){
    const h=state.nodes[side+'Heel'].p.y
-   const amount=ease(h-.087,.038)*.00135
-   if(!amount)continue
-   for(const [j,fade] of outerPads[side]){
+   const roll=ease(h-.087,.038)
+   if(!roll)continue
+   const compression=toes.map(([name,,,,radius],index)=>{
+    const gap=state.nodes[side+name+'Tip'].p.y-radius
+    return roll*ease(.003-gap,.003)*[.00105,.00075,.00095,.00115,.00135][index]
+   })
+   for(const [j,fade,index] of toePads[side]){
+    const amount=compression[index]
     const y=pos.array[j+1]
     if(y>0&&y<.018)pos.array[j+1]-=Math.min(y,amount*fade*ease(.009-y,.009))
    }

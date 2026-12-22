@@ -1,5 +1,7 @@
 # BARROS MotionForge
 
+Inspect human movement, pose an articulated rig and compare silhouette, structure and skeleton in one browser workstation.
+
 [![MotionForge Studio. One running pose shown in silhouette, structural and skeletal views.](public/motionforge.png)](https://barros-motionforge.netlify.app/)
 
 <p align="center">
@@ -8,17 +10,23 @@
 <a href="ARCHITECTURE.md"><img alt="Explore Architecture" src="docs/badges/architecture.svg"></a>
 </p>
 
-MotionForge Studio is the BARROS Spatial workstation for inspecting how a rig moves. Open the lab, choose **Movement studies**, press Play and switch between Skeletal and Structural while the body moves. The camera stays put.
+## What’s new in MotionForge Studio v0.2.1
 
-## MotionForge Studio v0.2.0
+- Both feet have new toe shapes, a smoother outer forefoot and a revised transition from heel to ankle.
+- Each toe bends under load. Raising the pinky alone now moves it outward to clear the fourth toe.
+- All 49 poses remain available. In the offline build, select a foot under Joint controls, choose the fifth toe’s base joint and adjust its first axis. Switch between Structural and Skeletal to inspect the same pose.
 
-- Preserved the approved heel, ankle, arch and first four toes while refining the little toes. [Inspect the matching structural and skeletal views](04_Engines/MotionForge/HumanFoundation/proof/fifth/Forefoot.png).
-- Retained the hand, wrist and foot revisions, all 49 postures, eight studies and three render passes.
-- Separated playback speed from slow frame delivery. Updated the comparison viewport, mobile controls and landscape timeline. Reduced work per frame and retained full resolution when paused.
+**[Download the v0.2.1 offline Studio](https://github.com/Apotheosys1982/barros-motionforge/releases/download/v0.2.1/HumanFoundationLab.html)** · [Watch the eight-second demonstration](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Articulation.mp4) · [Release notes](CHANGELOG.md)
 
-The [geometry checkpoint](https://github.com/Apotheosys1982/barros-motionforge/tree/v0.2.0-geometry) precedes the playback changes. Operator approval covers the isolated toe correction. Physical iPhone performance and full anatomical acceptance remain open.
+The Open Studio badge launches the hosted v0.2.0. This GitHub build is an engineering checkpoint pending visual acceptance.
 
-## Original Studio v0.1.0
+| Whole foot · six views | Independent fifth-toe movement |
+| --- | --- |
+| [![Neutral profiles and heel lift](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Foot.png)](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Foot.png) | [![Front, overhead and three-quarter views](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Clearance.png)](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Clearance.png) |
+
+These panels are MotionForge renderer captures. [Compare both builds](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Comparison.png) · [Read the findings](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Review.md) · [Inspect the verification receipt](04_Engines/MotionForge/HumanFoundation/proof/BLACKBOX.json)
+
+## Movement and diagnostics
 
 - Inspect 49 postures and eight movement studies, from walking and takeoff to snowboard grabs and floor contact.
 - Follow the skeleton through the surface. Compare a posture with C03 and inspect individual fingers, toes and contact points.

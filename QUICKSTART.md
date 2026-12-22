@@ -5,7 +5,7 @@ Open [Studio](https://barros-motionforge.netlify.app/) or download and open the 
 For independent reconstruction, start in an empty directory with Git installed. Anyone can clone the public repository. Use Node 22.22.3, npm, Python 3 and Chrome. The optional schema check uses jsonschema 4.26.0. FFmpeg is only needed to repeat film capture.
 
 ```sh
-git clone --branch v0.2.0 --single-branch https://github.com/Apotheosys1982/barros-motionforge.git recovered
+git clone --branch v0.2.1 --single-branch https://github.com/Apotheosys1982/barros-motionforge.git recovered
 cd recovered
 git rev-parse HEAD
 python3 -B tools/integrity.py

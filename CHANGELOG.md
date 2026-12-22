@@ -1,5 +1,15 @@
 # MotionForge Studio release history
 
+## What’s new in MotionForge Studio v0.2.1
+
+- Both feet have new toe shapes, a smoother outer forefoot and a revised transition from heel to ankle.
+- Each toe bends under load. Raising the pinky alone now moves it outward to clear the fourth toe.
+- All 49 poses remain available. In the offline build, select a foot under Joint controls, choose the fifth toe’s base joint and adjust its first axis. Switch between Structural and Skeletal to inspect the same pose.
+
+[Six-view study](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Foot.png) · [Clearance](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Clearance.png) · [Motion](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Articulation.mp4) · [Verification](04_Engines/MotionForge/HumanFoundation/proof/BLACKBOX.json)
+
+The 49 posture and 28 toe-joint checks passed. Sampled fourth and fifth toe clearance was at least 1.55 mm on both sides. The [review](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Review.md) describes the test limits. The hosted build remains at v0.2.0 and visual acceptance is pending.
+
 ## MotionForge Studio v0.2.0
 
 - Preserved the approved heel, ankle, arch and first four toes while refining the little toes. [Inspect the matching structural and skeletal views](04_Engines/MotionForge/HumanFoundation/proof/fifth/Forefoot.png).

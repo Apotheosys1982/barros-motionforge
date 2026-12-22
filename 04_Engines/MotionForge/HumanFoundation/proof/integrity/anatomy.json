@@ -1675,7 +1675,7 @@
       "axes": [
         [
           {
-            "travel": 12,
+            "travel": 12.901278877,
             "bounded": true,
             "rejected": []
           },
@@ -1689,7 +1689,7 @@
         ],
         [
           {
-            "travel": 3,
+            "travel": 1.5,
             "bounded": true,
             "rejected": []
           },
@@ -4847,7 +4847,7 @@
       "axes": [
         [
           {
-            "travel": 12,
+            "travel": 12.901278877,
             "bounded": true,
             "rejected": []
           },
@@ -4866,7 +4866,7 @@
             "rejected": []
           },
           {
-            "travel": 3,
+            "travel": 1.5,
             "bounded": true,
             "rejected": []
           }

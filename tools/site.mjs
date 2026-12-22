@@ -12,7 +12,7 @@ const meta={
 }
 const head=['<title>'+title+'</title>','<link rel="canonical" href="'+url+'">','<link rel="manifest" href="/site.webmanifest">','<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">','<link rel="icon" sizes="32x32" type="image/png" href="/icon-32.png">',
  ...Object.entries(meta).map(([k,v])=>'<meta '+(k.startsWith('og:')?'property':'name')+'="'+k+'" content="'+v+'">'),
- '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'WebApplication',name:'MotionForge Studio',url,description:summary,image:url+'motionforge.png',author:{'@type':'Person',name:meta.author},applicationCategory:'DesignApplication',operatingSystem:'Web',browserRequirements:'WebGL 2',softwareVersion:'0.2.0'})+'</script>'].join('\n')
+ '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'WebApplication',name:'MotionForge Studio',url,description:summary,image:url+'motionforge.png',author:{'@type':'Person',name:meta.author},applicationCategory:'DesignApplication',operatingSystem:'Web',browserRequirements:'WebGL 2',softwareVersion:'0.2.1'})+'</script>'].join('\n')
 const output=html.replace(/<title>.*?<\/title><link rel="icon" href="data:,">/,()=>head)
 assert(output.includes(head)&&output.slice(output.indexOf('<style>'))===html.slice(html.indexOf('<style>')))
 const sizes=[32,180,192,512]
