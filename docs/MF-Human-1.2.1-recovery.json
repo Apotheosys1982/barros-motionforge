@@ -1,0 +1,24 @@
+{
+  "order": "MF-HUMAN-INTEGRITY-001",
+  "step": 42,
+  "recorded_utc": "2026-12-22T19:35:46.474183+00:00",
+  "stage": "Independent private recovery",
+  "repository": "Apotheosys1982/barros-spatial",
+  "branch": "review/mf-human-integrity-001",
+  "commit": "687c4e4dd54bce2ba5ad066876ca988ed1acf10e",
+  "restoredPins": 290,
+  "offlineChromeTouchEmulation": [
+    "Skeletal",
+    49,
+    113
+  ],
+  "checks": [
+    "verify",
+    "schema",
+    "integrity-gate",
+    "axilla-gate"
+  ],
+  "operatorAcceptance": null,
+  "physicalPhoneAcceptance": null,
+  "productionPromotion": false
+}

@@ -1,0 +1,5 @@
+# Receiving MotionForge agents
+
+Read the [preservation order](docs/Preservation.md), [capability boundaries](CAPABILITIES.md), pinned receipt and [.agents skill](.agents/skills/human-foundation/SKILL.md). Verify the restored snapshot in a fresh checkout using QUICKSTART.md. Keep the independent Studio version distinct from the Spatial implementation version. Record the operator direction, failures, actions, dates, unresolved limitations and evidence per change.
+
+Preserve original bodies, 49 anchors, digit authority, contacts, three passes and diagnostic parity. Keep historical measurements and failed trials. Do not promote or refine anatomy without operator direction. No paid acquisitions, unrelated production assets, generated illustrations or extended performance runs. Treat evidence as scoped to its revision. A public proof page never authorizes publishing internal code archives, records or secrets. Stage only the allowlisted site directory for an authorized deployment. Follow the BARROS ShieldCN README and release conventions.

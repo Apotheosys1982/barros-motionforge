@@ -1,0 +1,13 @@
+{
+  "name": "barros-motionforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MotionForge Studio · Human Foundation Lab",
+  "scripts": {
+    "setup": "npm ci --prefix 04_Engines/WorldForge --ignore-scripts --no-fund --no-audit",
+    "build": "cd 04_Engines/MotionForge/HumanFoundation && node build.mjs && python3 -B tools/verify.py",
+    "site": "node tools/site.mjs",
+    "test": "node tools/smoke.mjs && cd 04_Engines/MotionForge/HumanFoundation && python3 -B tools/verify.py && python3 -B tools/integrity-gate.py && python3 -B tools/axilla-gate.py",
+    "live": "node tools/smoke.mjs https://barros-motionforge.netlify.app/"
+  }
+}

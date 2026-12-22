@@ -1,0 +1,3 @@
+quickstart.svg  https://shieldcn.dev/badge/Read-Quickstart-ba4811.svg?logo=lu:BookOpen&variant=default&mode=light
+architecture.svg  https://shieldcn.dev/badge/Explore-Architecture-164e78.svg?logo=lu:Layers&variant=default&mode=light
+studio.svg  https://shieldcn.dev/badge/Open-Studio-16191e.svg?logo=lu:Play&variant=default&mode=light

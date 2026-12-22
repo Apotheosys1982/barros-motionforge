@@ -1,0 +1,9 @@
+# MotionForge Studio release history
+
+## What’s new in MotionForge Studio v0.1.0
+
+Open the [interactive lab](https://barros-motionforge.netlify.app/), choose a pose and switch between Skeletal, Structural and Silhouette. This first independent release preserves 49 anchors, articulated hands and feet, eight movement studies, contact inspection, matched reference export and the revised underarm fold. The public package adds a home-screen icon and a share card rendered with all three passes.
+
+The original application remains Human Foundation 1.2.1. C01 addressed neck and shoulder structure, C02 established oriented contact, C03 introduced articulated hands, and 1.2.0 expanded whole-body movement and toes. Version 1.2.1 improved the shoulder surface and opened in Skeletal. Full overhead reach and complex contact remain under review. No anatomical changes were made during extraction.
+
+[Source revisions](docs/lineage.txt) · [Private recovery](QUICKSTART.md) · [Qualification limits](CAPABILITIES.md)

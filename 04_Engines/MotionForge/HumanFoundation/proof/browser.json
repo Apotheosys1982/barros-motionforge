@@ -1,0 +1,52 @@
+{
+  "time": "2026-12-22T18:36:12.643Z",
+  "offline": true,
+  "desktop": {
+    "version": "159.0.8154.113",
+    "viewport": {
+      "width": 1120,
+      "height": 700
+    },
+    "passes": true,
+    "reset": true,
+    "timeline": true,
+    "comparisons": true,
+    "download": {
+      "single": 266028,
+      "passes": 92415,
+      "views": 274487,
+      "family": 262361,
+      "sequence": 283372,
+      "pose": 40773,
+      "points": 6422
+    },
+    "repeatPNG": true,
+    "errors": []
+  },
+  "phone": {
+    "version": "159.0.8154.113",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "passes": true,
+    "touch": {
+      "before": [
+        1.4300000000000002,
+        0
+      ],
+      "turn": [
+        1.4300000000000002,
+        -16.45
+      ],
+      "zoom": [
+        0.7040000000000001,
+        -16.45
+      ]
+    },
+    "reset": true,
+    "timeline": true,
+    "comparisons": true,
+    "errors": []
+  }
+}

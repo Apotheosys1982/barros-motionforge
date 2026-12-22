@@ -1,0 +1,5 @@
+687c4e4dd54bce2ba5ad066876ca988ed1acf10e 2026-12-22T11:35:16-08:00 MotionForge 1.2.1 · Reduce underarm webbing and open in Skeletal
+e3258643b8f1d21f75c52e872a17c343590c16c8 2026-12-22T11:12:44-08:00 Record independent offline restore of the private Human Foundation candidate
+ab3c30afd3469628f5ded2562c6f5ed2381accfa 2026-12-22T11:12:01-08:00 MotionForge 1.2.0 · Inspect whole-body movement, articulated feet and contacts alongside C03
+0718648ec38fecae9db93182a3054b411f97187e 2026-12-22T10:37:22-08:00 MotionForge · Articulate five digits on each hand and inspect fingertip contacts
+6dec8dd8a79b14b5c50a1b651c99ac073258f61b 2026-12-22T10:24:22-08:00 MotionForge · Plant oriented mitts, restore the neck and shoulder slope, and add 49 poses for private review
