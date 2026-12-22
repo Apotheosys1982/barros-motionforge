@@ -1,3 +1,4 @@
+import {groups as muscles,createModel,studyTrack,trials} from './muscles.js'
 import {accelerate} from './runtime.js'
 import * as old from '../baseline/motion.js'
 import {renderer as legacy} from '../baseline/ink.js'
@@ -20,9 +21,28 @@ responsive();narrow.onchange=responsive
 let p,list,mode=2,state,view,playing=false,sequence=false,percent=0,interval=.95,loop=true,comparison='',pan=false,edits={},lastMap={},autoFrame=true,dirty=true
 let hands={},studySide='',transition=null
 const opts=()=>({edits,hands,profile:$('profile').value||null,correct:$('correct').checked})
-const dur=()=>interval*(list.length-1)
+const model=createModel(rest)
+let trial='',track,cacheKey,feedback=true
+function control(x){
+ const s=sample(studies.B,x,opts())
+ return {...s,muscles:model.step(s.nodes,null,0),muscleShape:false}
+}
+const dur=()=>trial?trials[trial].duration:interval*(list.length-1)
 const current=()=>sequence?(state.t<.5?state.a:state.b):p
-const frame=()=>{state=sequence?sample(list,percent,opts()):evaluate(p,p,0,opts());dirty=true}
+function frame(){
+ if(trial){
+  const config=opts(),key=JSON.stringify([trial,feedback,config.profile,config.edits])
+  if(key!==cacheKey){
+   track=studyTrack(trial,evaluate,model,config,feedback)
+   cacheKey=key
+  }
+  state=track.sample(percent,config)
+ }else{
+  state=sequence?sample(list,percent,opts()):evaluate(p,p,0,opts())
+  if(mode===3){state.muscles=model.step(state.nodes,null,0);state.muscleShape=false}
+ }
+ dirty=true
+}
 const progress=(el,t)=>el.style.setProperty('--v',(100*t)+'%')
 const layout=()=>{const r=Math.min(devicePixelRatio||1,playing&&comparison?1.5:2);return [Math.max(2,Math.round(d.clientWidth*r)),Math.max(2,Math.round(d.clientHeight*r))]}
 function fit(reset=false){
@@ -36,6 +56,11 @@ function fit(reset=false){
   // Ordinary movement stays close to the sagittal plane in the front view.
   const front=study==='A'&&tilt===0&&yaw%180===0&&!Object.keys(edits).length
   view.span=Math.max(2.34,(front?.93:yoga?2.32:1.96)/ratio)
+ }
+ if(trial){
+  const arm=trial==='curl'
+  view.ctr.set(0,arm?.92:1.25,arm?.06:.04)
+  view.span=Math.max(arm?1.96:2.72,(arm?1.12:1.65)/ratio)
  }
  if(comparison)view.span*=1.09
  dirty=true;autoFrame=true
@@ -53,9 +78,9 @@ function render(){
   return map
  }
  if(comparison){
-  const first=comparison==='rest'?rest:comparison==='correct'?{...state,correction:0}:state
-  const left=comparison==='skeleton'?2:comparison==='structure'?1:mode
-  const right=['skeleton','structure'].includes(comparison)?0:mode
+  const first=comparison==='control'?control(percent):comparison==='shape'?{...state,muscleShape:false}:comparison==='rest'?rest:comparison==='correct'?{...state,correction:0}:state
+  const left=comparison==='shape'||(mode===3&&comparison==='baseline')?1:comparison==='skeleton'?2:comparison==='structure'?1:mode
+  const right=comparison==='shape'?1:['skeleton','structure'].includes(comparison)?0:mode
   if(comparison==='baseline'){
    const config={...opts(),edits:Object.fromEntries(Object.entries(edits).filter(([k])=>k in old.rest.nodes))}
    // Compare supported C03 anchors exactly, carry the same timeline for derived anchors.
@@ -70,6 +95,15 @@ function render(){
  $('report').textContent=(warnings.length?'Check '+warnings.join(' · '):count+' support samples')+' · '+(margin==null?'No support polygon':Math.round(1000*margin)+' mm balance margin')+' · '+Object.entries(loads).map(([k,v])=>k+' '+Math.round(v*100)+'%').join(' ')
  $('flag').hidden=!warnings.length&&!$('sites').checked
  $('flag').textContent=warnings.length?'Check '+warnings[0]:count+' contacts · '+(margin==null?'Unsupported':Math.round(1000*margin)+' mm margin')
+ if(!$('dynamics').hidden&&state.muscles){
+  const m=state.muscles[$('muscle').value]
+  $('phase').textContent=(state.dynamics?.phase||'Pose estimate')+(trial==='jump'&&!feedback?' · Base':'')
+  $('activity').textContent=Math.round(100*m.activation)+'%'
+  $('length').textContent=(100*m.normalizedLength).toFixed(1)+'%'
+  $('rate').textContent=trial?Math.round(1000*m.velocity)+' mm/s':'—'
+  $('tension').textContent=m.tension.toFixed(2)
+  $('energy').textContent=trial?m.elastic.toFixed(2):'—'
+ }
  const q=current(),sec=percent*dur()
  $('time').textContent=sec.toFixed(2);$('duration').textContent=dur().toFixed(2)+' s';$('seek').value=percent;progress($('seek'),percent)
  $('current').textContent=sequence&&state.t>.015&&state.t<.985?state.a.name+' → '+state.b.name:q.name
@@ -87,7 +121,7 @@ function show(x,refit=false){
 }
 function play(){
  if(playing)return stop()
- show(percent>=1?0:percent)
+ show(+$('speed').value<0?(percent<=0?1:percent):(percent>=1?0:percent))
  stamp=startTime=performance.now();ticks=0;playing=true;$('play').innerHTML=icon('pause');$('play').title='Pause';$('play').ariaLabel='Pause'
 }
 function axes(){
@@ -104,7 +138,17 @@ function axes(){
  })
  dirty=true
 }
-function select(q,key=''){
+function select(q,key='',studyKey=''){
+ trial=studyKey
+ if(trial){
+  feedback=true
+  studySide='';$('hand').value=''
+  region('');$('joint').value='Cervical'
+  $('muscle').value=trials[trial].focus
+  comparison='';$('captions').hidden=true;$('compare').ariaPressed='false'
+  loop=trial!=='land';$('loop').ariaPressed=String(loop)
+ }else if(['shape','control'].includes(comparison)){comparison='';$('captions').hidden=true;$('compare').ariaPressed='false'}
+ $('dynamics').hidden=!trial&&mode!==3
  study=key
  stop();sequence=false;p=q;edits={};hands={};transition=null;$('gesture').value='';percent=0
  $('family').value=p.family
@@ -123,13 +167,32 @@ function select(q,key=''){
   $('count').textContent='8 studies'
   if(comparison==='baseline'&&['G','H'].includes(key))compare('off')
  }
- $('ticks').innerHTML=list.map((q,i)=>`<i style="left:${100*i/(list.length-1)}%"></i>`).join('')
+ if(trial){
+  $('family').value='Dynamics'
+  fill('pose',Object.entries(trials).map(([k,v])=>[k,v.name]))
+  $('pose').value=trial;sequence=true;percent=0
+  $('count').textContent='3 studies'
+  $('profile').options[0].text='Auto · Human Athletic'
+  view.yaw=trial==='curl'?-71:-61;view.tilt=0;$('camera').value='Orbit'
+ }
+ $('ticks').innerHTML=trial?trials[trial].at.map(t=>`<i style="left:${100*t/dur()}%"></i>`).join(''):list.map((q,i)=>`<i style="left:${100*i/(list.length-1)}%"></i>`).join('')
  axes();frame();fit()
 }
 function pass(i){
- mode=i;for(const b of $('passes').children)b.ariaPressed=String(+b.dataset.mode===i)
+ if(i===3&&comparison==='baseline')compare('off')
+ mode=i
+ $('dynamics').hidden=!trial&&i!==3
+ if(!trial){
+  if(i===3){state.muscles=model.step(state.nodes,null,0);state.muscleShape=false}
+  else delete state.muscles
+  // Invalidate cached overlay attributes even when switching on a paused pose.
+  state={...state}
+ }
+ for(const b of $('passes').children)b.ariaPressed=String(+b.dataset.mode===i)
  dirty=true
 }
+fill('muscle',muscles.map(g=>[g.id,g.side+' '+(g.name==='Calf'?'calf–Achilles':names(g.name).toLowerCase())]))
+$('muscle').onchange=()=>dirty=true
 fill('gesture',[['','Auto'],...handStudy.map(k=>[k,names(k)])])
 function handFocus(side){
  if($('region').value)region('');studySide=side;$('hand').value=side
@@ -149,7 +212,7 @@ $('gesture').onchange=e=>{
  if(!to)delete hands[side]
  else{
   const c=state.contacts.find(c=>c.joint===side+'Wrist')
-  const from=typeof old==='string'?old:c?.kind==='grip'?'SnowboardEdgeGrip':c?'FlatPalmContact':'OpenHand'
+  const from=typeof old==='string'?old:trial?(trial==='curl'?'CylindricalGrip':'RelaxedHand'):c?.kind==='grip'?'SnowboardEdgeGrip':c?'FlatPalmContact':'OpenHand'
   transition={side,from,to,start:performance.now()}
  }
  frame()
@@ -161,10 +224,11 @@ function region(key){
 }
 region('');$('joint').value='Cervical'
 fill('camera',Object.keys(angles).concat('Orbit').map(k=>[k,k]))
-fill('family',[...Object.keys(sequences).map(k=>[k,k==='Snowboard'?'Snowboarding':k]),['Studies','Movement studies']])
+fill('family',[...Object.keys(sequences).map(k=>[k,k==='Snowboard'?'Snowboarding':k]),['Studies','Movement studies'],['Dynamics','Muscle studies']])
 const studyAt=k=>select(studies[k][0],k)
-$('pose').onchange=e=>study?studyAt(e.target.value):select(byId[e.target.value])
-$('family').onchange=e=>e.target.value==='Studies'?studyAt('A'):select(library(e.target.value)[0])
+function launch(k){select(poses[0],'',k);pass(3)}
+$('pose').onchange=e=>trial?launch(e.target.value):study?studyAt(e.target.value):select(byId[e.target.value])
+$('family').onchange=e=>e.target.value==='Dynamics'?launch('curl'):e.target.value==='Studies'?studyAt('A'):select(library(e.target.value)[0])
 fill('region',[['','All regions'],...Object.keys(groups).map(k=>[k,k])])
 $('region').onchange=e=>{
  const key=e.target.value
@@ -245,7 +309,23 @@ function menu(title,items,choose){
  }
  modal.showModal()
 }
+function studyMenu(){
+ menu('Muscle studies',Object.fromEntries(Object.entries(trials).map(([k,v])=>[k,v.name])),launch)
+}
+$('details').onclick=()=>{
+ stop()
+ const k=$('muscle').value,m=state.muscles[k]
+ const g=muscles.find(g=>g.id===k)
+ menu(g.side+' '+(g.name==='Calf'?'calf–Achilles':names(g.name).toLowerCase()),{...(trial==='jump'?{feedback:feedback?'Disable timing feedback':'Enable timing feedback'}:{}),studies:'Choose a muscle study'},id=>{
+  if(id==='studies')return studyMenu()
+  feedback=!feedback;frame()
+ })
+ $('options').insertAdjacentHTML('afterbegin',`<p>Darker gray means higher estimated activation. Length is relative to rest. Tension and stored energy use relative units. Negative velocity means shortening.</p>
+ <p>${m.action} · ${Math.round(m.length*1000)} mm<br>Authored activation · ${Math.round(100*m.authored)}%<br>Release · ${m.recoil.toFixed(3)}<br>Route through ${names(g.joint)} · ${g.index>=6?'Pelvis':names(g.base)} to ${names(g.end)}<br>Opposing group · ${names(g.opposite)}<br>Rest length · ${Math.round(m.restLength*1000)} mm<br>Radius estimate · ${m.radial.toFixed(3)}×</p>
+ <p>${trial?'Scrub the timeline to inspect loading and release.':'Select a study for velocity and elastic history.'} These values are animation estimates.</p>`)
+}
 $('timing').onclick=()=>{
+ if(trial)return studyMenu()
  menu('Time between poses',{},()=>{})
  $('options').innerHTML='<label>Transition duration<select id="interval"></select></label><p>Use the arrow keys to step one frame or the space bar to play. Drag to orbit, shift-drag to pan.</p>'
  fill('interval',[.5,.75,.95,1.25,1.5,2,3,4].map(v=>[v,v+' s']))
@@ -255,22 +335,22 @@ function compare(id){
  comparison=id==='off'?'':id
  const cap=$('captions');cap.hidden=!comparison
  if(comparison){
-  const labels={baseline:['C03','Integrity 01'],rest:['Neutral','Current'],correct:['Linear blend','Corrected'],skeleton:['Skeletal','Silhouette'],structure:['Structural','Silhouette']}[id]
+  const labels={control:['Study B · control','Muscle study'],shape:['Base surface','Muscle response'],baseline:['C03','Integrity 01'],rest:['Neutral','Current'],correct:['Linear blend','Corrected'],skeleton:['Skeletal','Silhouette'],structure:['Structural','Silhouette']}[id]
   cap.firstChild.textContent=labels[0];cap.lastChild.textContent=labels[1]
   if(id==='correct'){$('correct').checked=true;frame()}
  }
  $('compare').ariaPressed=String(!!comparison);fit()
 }
-$('compare').onclick=()=>menu('Compare',{off:'Single view',...(['G','H'].includes(study)?{}:{baseline:'C03 and current'}),rest:'Neutral and current',correct:'Before and after correction',skeleton:'Skeletal and silhouette',structure:'Structural and silhouette'},compare)
+$('compare').onclick=()=>menu('Compare',{off:'Single view',...(trial?{...(trial==='jump'?{control:'Athletic compression and jump'}:{}),shape:'Base and muscle response'}:['G','H'].includes(study)||mode===3?{}:{baseline:'C03 and current'}),rest:'Neutral and current',correct:'Before and after correction',skeleton:'Skeletal and silhouette',structure:'Structural and silhouette'},compare)
 function definition(){
  const value=serialize(state,current(),library(p.family),opts().profile)
- return {...value,edits,hands,volumeCorrection:state.correction,sequence:sequence?{from:state.a.id,to:state.b.id,t:state.t,progress:percent}:null}
+ return {...value,edits,hands,dynamics:state.dynamics,muscles:state.muscles,volumeCorrection:state.correction,sequence:sequence?{from:state.a.id,to:state.b.id,t:state.t,progress:percent}:null}
 }
 function save(kind){
  const a=document.createElement('a'),json=kind==='pose'||kind==='points'
- const out=json?new Blob([JSON.stringify(kind==='pose'?definition():{pose:current().id,units:'m',landmarks:definition().landmarks},null,2)],{type:'application/json'}):sheet(kind,state,p,mode,view.yaw,list,9,view.tilt)
+ const out=json?new Blob([JSON.stringify(kind==='pose'?definition():{pose:current().id,units:'m',landmarks:definition().landmarks},null,2)],{type:'application/json'}):sheet(kind,state,p,mode,view.yaw,list,9,view.tilt,trial?x=>track.sample(x,opts()):null)
  if(studySide&&['single','views','passes'].includes(kind)){
-  const grid=out.getContext('2d'),cols=kind==='single'?1:3,rows=kind==='views'?2:1,w=out.width/cols,h=out.height/rows
+  const grid=out.getContext('2d'),cols=kind==='single'?1:kind==='passes'?2:3,rows=kind==='views'||kind==='passes'?2:1,w=out.width/cols,h=out.height/rows
   for(let j=0;j<cols*rows;j++){
    const el=canvas(w,h),yaw=kind==='views'?Object.values(angles)[j]:view.yaw
    ink.draw(el.getContext('2d'),state,kind==='passes'?j:mode,ink.handView(state,studySide,yaw,kind==='views'?0:view.tilt,w/h),w,h)
@@ -281,8 +361,10 @@ function save(kind){
  a.href=url;a.download=current().id+'-'+kind+(json?'.json':'.png');a.click()
  if(json)setTimeout(()=>URL.revokeObjectURL(url),30000)
 }
-$('export').onclick=()=>{stop();menu('Export reference',{single:'Current angle · PNG',views:'Six views · PNG',passes:'Three passes · PNG',family:'Posture family · PNG',sequence:'Sequence · PNG',pose:'Posture definition · JSON',points:'Landmarks · JSON'},save)}
+$('export').onclick=()=>{stop();menu('Export reference',{single:'Current angle · PNG',views:'Six views · PNG',passes:'Four passes · PNG',family:'Posture family · PNG',sequence:'Sequence · PNG',pose:'Posture definition · JSON',points:'Landmarks · JSON'},save)}
 select(poses[0]);pass(mode);$('loading').remove()
+const requested=new URLSearchParams(location.search).get('study')
+if(Object.hasOwn(trials,requested))launch(requested)
 let stamp=performance.now(),startTime=stamp,ticks=0
 document.addEventListener('visibilitychange',()=>{stamp=startTime=performance.now();ticks=0})
 function loopFrame(now){
@@ -294,7 +376,7 @@ function loopFrame(now){
  }
  if(playing&&!document.hidden) {
   let t=percent+Math.max(0,(now-stamp)/1000)*Number($('speed').value)/dur()
-  if(t>=1){if(loop)t%=1;else{stop();t=1}}
+  if(t>=1||t<0){if(loop)t=t-Math.floor(t);else{stop();t=clamp(t)}}
   show(t)
  }
  if(dirty){render();if(playing)ticks++}
@@ -306,5 +388,5 @@ function loopFrame(now){
 }
 new ResizeObserver(()=>{dirty=true;if(autoFrame)fit()}).observe(d)
 render()
-window.foundation={studies,studyNames,studyAt,baseline,old,handStudy,handFocus,ink,sheet,select,pass,compare,show,stop,render,frame,fit,definition,poses,evaluate,sample,path,angles,canvas,rest,get state(){return state},get view(){return view},get list(){return list},get t(){return percent}}
+window.foundation={control,launch,trials,studies,studyNames,studyAt,baseline,old,handStudy,handFocus,ink,sheet,select,pass,compare,show,stop,render,frame,fit,definition,poses,evaluate,sample,path,angles,canvas,rest,get state(){return state},get view(){return view},get list(){return list},get t(){return percent}}
 requestAnimationFrame(loopFrame)

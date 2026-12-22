@@ -3,7 +3,7 @@ import {V,Q,rad,rest,digitKey} from './motion.js'
 import {body} from './anatomy.js'
 import vertexShader from '../../../InkForge/src/vertex.glsl'
 import ink from '../../../InkForge/src/post.glsl'
-export const modes=['Silhouette','Structural','Skeletal']
+export const modes=['Silhouette','Structural','Skeletal','Muscular']
 export const angles={Front:0,Rear:180,Left:90,Right:-90,'Front ¾':37,'Rear ¾':143}
 const mono=ink.replace('vec3(.016,.041,.102)','vec3(.075)').replace('vec4(mix(rgb','vec4(mix(rgb')
 if(!mono.includes('vec3(.075)'))throw Error('Check InkForge stroke contract')
@@ -13,10 +13,13 @@ export function renderer(){
  const final=new T.Scene(),ortho=new T.OrthographicCamera(-1,1,1,-1,.1,2)
  ortho.position.z=1
  const uniforms=obj=>Object.fromEntries(Object.entries(obj).map(([k,value])=>[k,{value}]))
- const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,vertexShader,side:T.DoubleSide,
+ const mat=new T.ShaderMaterial({glslVersion:T.GLSL3,
+ vertexShader:'in vec2 muscle; out vec2 activity;\n'+vertexShader.replace('void main(){','void main(){ activity=muscle;'),
+ side:T.DoubleSide,
  uniforms:uniforms({flipY:0,waterY:0,objectTag:new T.Vector4(0,1,1,0),diagnostic:1}),
  fragmentShader:`
  in vec3 n,p;
+ in vec2 activity;
  layout(location=0) out vec4 col;
  layout(location=1) out vec4 geom;
  layout(location=2) out vec4 label;
@@ -28,9 +31,16 @@ export function renderer(){
  if(diagnostic==0)g=.094;
  if(diagnostic==2)g=.949+.035*s;
  col=vec4(vec3(g),1.);
+ if(diagnostic==3){
+   float region=pow(clamp(activity.x,0.,1.),.68);
+   float effort=clamp(activity.y/max(activity.x,.001),0.,1.);
+   vec3 color=vec3(.875-.745*pow(effort,.82));
+   col.rgb=mix(vec3(.36+.64*g),color*(.39+.76*g),region);
+ }
  geom=vec4(N*.5+.5,log2(1.-(viewMatrix*vec4(p,1.)).z)/8.);
  label=vec4(0.,0.,0.,1.);
  }`})
+ mat.defaultAttributeValues.muscle=[0,0]
  const allIndices=skin.geo.index,hands={}
  for(const side of ['Left','Right']){
   const selected=new Set(skin.cuffs[side+'Wrist'].filter(([,z])=>z>-.134).map(([i])=>i)),a=allIndices.array,b=[]

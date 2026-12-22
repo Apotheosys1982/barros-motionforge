@@ -1,5 +1,7 @@
 # Qualification boundaries
 
+[Studio v0.3.0](04_Engines/MotionForge/HumanFoundation/docs/Musculotendon.md) adds three muscle studies and an optional activation view. The table below describes the preserved v0.2.1 baseline. See the [current run](04_Engines/MotionForge/HumanFoundation/proof/muscle/regression.json) for v0.3.0.
+
 | Capability | Evidence and limits |
 | --- | --- |
 | Canonical motion | 49 pose definitions, 113 landmarks including helpers, 30 digit articulation controls, eight hand presets per side, toe controls and eight movement studies. |

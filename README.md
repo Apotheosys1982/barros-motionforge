@@ -1,25 +1,39 @@
 # BARROS MotionForge
 
-Inspect human movement, pose an articulated rig and compare silhouette, structure and skeleton in one browser workstation.
+Pose a human rig, compare movement timing and inspect how estimated muscle activation shapes the moving body.
 
 [![MotionForge Studio. One running pose shown in silhouette, structural and skeletal views.](public/motionforge.png)](https://barros-motionforge.netlify.app/)
 
 <p align="center">
-<a href="https://barros-motionforge.netlify.app/"><img alt="Open Studio" src="docs/badges/studio.svg"></a>
-<a href="QUICKSTART.md"><img alt="Read Quickstart" src="docs/badges/quickstart.svg"></a>
-<a href="ARCHITECTURE.md"><img alt="Explore Architecture" src="docs/badges/architecture.svg"></a>
+<a href="https://barros-motionforge.netlify.app/?study=jump"><img alt="Jump study" src="docs/badges/studio.svg"></a>
+<a href="QUICKSTART.md"><img alt="Run offline" src="docs/badges/quickstart.svg"></a>
+<a href="04_Engines/MotionForge/HumanFoundation/docs/Musculotendon.md"><img alt="Muscle model" src="docs/badges/architecture.svg"></a>
 </p>
 
-## What’s new in MotionForge Studio v0.2.1
+## What’s new in MotionForge Studio v0.3.0
 
-- [Open MotionForge Studio v0.2.1](https://barros-motionforge.netlify.app/) in your browser or download the same build for offline use.
+- [Play the countermovement jump](https://barros-motionforge.netlify.app/?study=jump). Compare it with Athletic Compression in the same camera or switch timing feedback off in Details.
+- Inspect estimated activation, relative length, velocity and elastic response in the new grayscale Muscular pass. Try the biceps curl and landing recovery under Muscle studies.
+- Reverse playback and scrub the three new studies. The original 49 poses and eight movement studies remain available. Fresh regression checks now reject stale evidence and propagate individual failures.
+
+[Download Studio for offline use](https://github.com/Apotheosys1982/barros-motionforge/releases/download/v0.3.0/HumanFoundationLab.html) · [Watch the three studies](https://github.com/Apotheosys1982/barros-motionforge/releases/download/v0.3.0/MotionForge-v03.mp4) · [Model and limits](04_Engines/MotionForge/HumanFoundation/docs/Musculotendon.md)
+
+[Front comparison](https://github.com/Apotheosys1982/barros-motionforge/releases/download/v0.3.0/Front.mp4) · [Lateral comparison](https://github.com/Apotheosys1982/barros-motionforge/releases/download/v0.3.0/Lateral.mp4) · [Three-quarter comparison](https://github.com/Apotheosys1982/barros-motionforge/releases/download/v0.3.0/Oblique.mp4)
+
+[![Matched diagnostic views](04_Engines/MotionForge/HumanFoundation/proof/muscle/Passes.png)](04_Engines/MotionForge/HumanFoundation/proof/muscle/Passes.png)
+
+The model supplies animation estimates. A short 1120 × 700 Chrome sample on the A18 Pro Mac averaged 21.06 FPS for the new jump and 24.87 FPS for the earlier study. Physical iPhone performance and visual acceptance remain open. [Fresh checks](04_Engines/MotionForge/HumanFoundation/proof/muscle/regression.json) · [Frame measurements](04_Engines/MotionForge/HumanFoundation/proof/muscle/performance.json)
+
+## MotionForge Studio v0.2.1
+
+- [Recover MotionForge Studio v0.2.1](https://github.com/Apotheosys1982/barros-motionforge/releases/tag/v0.2.1).
 - Both feet have new toe shapes, a smoother outer forefoot and a revised transition from heel to ankle.
 - Each toe bends under load. Raising the pinky alone now moves it outward to clear the fourth toe.
 - All 49 poses remain available. To try the new movement, select a foot under Joint controls, choose the fifth toe’s base joint and adjust its first axis. Switch between Structural and Skeletal to inspect the same pose.
 
 **[Download the v0.2.1 offline Studio](https://github.com/Apotheosys1982/barros-motionforge/releases/download/v0.2.1/HumanFoundationLab.html)** · [Watch the eight-second demonstration](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Articulation.mp4) · [Release notes](CHANGELOG.md)
 
-The live app and offline download share the same application code. Visual acceptance and physical iPhone performance testing remain open.
+The v0.2.1 site and download shared the same application code. Visual acceptance and physical iPhone performance testing remain open.
 
 | Whole foot · six views | Independent fifth-toe movement |
 | --- | --- |

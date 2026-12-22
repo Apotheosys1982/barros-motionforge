@@ -1,0 +1,14 @@
+{
+  "curl": {
+    "peakDisplacementMm": 13.853993197325252,
+    "verticesOverPointOneMm": 55941
+  },
+  "jump": {
+    "peakDisplacementMm": 18.047275111475383,
+    "verticesOverPointOneMm": 71272
+  },
+  "land": {
+    "peakDisplacementMm": 16.985899626032154,
+    "verticesOverPointOneMm": 70355
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "curl": {
+    "focus": "RightBiceps",
+    "frames": 217,
+    "maxBoneError": 3.3306690738754696e-16,
+    "peakStep": 0.019139877559351266,
+    "boost": 0,
+    "velocity": [
+      -0.1020285327879078,
+      0.08833804876324902
+    ],
+    "peakActivation": 0.8420928491499351,
+    "peakElastic": 0.36222082403027983
+  },
+  "jump": {
+    "focus": "RightQuadriceps",
+    "frames": 151,
+    "maxBoneError": 3.3306690738754696e-16,
+    "peakStep": 0.1858053561295995,
+    "boost": 0.5355082913043855,
+    "velocity": [
+      -0.27895641501065827,
+      0.4123921798086361
+    ],
+    "peakActivation": 0.9992648712296578,
+    "peakElastic": 0.5979222795737298,
+    "pelvisAdvanceM": 0.06724007568714385
+  },
+  "land": {
+    "focus": "RightQuadriceps",
+    "frames": 133,
+    "maxBoneError": 3.3306690738754696e-16,
+    "peakStep": 0.12732136133713393,
+    "boost": 0,
+    "velocity": [
+      -0.10842424203042711,
+      0.30150303807512824
+    ],
+    "peakActivation": 0.9999934769066471,
+    "peakElastic": 0.5729372624106781
+  }
+}

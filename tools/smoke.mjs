@@ -11,14 +11,17 @@ try{
  await p.goto(live||pathToFileURL('04_Engines/MotionForge/HumanFoundation/HumanFoundationLab.html').href)
  await p.waitForFunction(()=>window.foundation)
  assert.deepEqual(await p.evaluate(()=>[foundation.poses.length,Object.keys(foundation.state.nodes).length,document.querySelector('#passes [aria-pressed=true]').innerText]),[49,113,'Skeletal'])
- for(const mode of [0,1,2]){
+ for(const mode of [0,1,2,3]){
   const sel='[data-mode="'+mode+'"]'
   await (phone?p.tap(sel):p.click(sel))
   assert.equal(await p.getAttribute(sel,'aria-pressed'),'true')
  }
+ await p.selectOption('#family','Dynamics')
+ await p.selectOption('#pose','jump')
+ assert.deepEqual(await p.evaluate(()=>[foundation.state.dynamics.key,Object.keys(foundation.state.muscles).length]),['jump',16])
  if(live)assert.equal(await p.getAttribute('meta[name="twitter:card"]','content'),'summary_large_image')
  assert.deepEqual(errors,[])
- console.log(phone?'touch emulation':'desktop',live?'online':'offline','49 poses, 113 landmarks, Skeletal startup, three passes OK')
+ console.log(phone?'touch emulation':'desktop',live?'online':'offline','49 poses, 113 landmarks, Skeletal startup, four passes and jump OK')
  await p.close()
  }
 }finally{await browser.close()}

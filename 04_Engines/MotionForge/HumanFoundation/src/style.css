@@ -76,3 +76,30 @@ footer{padding-bottom:max(9px,var(--badge,0px))}
  header{bottom:66px}
  .now{width:0;overflow:hidden}
 }
+
+/* Study readout occupies a separate row to keep the full camera interactive. */
+#stage:has(#dynamics:not([hidden])){grid-template-rows:auto minmax(0,1fr) auto auto}
+#dynamics{margin:0 auto 12px;width:min(92%,570px);border-top:1px solid var(--line);padding-top:8px}
+.readhead,.readings{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.readhead select{width:168px;height:32px}
+.readhead button{height:32px;font-size:12px}
+#phase{font-size:13px;font-weight:600}
+.readings{margin-top:9px;gap:2px}
+.readings span{color:#65666c;font-size:12px;display:grid;gap:4px}
+.readings b{font:500 13px ui-monospace,Menlo,monospace;color:#1b1c1e}
+.readings span:first-child{border-left:4px solid #37383a;padding-left:8px}
+#activity{color:#242528}
+#options p{line-height:1.5}
+@media(max-width:960px){.segment button{padding-inline:8px}#compare span{display:none}}
+@media(max-width:680px){
+ .toolbar{gap:4px;padding-inline:8px}.segment{flex:1}.segment button{flex:1;padding:0 3px;font-size:clamp(10px,3vw,12px)}
+ #compare{width:35px;padding:0}.readhead select{width:144px;font-size:12px}.readhead button{padding-inline:7px}
+ #dynamics{margin-bottom:8px;width:94%}.readings span{font-size:10px}.readings b{font-size:11px}
+ .readings span:first-child{padding-left:4px}
+}
+@media(max-height:510px){
+ #stage:has(#dynamics:not([hidden])){grid-template-rows:minmax(0,1fr) auto}
+ #stage:has(#dynamics:not([hidden])) #views{grid-row:1}
+ #dynamics{margin-bottom:3px;padding-top:2px}
+ .readhead select,.readhead button{height:28px}.readings{margin:2px 0}.readings span{font-size:10px}.readings b{font-size:11px}
+}

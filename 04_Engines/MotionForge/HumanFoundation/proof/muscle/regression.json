@@ -1,0 +1,221 @@
+{
+  "htmlSha256": "339716f28a4846bbddddb5d798ac8d4745889fdf5a8a7d09969560966aca1fa5",
+  "started": "2026-12-22T22:23:06.109Z",
+  "baselineInput": "C03 preflight ID and parent fixture only",
+  "jobs": {
+    "check": "0",
+    "study-ui": "0",
+    "hand-ui": "0",
+    "plates-integrity": "0",
+    "study-check": "0",
+    "study-surface": "0",
+    "test": "0",
+    "free-axes": "0",
+    "qualify-hands": "0",
+    "integrity": "0",
+    "contact": "0",
+    "pads": "0",
+    "muscle-check": "0",
+    "schema": "0"
+  },
+  "poses": 49,
+  "studies": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H",
+    "Indy",
+    "Melon",
+    "Stalefish"
+  ],
+  "browser": {
+    "time": "2026-12-22T22:23:06.331Z",
+    "offline": true,
+    "desktop": {
+      "version": "159.0.8154.113",
+      "viewport": {
+        "width": 1120,
+        "height": 700
+      },
+      "passes": true,
+      "reset": true,
+      "timeline": true,
+      "comparisons": true,
+      "download": {
+        "single": 279311,
+        "passes": 153400,
+        "views": 266319,
+        "family": 284804,
+        "sequence": 277378,
+        "pose": 69849,
+        "points": 11279
+      },
+      "repeatPNG": true,
+      "errors": []
+    },
+    "phone": {
+      "version": "159.0.8154.113",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "passes": true,
+      "touch": {
+        "before": [
+          1.4300000000000002,
+          0
+        ],
+        "turn": [
+          1.4300000000000002,
+          -16.45
+        ],
+        "zoom": [
+          0.7040000000000001,
+          -16.45
+        ]
+      },
+      "reset": true,
+      "timeline": true,
+      "comparisons": true,
+      "errors": []
+    }
+  },
+  "contacts": {
+    "Mountain": {
+      "steps": 132,
+      "locked": 136,
+      "failures": 0,
+      "reach": 7.632783294297951e-17,
+      "bend": 60.416454260006915,
+      "drift": 1.1102230246251565e-16,
+      "min": 0,
+      "peakGap": 0,
+      "low": 0,
+      "lowestJoint": 0.004281346805157735
+    },
+    "Wheel": {
+      "steps": 66,
+      "locked": 132,
+      "failures": 0,
+      "reach": 3.469446951953614e-17,
+      "bend": 82.52561611443123,
+      "drift": 5.551115123125783e-17,
+      "min": 0,
+      "peakGap": 0,
+      "low": 0,
+      "lowestJoint": 0.005007676620400605
+    },
+    "Plank": {
+      "steps": 132,
+      "locked": 136,
+      "failures": 0,
+      "reach": 2.0816681711721685e-17,
+      "bend": 72.39547706617279,
+      "drift": 0,
+      "min": 0,
+      "peakGap": 0,
+      "low": 0,
+      "lowestJoint": 0.0050076766204006605
+    },
+    "Weddle": {
+      "steps": 99,
+      "locked": 35,
+      "failures": 0,
+      "reach": 1.1482646423443606e-16,
+      "bend": 45.23079820486967,
+      "drift": 8.777083671441753e-17,
+      "min": -3.010552279778672e-08,
+      "peakGap": -2.7054986246558693e-08
+    },
+    "Indy": {
+      "steps": 99,
+      "locked": 35,
+      "failures": 0,
+      "reach": 1.1488122123569315e-16,
+      "bend": 45.230798204869686,
+      "drift": 8.886119947416683e-17,
+      "min": -3.041515286546573e-08,
+      "peakGap": -2.6953346254346075e-08
+    },
+    "Melon": {
+      "steps": 99,
+      "locked": 35,
+      "failures": 0,
+      "reach": 2.2381557166587136e-16,
+      "bend": 39.45417236539637,
+      "drift": 1.1443916996305594e-16,
+      "min": -3.051759188974282e-08,
+      "peakGap": -2.6629999155466932e-08
+    },
+    "Stalefish": {
+      "steps": 99,
+      "locked": 35,
+      "failures": 0,
+      "reach": 1.242179452748298e-16,
+      "bend": 39.45417236539637,
+      "drift": 1.2794688166302258e-16,
+      "min": -3.0497049685086763e-08,
+      "peakGap": -2.7246568262001558e-08
+    }
+  },
+  "muscles": {
+    "curl": {
+      "focus": "RightBiceps",
+      "frames": 217,
+      "maxBoneError": 3.3306690738754696e-16,
+      "peakStep": 0.019139877559351266,
+      "boost": 0,
+      "velocity": [
+        -0.1020285327879078,
+        0.08833804876324902
+      ],
+      "peakActivation": 0.8420928491499351,
+      "peakElastic": 0.36222082403027983
+    },
+    "jump": {
+      "focus": "RightQuadriceps",
+      "frames": 151,
+      "maxBoneError": 3.3306690738754696e-16,
+      "peakStep": 0.1858053561295995,
+      "boost": 0.5355082913043855,
+      "velocity": [
+        -0.27895641501065827,
+        0.4123921798086361
+      ],
+      "peakActivation": 0.9992648712296578,
+      "peakElastic": 0.5979222795737298,
+      "pelvisAdvanceM": 0.06724007568714385
+    },
+    "land": {
+      "focus": "RightQuadriceps",
+      "frames": 133,
+      "maxBoneError": 3.3306690738754696e-16,
+      "peakStep": 0.12732136133713393,
+      "boost": 0,
+      "velocity": [
+        -0.10842424203042711,
+        0.30150303807512824
+      ],
+      "peakActivation": 0.9999934769066471,
+      "peakElastic": 0.5729372624106781
+    }
+  },
+  "surface": {
+    "curl": {
+      "peakDisplacementMm": 13.853993197325252,
+      "verticesOverPointOneMm": 55941
+    },
+    "jump": {
+      "peakDisplacementMm": 18.047275111475383,
+      "verticesOverPointOneMm": 71272
+    },
+    "land": {
+      "peakDisplacementMm": 16.985899626032154,
+      "verticesOverPointOneMm": 70355
+    }
+  }
+}

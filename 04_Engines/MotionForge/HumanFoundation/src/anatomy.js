@@ -1,3 +1,4 @@
+import {bindSurface} from './muscleSurface.js'
 import {footField,toeSection,ankleSection} from './morphology.js'
 import * as T from 'three'
 import {rest,V,Q,rad,digits,stages,toes,joints} from './motion.js'
@@ -397,6 +398,7 @@ export function body(){
    for(const [i] of zone)for(let j=0;j<3;j++)pos.array[3*i+j]=temporary[3*i+j]
   }
  }
+ let muscleSurface
  function deform(state){
   keys.forEach((k,i)=>{
    const a=state.nodes[k],b=ref[i]
@@ -550,6 +552,10 @@ export function body(){
   // Model compliant pads only within 6 mm. Leave larger intersections measurable.
   if(!state.board)for(let i=1;i<pos.array.length;i+=3){
    const y=pos.array[i]; if(y<0&&y>-.012)pos.array[i]=y*Math.max(0,(-y-.006)/.006)
+  }
+  if(state.muscles||muscleSurface){
+   muscleSurface??=bindSurface(geo,rest,smooth,keys,ids,wt)
+   muscleSurface(state)
   }
   pos.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingBox();return geo
  }

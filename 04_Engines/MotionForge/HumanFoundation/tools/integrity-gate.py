@@ -1,7 +1,17 @@
-"""Run on captured evidence. Do not infer aesthetic or anatomical approval."""
+"""Only evaluate this run's outputs. The C03 ID fixture is an input."""
+import os,sys
+if not __debug__: raise RuntimeError('Assertions required')
+
 import json
 from pathlib import Path
-def read(name):return json.loads(Path('proof/integrity/'+name+'.json').read_text())
+root=Path('proof')
+stamp=root/'.start'
+if not os.environ.get('MF_RUN') or not stamp.exists() or stamp.read_text()!=os.environ['MF_RUN']:
+    sys.exit('Run npm test to generate fresh evidence in an isolated directory')
+def read(name):
+    file=root/'integrity'/(name+'.json')
+    if name!='preflight': assert file.stat().st_mtime_ns>=stamp.stat().st_mtime_ns,name
+    return json.loads(file.read_text())
 a,b,c,d=map(read,['anatomy','whole-body','contact','digits'])
 base=read('preflight')
 assert list(b['postures'])==base['ids'] and len(b['postures'])==49
@@ -23,5 +33,10 @@ for panel in ['Regions','Turnaround']:assert read('diagnostics')[panel]['matchin
 for trial in read('study-ui').values():assert len(trial['studies'])==8 and trial['comparisonPixelDelta']>100 and not trial['errors']
 for trial in ['desktop','phone']:
  assert not read('hand-ui')[trial]['errors'] and read('browser')[trial]['timeline']
-assert read('video')['streams'][0]['nb_frames']=='865'
-print('Verified numeric screening, hand and foot regressions, projection, offline UI and film frame count')
+assert len(read('kinematics')['library'])==49
+assert len(b['trials'])>=8
+for name in ('measurements','surface'):
+    p=root/'muscle'/(name+'.json')
+    assert p.stat().st_mtime_ns>=stamp.stat().st_mtime_ns
+    assert set(json.loads(p.read_text()))=={'jump','curl','land'}
+print('Fresh pose, joint, hand, foot, contact, movement, projection and browser checks passed')

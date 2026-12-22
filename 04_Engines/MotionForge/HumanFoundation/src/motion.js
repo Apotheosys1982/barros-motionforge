@@ -299,3 +299,4 @@ export function serialize(state,pose,list,profile){
  const i=list.indexOf(pose)
  return {schema:'MotionForge/HumanFoundation/3',id:pose.id,family:pose.family,profile:profile||pose.profile,bodyScale:1,space:'metres, +Y up, +Z forward, anatomical left +X. Quaternion XYZW',local,landmarks,support:state.support,grasps:state.grasps,blocked:state.blocked,contacts:state.contacts,movementEnvelope:profiles[profile||pose.profile].slice(0,3),entry:list[(i+list.length-1)%list.length]?.id,exit:list[(i+1)%list.length]?.id}
 }
+export {createModel,groups,studyTrack,trials} from './muscles.js'

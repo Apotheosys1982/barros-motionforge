@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const url='https://barros-motionforge.netlify.app/'
 const title='MotionForge Studio · BARROS Spatial'
-const summary='Explore 49 human poses, play movement sequences and inspect the same motion in silhouette, structural and skeletal views.'
+const summary='Compare a countermovement jump with Study B, inspect estimated muscle activation and explore 49 poses in four synchronized views.'
 const alt='A running pose rendered in silhouette, structural and skeletal views in MotionForge Studio.'
 const html=fs.readFileSync('04_Engines/MotionForge/HumanFoundation/HumanFoundationLab.html','utf8')
 const meta={
@@ -12,7 +12,7 @@ const meta={
 }
 const head=['<title>'+title+'</title>','<link rel="canonical" href="'+url+'">','<link rel="manifest" href="/site.webmanifest">','<link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png">','<link rel="icon" sizes="32x32" type="image/png" href="/icon-32.png">',
  ...Object.entries(meta).map(([k,v])=>'<meta '+(k.startsWith('og:')?'property':'name')+'="'+k+'" content="'+v+'">'),
- '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'WebApplication',name:'MotionForge Studio',url,description:summary,image:url+'motionforge.png',author:{'@type':'Person',name:meta.author},applicationCategory:'DesignApplication',operatingSystem:'Web',browserRequirements:'WebGL 2',softwareVersion:'0.2.1'})+'</script>'].join('\n')
+ '<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@type':'WebApplication',name:'MotionForge Studio',url,description:summary,image:url+'motionforge.png',author:{'@type':'Person',name:meta.author},applicationCategory:'DesignApplication',operatingSystem:'Web',browserRequirements:'WebGL 2',softwareVersion:'0.3.0'})+'</script>'].join('\n')
 const output=html.replace(/<title>.*?<\/title><link rel="icon" href="data:,">/,()=>head)
 assert(output.includes(head)&&output.slice(output.indexOf('<style>'))===html.slice(html.indexOf('<style>')))
 const sizes=[32,180,192,512]
