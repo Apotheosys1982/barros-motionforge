@@ -1,25 +1,100 @@
 {
-  "order": "MF-PRESERVATION-002",
-  "timestamp": "2026-12-22T19:49:07.484160+00:00",
-  "status": "Engineering checkpoint. Human acceptance pending",
+  "order": "MF-HUMAN-REFINEMENT-002",
+  "timestamp": "2026-12-22T20:51:31.130092+00:00",
+  "version": "0.2.0-rc.3",
   "product": "BARROS MotionForge",
   "app": "MotionForge Studio",
-  "version": "0.1.0",
-  "parentRevision": "687c4e4dd54bce2ba5ad066876ca988ed1acf10e",
-  "foundation": "1.2.1",
-  "url": "https://barros-motionforge.netlify.app/",
-  "deployment": "6b2ad3bbd21d62413f5c0162",
-  "evidence": [
-    "Built with independent npm ci and verified 290 inherited pins",
-    "Chrome desktop and touch emulation, offline and live, 49 poses, 113 landmarks, 3 switches",
-    "Compared social image bytes and inspected public head tags"
+  "parentRevision": "e6e71972a502bd1a847a95a0096b360ee3d7fb89",
+  "foundation": "1.2.1 with local morphology revision",
+  "status": "Local review only",
+  "publicRelease": false,
+  "operatorAccepted": null,
+  "productionPromotion": false,
+  "physicalPhoneAcceptance": null,
+  "postures": 49,
+  "mesh": [
+    167366,
+    334732,
+    1
   ],
-  "remoteRecovery": "See release receipt for tagged recovery",
-  "unqualified": [
-    "physical iPhone",
-    "anatomical acceptance",
-    "production character transfer"
+  "handCases": 16,
+  "digitTests": 30,
+  "toeChecks": 28,
+  "sequences": 11,
+  "frames": 5711,
+  "movingMeshSamples": 283,
+  "ankles": {
+    "Left": {
+      "heel": [
+        0.000345,
+        0.001114
+      ],
+      "medial": [
+        0.000274,
+        0.000375
+      ],
+      "lateral": [
+        0.009693,
+        0.017079
+      ],
+      "floor": [
+        0,
+        1.7e-05
+      ],
+      "toeZ": [
+        -20.076336,
+        -20.076336
+      ],
+      "heelY": [
+        49,
+        136.341466
+      ]
+    },
+    "Right": {
+      "heel": [
+        0.000345,
+        0.001114
+      ],
+      "medial": [
+        0.000274,
+        0.000375
+      ],
+      "lateral": [
+        0.009693,
+        0.017079
+      ],
+      "floor": [
+        0,
+        1.7e-05
+      ],
+      "toeZ": [
+        -20.076336,
+        -20.076336
+      ],
+      "heelY": [
+        49,
+        136.341466
+      ]
+    }
+  },
+  "minTransverseGapMm": 0.4148930311203003,
+  "spanningTriangles": 0,
+  "verified": [
+    "Legacy integrity-gate on scratch outputs. Historical 865-frame assertion retained separately from new films.",
+    "Offline Chrome desktop and emulated touch viewport. Pass projection parity, timeline, comparison, exports.",
+    "36 angles per side. Heel and malleolar sample residuals in mm. See lift.json and clefts.json."
   ],
+  "inspected": [
+    "Four ankle views",
+    "Selected frames of all four new films",
+    "Whole-body sheets"
+  ],
+  "limits": [
+    "Sampled geometry. No exhaustive collision proof or validated biomechanics.",
+    "Inner prominence remains softer and raised toe transition more angular. Grip correspondence remains subjective.",
+    "No physical phone test of this build. No remote publication or recovery claim."
+  ],
+  "previousReceipt": "e6e71972a502bd1a847a95a0096b360ee3d7fb89:BLACKBOX.json",
   "pinned": {
     ".agents/skills/human-foundation/SKILL.md": "f48811cd27fddf41df9316275c0b125273e34a0251e68ea253e4055c60b221ea",
     ".gitignore": "9d2b72c0bfec8f58630f8c9ddad9a5b7a0b515c9d1cd9f2756fdf4efdf74c26e",
@@ -28,7 +103,7 @@
     "04_Engines/InkForge/src/post.glsl": "a5020fe489fe051fd2742f2f6282a6780adfd70a8d96e80b86615eaf79dca040",
     "04_Engines/InkForge/src/vertex.glsl": "6bb5295a80c36b040ccd2cc7fe53b6eb70d6b0a7169e3cd750499be1dc19f631",
     "04_Engines/MotionForge/HumanFoundation/HandProfiles.json": "9e97320918e2583a4b7f3c12698b6be97fe2f42aed1518cd43aca7827f35dd28",
-    "04_Engines/MotionForge/HumanFoundation/HumanFoundationLab.html": "15c674f9574262e511376cef6975c2bd5b12b223c5f9f61746fa102d2b1f369c",
+    "04_Engines/MotionForge/HumanFoundation/HumanFoundationLab.html": "7a078bd9fdf81e875ad7e387b153257195b3ec909cb7d4b9eeedb85d5b4bd029",
     "04_Engines/MotionForge/HumanFoundation/MotionForge.mjs": "a358b9b6a2020e1a256daf94aee98434015d6780068b01bdf78eaa3198bf37ab",
     "04_Engines/MotionForge/HumanFoundation/Open Human Foundation.command": "f9255ee712c44199cf74d6332648ff739ff1aae08679cbfc72af78b0d6a75de6",
     "04_Engines/MotionForge/HumanFoundation/Postures.json": "64ac7f468f348982ca44fba77e806d9a5c358eccdefdc7fa759580c0cf529d72",
@@ -44,6 +119,7 @@
     "04_Engines/MotionForge/HumanFoundation/docs/Integrity-AAR.md": "5f02b39e23797642b86236420768eb68b26bb024e90260c7ec9901daa7f3f0d8",
     "04_Engines/MotionForge/HumanFoundation/docs/Integrity-recovery.md": "77263d8bfa98ba3a8f1e48acdf087449306c8780dedb26e1cfc35898541e876d",
     "04_Engines/MotionForge/HumanFoundation/docs/Integrity.md": "96506abf613fdc42c21a66882203a9251cd292b4f909c9e360e3392613737ca7",
+    "04_Engines/MotionForge/HumanFoundation/docs/Refinement-002.md": "72d76aeac70eba47b2390df1efc250df600df6257bd80d45047ef5c1ae4c2ba1",
     "04_Engines/MotionForge/HumanFoundation/docs/Shoulder-review.md": "996a27daac4a9a52e89e74ebd846f03dd560ca1667300a381611464ecf78a936",
     "04_Engines/MotionForge/HumanFoundation/docs/after-action.md": "2fd234acc84ac170949224493ce56bcda84fd10780648695d0a198bbc86230b5",
     "04_Engines/MotionForge/HumanFoundation/docs/architecture.md": "3756061c8fc14b2dea222aed6dc4a0852dc98bfc374fd86b920b30cb0ba84066",
@@ -52,7 +128,7 @@
     "04_Engines/MotionForge/HumanFoundation/docs/recovery.md": "70ff2d30f3fcac30c8ad9bfa3c7c46b9e376c6ef9784704960d3db36ae6fa28b",
     "04_Engines/MotionForge/HumanFoundation/docs/review.md": "0c3d7ab7b457bffb7f894831d72233932ca185f20d91812d10d7dc743b8cfc69",
     "04_Engines/MotionForge/HumanFoundation/proof/Athletic.png": "9e7439f9627833fe58ba519b8cb9ba952478047bb859c9430234f8b930ea38ec",
-    "04_Engines/MotionForge/HumanFoundation/proof/BLACKBOX.json": "94fcf507b47a4b2b87d1b0cfc0f3ce2ffa07140fd67326de98e34d9a0802f620",
+    "04_Engines/MotionForge/HumanFoundation/proof/BLACKBOX.json": "5d96fe7ea4bfbf737d24428cd3cd9179246bea6145cce1fe855f85a0efad84ef",
     "04_Engines/MotionForge/HumanFoundation/proof/C01/0--90.png": "0f591e37a5863842f00d29091ca5e0b777c38c55feae398ec16e593490f37510",
     "04_Engines/MotionForge/HumanFoundation/proof/C01/0-0.png": "639632607dfdac2e21fc6cafc9877cc2091657e594bdd77c1b52f6b87e628054",
     "04_Engines/MotionForge/HumanFoundation/proof/C01/0-143.png": "924da3c53164d42a1d6b1cac5e1294873ae3c9eac4439b38ff2cf2f1bc503f8f",
@@ -253,14 +329,55 @@
     "04_Engines/MotionForge/HumanFoundation/proof/pre-C02/wrist.json": "9b34c405029fe1c1dd9fa2c62696b48e3523f919755a2a4271933cded77b9b60",
     "04_Engines/MotionForge/HumanFoundation/proof/preserved.json": "4bacb56e2477b99b667cf25da2dc322d653bc49f2e47f1d2861b473538d6a0b9",
     "04_Engines/MotionForge/HumanFoundation/proof/previous-scope": "1c9919460ecf622a6daed7a61aca341a4509a24eefca688f929a4a21b9ed3171",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Ankle-Silhouette.png": "9dc45b40d96264b07b1a436de6751755260b6c15cd120269e946a6d64fe3e800",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Ankle-Skeletal.png": "522e5e57da3d3d6eccd9df629c569e16e7336a9371f6b09bc9bade3a3782aa19",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Ankle-Structural.png": "d3d0c0f2f45e5cd5e672968a380b498f8b695b6fc54e8836ef7c0a4af24afff6",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/BLACKBOX.json": "3a6cc8bdb22d15acf0c13f506f13360596d94f53738dc3dcf4567e568cf77a1b",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Body.mp4": "7cdc17dccf46e3417207a1ff681453351cc9261348c50eb91d9abc375a2e20de",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Contacts.png": "dc39c66d9ca2e5d9da905a0677e11f963ca080011626e40df689516bc12d9abc",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Feet-Silhouette.png": "d01f2cd8811204cc30ba503e90cc67a4092ec34c38d2507f9e207e5ba1be3b50",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Feet-Skeletal.png": "8f23ea2d913c4dc8d57e41572e15d24060cada3f518443655119469e72f7684e",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Feet-Structural.png": "d9cef8860b7443ab8c759a104dc4d6f32c878967c60c883d97f5a4c0938feb48",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Feet-passes.png": "3fc0e3fdeb5639c59e2396e0bd12f8ce2d9812ae0aad4e135ac84e873696a0ff",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Feet.png": "1ce9703ad1147d341278f8c90357ff39609092d4a5496fa23669e69f419a3920",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Foot.mp4": "18df443a80b286f07cc1418fa627df737c95b507fc89fe45b5f1ba57ee144061",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Hand.mp4": "1d45000f5b479aa7346cec00179ab2fc747600d6b781bc7d4f559ca6354fc9f4",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Hands-Silhouette.png": "253e476101e4bba6c7fdc7f739c916cfe167c0e81fda565288db65823ba0d5b0",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Hands-Skeletal.png": "7056f8d854a7c7ab419f8653d3c5ec4707c0a739a8a34fd82bc0a98a1b0099c9",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Hands-Structural.png": "d7c779bccfd42f6480e8dc2285c919a7cf96c04c1e8c2222868584a6d72d02a7",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Hands-passes.png": "d8d243e97ced5aba497d9e0b7d82fd216a9a4b9da03ad10e46db51eab6f8cb0e",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Hands.png": "8e7f271287129de3cbe31502a66902d9e4b9cff915cbeb6ff553b8a8eed67a37",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Lift.mp4": "6df8ae77062e6339d7ddc36f8e5dc9a9b779beae320b974c9da8e35d0f3e8c7a",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Postures.png": "897caca2c3f1ef26a1e2a6f466a0e723a52f87889367bb658dcec3a4e520138d",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Regions.png": "e5cd1a408cc66b29d5075cf9b201e9418fc6410c0a7df7a4e433bc33fdf005b1",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/Turnaround.png": "e4d72e71b77c024d3ab8ccb4f5e3b26ebe2cb4c15fba19b02bc448e7865f51e7",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/anatomy.json": "b668ace7cfd212230d198f26da97f5d147ab89a183e768fc61eec578dbff2440",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/ankle-authority.sha256": "c253c86a3f8316f666b0e9499918a04d50ec368897dc65aa63cec81e3613452d",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/authority.sha256": "cc218717b6003fbf9ed2a6ed279480424bc89c3cc9aa0ea9fb72af986ea10b33",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/browser.json": "70dcb85b7d638a250ef5d51cd7c82eb4ac55950e9a88dc110ac6fbfebb879051",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/clefts.json": "9cc65ebf30d32dbb8de1c572ea3c91ceda150e0a0fd666e5e984d6511dcd5a60",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/contact.json": "4d654b0b22e001484f80e61f374e6fe842cabc9a1ebe1c0d5b15bd35395f8854",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/contacts.json": "8dc9e8345ed1bcc149fdf1cef3842e5a4d9d4bf8cef66c1b4785e1a22288ee38",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/diagnostics.json": "2805fc90ef377832e9d51bfd1ef2b8e0df48f383cbd55aa2b9514337d3964091",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/digits.json": "c61fd1816ae5fc827b69ee7c3d7d23464ab5f0436514952b5697081a371f55cf",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/films.json": "074fa26d5e7cb5d010c39525e2704bea5ab3edada4b756010ddc9c2d4bdc7c92",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/hand-ui.json": "ab5f412ae6915eca2bb63ffda65bec9a999be04fb1788969eb51912000c71f7a",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/kinematics.json": "6a76f52ae1baed472c259c0a9c3fd6c93842ebab6103a683a92c488378fe7c7b",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/ledger.jsonl": "d5d3fff0373f2ced257ccd6fc6349c84332fbeed3b5c736ba41084bb37ddcb5c",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/lift.json": "d8f06b42537f0f7477105fc4f14d53d96832dc5b1e085fee2386dadce67428b2",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/pads.json": "b23b3b2d6da3dda9f77aeb2fbb810a201b15b9e4b8f88de173a07023c63331fe",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/study-ui.json": "9f13fc58ff3ebe50e0e2169e6cedff3b3b1d1a04900eeffc0d22c22f4715feaa",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/unloaded.json": "d65e75fa2f0c01f4f0286dfa0d91bc2b42bff6e50fc8b3c2bb9eb5cf7efec104",
+    "04_Engines/MotionForge/HumanFoundation/proof/refinement/whole-body.json": "acefb13d266ba972dd702632a708c0fe0792331e9e6f8b930b6a1825527eb5c7",
     "04_Engines/MotionForge/HumanFoundation/scope.json": "e0097b3d48a15b0b5883b02ec5fb05b9aa343440d7316f04ce2fa5019e9146fd",
-    "04_Engines/MotionForge/HumanFoundation/src/anatomy.js": "a67d1c7cdd1fb9cf12d19b4917df5eccea1db23e8d2a95bcc101fdade7388d2b",
+    "04_Engines/MotionForge/HumanFoundation/src/anatomy.js": "e7a97345be18aec6c573d71aba172800c54a542edfe8def36b82ac774e6d8176",
     "04_Engines/MotionForge/HumanFoundation/src/app.js": "bdf16f57977b0e9dea2e3f4a465ba9e4e75789ccb38202574960b57f8774f1a0",
     "04_Engines/MotionForge/HumanFoundation/src/contact.js": "a45a658ca02c2490f543df5e8d0306bf05deebd0f68684c4f4694534fa973a63",
     "04_Engines/MotionForge/HumanFoundation/src/digits.js": "0e8a8a0c50e1d9f41701fdbb130204b119394f3df2acc500d0813df53e4339d1",
     "04_Engines/MotionForge/HumanFoundation/src/export.js": "ddb6737cd99111076e9b6e2e77882c45f2d168862b3a8322336bd692ba754b27",
     "04_Engines/MotionForge/HumanFoundation/src/feet.js": "d07ed38e0540faf57f7a4bd423ba902180e83096e57abb220e06b028e2ca8f06",
     "04_Engines/MotionForge/HumanFoundation/src/ink.js": "ede1765421c225b0e01167356d80a012080b6d1d12e309bde02358e00874c5bc",
+    "04_Engines/MotionForge/HumanFoundation/src/morphology.js": "cc19f377870629d10c24f260895dd57efb33399b760cd5ee09aaf1d68042cf66",
     "04_Engines/MotionForge/HumanFoundation/src/motion.js": "2c96825ae9823393a3cc02c068dcada94e52cfe19951396763ec979d4913f7b4",
     "04_Engines/MotionForge/HumanFoundation/src/page.html": "02b541fc79aab9e08fd91a7c7d8fcf5b53e6b6b471ba8ed6f39ce379fb0e39f0",
     "04_Engines/MotionForge/HumanFoundation/src/poses.js": "7aa9f89b40fd96b79a8301c87c2f1a44e2ce51b31f14c0df9ed227bc3743da4f",
@@ -291,6 +408,14 @@
     "04_Engines/MotionForge/HumanFoundation/tools/inspect.mjs": "8b914e525b20f6c3bb232c17746c7b55516eabbb2fa7eb1e4a9729c3b3603f51",
     "04_Engines/MotionForge/HumanFoundation/tools/integrity-gate.py": "5d44779c373a96ccebd5e006f7aec23bf6b65c017d03c4503d33e4ef5f138f2b",
     "04_Engines/MotionForge/HumanFoundation/tools/integrity.mjs": "14f9e26d9cc36fdd89acb2fdf291d51571e1c736b16df78c7c546bd8f2cd2944",
+    "04_Engines/MotionForge/HumanFoundation/tools/morph-ankles.mjs": "57090997867b1376997aaf87da3be9fadf8ba111b1ee3a65683b17467d62ba93",
+    "04_Engines/MotionForge/HumanFoundation/tools/morph-clefts.mjs": "a66025c7efd20e237e8ba3c6d5567a2cff3e21e632fbe31300a73b1e72d154b5",
+    "04_Engines/MotionForge/HumanFoundation/tools/morph-contact.mjs": "753366d83893e93020c0293dced3c95fcd016950376b1f2e01fc7af7c88fb5e1",
+    "04_Engines/MotionForge/HumanFoundation/tools/morph-film.mjs": "0e173c60cf08bdbfc5faf7e8479eb45a7cdedef66de561af2d28e18da92de162",
+    "04_Engines/MotionForge/HumanFoundation/tools/morph-landmarks.mjs": "84693d362fec4e9e9f9b5a1525dd493251ab65e028d77ece2c723dae157540b3",
+    "04_Engines/MotionForge/HumanFoundation/tools/morph-lift.mjs": "6770806fadafcba6518d47e0b903b55c01ed2e5640251847416672bd94d4dcd7",
+    "04_Engines/MotionForge/HumanFoundation/tools/morph-sheets.mjs": "cc49508f6bc9b8ce179f90aa60931f9a14db20d18eddf11b426f18ab4c302c45",
+    "04_Engines/MotionForge/HumanFoundation/tools/morph-views.mjs": "176d7574ef9a7ff7a2f0536bdb9024c17b339b6d8fb4fb3da70a62784ce9b155",
     "04_Engines/MotionForge/HumanFoundation/tools/neck.js": "0a7c9afed3bb79d373eab136377bd7038e242474c00271b723c634800cf68bd3",
     "04_Engines/MotionForge/HumanFoundation/tools/neck.mjs": "764c9f60babbcf79c32b47ecb0e445a05b8c0609adba592afe3165a877cef04a",
     "04_Engines/MotionForge/HumanFoundation/tools/open.mjs": "d9771c1b45336089b8b43cc38631201b2fee949fa496d147d2141a4183a90c46",
@@ -329,7 +454,7 @@
     "AGENTS.md": "357bf6a6b3ed3943c1223f246086aa2f0b308a0064df694d2c9b3503d5196f7e",
     "ARCHITECTURE.md": "0df5c22e4aa54e691a71d369aec4666f90fdd5de42c55df002a962068f7a8a74",
     "CAPABILITIES.md": "c06a48c70cbb8a02c09077e7dd3fe333b5cb03ddb00e1acfb16071f895467927",
-    "CHANGELOG.md": "7624e8741d9be3c2138be305d8333d83f003d2c99ad0f5de0955e1e4c2a78d74",
+    "CHANGELOG.md": "3e5655bbbf1ea29ea3105f0f42e8a45992f6e1dd76e77e15689a88d398dafbe6",
     "QUICKSTART.md": "b5055f7331ca236822158febdf595a3db12b04f50651a9758eb9ac76418c05c2",
     "README.md": "2c0e2a3b5035e91362675d192d2b0fe4ff26657733b6b18233c518457c3e431a",
     "docs/MF-Human-1.2.1-recovery.json": "08d2cb8217acd90af6f64dbe9fe9ae86912da07e7630a3d659b2a4102f3e9813",
@@ -351,16 +476,5 @@
     "tools/integrity.py": "37837ffd38b39fe01df9ac9e6ff5661313c848643cec1d3f2174f33cfd697043",
     "tools/site.mjs": "c996ae61915b6dafb814e99529918685f136775fbb3e26425adabbf7c4c25705",
     "tools/smoke.mjs": "aad4849baefeab5461483189efeedce1f134f435418c1d8665a874bb2a638ff5"
-  },
-  "visibilityCorrection": {
-    "recorded": "2026-12-22T20:16:46.422904+00:00",
-    "order": "MF-PRESERVATION-002",
-    "step": 10,
-    "stage": "Public GitHub correction",
-    "operatorDirection": "Make barros-motionforge public for proof of work.",
-    "issue": "Agent applied public direction only to Netlify and misattributed continued privacy in BLACKBOX-INTEGRATION-002.json.",
-    "action": "Changed GitHub visibility to public and corrected the active documentation. Original tag preserved.",
-    "result": "Anonymous GitHub API public, repository page HTTP 200, anonymous v0.1.0 clone c88344ce9e1ff9800df6aa7f3015b8aad6604b3a, 330 pins verified.",
-    "limits": "Anatomical acceptance and device performance remain open."
   }
 }

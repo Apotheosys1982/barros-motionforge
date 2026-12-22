@@ -1,158 +1,103 @@
 {
-  "order": "MF-HUMAN-INTEGRITY-001",
-  "version": "1.2.1",
-  "timestamp": "2026-12-22T19:35:02.626172+00:00",
-  "supersedes": "e3258643b8f1d21f75c52e872a17c343590c16c8",
-  "classification": [
-    "Implemented",
-    "AutomaticallyVerifiedWithinScope",
-    "VisuallyInspected",
-    "AnatomicallyUnqualified"
-  ],
-  "operatorAccepted": null,
+  "order": "MF-HUMAN-REFINEMENT-002",
+  "timestamp": "2026-12-22T20:51:31.130092+00:00",
+  "version": "1.2.1-refinement.3",
+  "product": "BARROS MotionForge",
+  "app": "MotionForge Studio",
+  "parentRevision": "e6e71972a502bd1a847a95a0096b360ee3d7fb89",
+  "foundation": "1.2.1 with local morphology revision",
+  "status": "Local review only",
   "publicRelease": false,
+  "operatorAccepted": null,
   "productionPromotion": false,
   "physicalPhoneAcceptance": null,
-  "geometry": [
-    166734,
-    333512,
+  "postures": 49,
+  "mesh": [
+    167366,
+    334732,
     1
   ],
-  "hierarchy": "63 inherited, 113 total including helper frames and tips",
-  "postures": 49,
-  "handJoints": 30,
   "handCases": 16,
+  "digitTests": 30,
   "toeChecks": 28,
-  "trials": [
-    "A",
-    "B",
-    "C",
-    "D",
-    "E",
-    "F",
-    "G",
-    "H",
-    "Indy",
-    "Melon",
-    "Stalefish"
-  ],
-  "samples": 5711,
+  "sequences": 11,
+  "frames": 5711,
   "movingMeshSamples": 283,
-  "criteria": [
-    "tools/integrity-gate.py",
-    "tools/axilla-gate.py"
-  ],
-  "diagnostics": {
-    "browser": "159.0.8154.113",
-    "Turnaround": {
-      "panels": 18,
-      "matchingProjectionPairs": 12
+  "ankles": {
+    "Left": {
+      "heel": [
+        0.000345,
+        0.001114
+      ],
+      "medial": [
+        0.000274,
+        0.000375
+      ],
+      "lateral": [
+        0.009693,
+        0.017079
+      ],
+      "floor": [
+        0,
+        1.7e-05
+      ],
+      "toeZ": [
+        -20.076336,
+        -20.076336
+      ],
+      "heelY": [
+        49,
+        136.341466
+      ]
     },
-    "Regions": {
-      "panels": 18,
-      "matchingProjectionPairs": 12
-    },
-    "Postures": {
-      "panels": 49,
-      "matchingProjectionPairs": 0
-    },
-    "C03": {
-      "panels": 8,
-      "matchingProjectionPairs": 0
-    },
-    "Contacts": {
-      "panels": 9,
-      "matchingProjectionPairs": 0
-    },
-    "errors": []
+    "Right": {
+      "heel": [
+        0.000345,
+        0.001114
+      ],
+      "medial": [
+        0.000274,
+        0.000375
+      ],
+      "lateral": [
+        0.009693,
+        0.017079
+      ],
+      "floor": [
+        0,
+        1.7e-05
+      ],
+      "toeZ": [
+        -20.076336,
+        -20.076336
+      ],
+      "heelY": [
+        49,
+        136.341466
+      ]
+    }
   },
-  "sampling": "No benchmark in 1.2.1",
-  "findings": "docs/Shoulder-review.md",
-  "deferred": [
-    "Production geometry and identity",
-    "Operator anatomical acceptance",
-    "Physical iPhone qualification",
-    "Force simulation",
-    "Exhaustive self-collision",
-    "Public release"
+  "minTransverseGapMm": 0.4148930311203003,
+  "spanningTriangles": 0,
+  "verified": [
+    "Legacy integrity-gate on scratch outputs. Historical 865-frame assertion retained separately from new films.",
+    "Offline Chrome desktop and emulated touch viewport. Pass projection parity, timeline, comparison, exports.",
+    "36 angles per side. Heel and malleolar sample residuals in mm. See lift.json and clefts.json."
+  ],
+  "inspected": [
+    "Four ankle views",
+    "Selected frames of all four new films",
+    "Whole-body sheets"
   ],
   "limits": [
-    "No new performance sample. Previous target missed.",
-    "Capsule screening and sampled vertices",
-    "Heuristic board loads and negative margins",
-    "Inspect shoulder and crossed leg deformation",
-    "Sharp crease in extreme forward overhead reach. Physical iPhone untested."
+    "Sampled geometry. No exhaustive collision proof or validated biomechanics.",
+    "Inner prominence remains softer and raised toe transition more angular. Grip correspondence remains subjective.",
+    "No physical phone test of this build. No remote publication or recovery claim."
   ],
-  "historical": "C03 receipts and 1.2.0 performance, recovery and original Movement film remain historical. Rechecked contact, diagnostic sheets, whole-body and UI. Unchanged rig evidence inherited.",
-  "surface": {
-    "base": "e3258643b8f1d21f75c52e872a17c343590c16c8",
-    "at": "2026-12-22T19:29:35.262Z",
-    "units": "mm. Structural screen depth from lowest opaque silhouette pixel at x = \u00b1210 mm on the 90 degree side raise. World y up. Centerline arm height minus local silhouette floor.",
-    "runs": [
-      {
-        "measurements": [
-          {
-            "side": "Left",
-            "y": 309,
-            "pixelsPerMetre": 784.6153846153846,
-            "depth": 167.82870967106936
-          },
-          {
-            "side": "Right",
-            "y": 310,
-            "pixelsPerMetre": 784.6153846153846,
-            "depth": 169.1032194749909
-          }
-        ],
-        "triangles": 331008,
-        "islands": 1
-      },
-      {
-        "measurements": [
-          {
-            "side": "Left",
-            "y": 219,
-            "pixelsPerMetre": 784.6153846153846,
-            "depth": 53.122827318128174
-          },
-          {
-            "side": "Right",
-            "y": 220,
-            "pixelsPerMetre": 784.6153846153846,
-            "depth": 54.39733712204974
-          }
-        ],
-        "triangles": 333512,
-        "islands": 1
-      }
-    ],
-    "matchedProjectionPairs": 4
-  },
-  "lift": {
-    "matchedFrames": 240,
-    "passes": [
-      "Skeletal",
-      "Structural"
-    ],
-    "views": [
-      "Front",
-      "Rear"
-    ],
-    "metric": "All projected landmarks identical within each frame pair."
-  },
-  "skeletalFilm": {
-    "width": 900,
-    "height": 1080,
-    "r_frame_rate": "24/1",
-    "duration": "55.500000",
-    "nb_frames": "1332",
-    "side_data_list": [
-      {}
-    ]
-  },
+  "previousReceipt": "e6e71972a502bd1a847a95a0096b360ee3d7fb89:04_Engines/MotionForge/HumanFoundation/proof/BLACKBOX.json",
   "pinned": {
     "HandProfiles.json": "9e97320918e2583a4b7f3c12698b6be97fe2f42aed1518cd43aca7827f35dd28",
-    "HumanFoundationLab.html": "15c674f9574262e511376cef6975c2bd5b12b223c5f9f61746fa102d2b1f369c",
+    "HumanFoundationLab.html": "7a078bd9fdf81e875ad7e387b153257195b3ec909cb7d4b9eeedb85d5b4bd029",
     "MotionForge.mjs": "a358b9b6a2020e1a256daf94aee98434015d6780068b01bdf78eaa3198bf37ab",
     "Open Human Foundation.command": "f9255ee712c44199cf74d6332648ff739ff1aae08679cbfc72af78b0d6a75de6",
     "Postures.json": "64ac7f468f348982ca44fba77e806d9a5c358eccdefdc7fa759580c0cf529d72",
@@ -168,6 +113,7 @@
     "docs/Integrity-AAR.md": "5f02b39e23797642b86236420768eb68b26bb024e90260c7ec9901daa7f3f0d8",
     "docs/Integrity-recovery.md": "77263d8bfa98ba3a8f1e48acdf087449306c8780dedb26e1cfc35898541e876d",
     "docs/Integrity.md": "96506abf613fdc42c21a66882203a9251cd292b4f909c9e360e3392613737ca7",
+    "docs/Refinement-002.md": "72d76aeac70eba47b2390df1efc250df600df6257bd80d45047ef5c1ae4c2ba1",
     "docs/Shoulder-review.md": "996a27daac4a9a52e89e74ebd846f03dd560ca1667300a381611464ecf78a936",
     "docs/after-action.md": "2fd234acc84ac170949224493ce56bcda84fd10780648695d0a198bbc86230b5",
     "docs/architecture.md": "3756061c8fc14b2dea222aed6dc4a0852dc98bfc374fd86b920b30cb0ba84066",
@@ -376,13 +322,54 @@
     "proof/pre-C02/wrist.json": "9b34c405029fe1c1dd9fa2c62696b48e3523f919755a2a4271933cded77b9b60",
     "proof/preserved.json": "4bacb56e2477b99b667cf25da2dc322d653bc49f2e47f1d2861b473538d6a0b9",
     "proof/previous-scope": "1c9919460ecf622a6daed7a61aca341a4509a24eefca688f929a4a21b9ed3171",
-    "src/anatomy.js": "a67d1c7cdd1fb9cf12d19b4917df5eccea1db23e8d2a95bcc101fdade7388d2b",
+    "proof/refinement/Ankle-Silhouette.png": "9dc45b40d96264b07b1a436de6751755260b6c15cd120269e946a6d64fe3e800",
+    "proof/refinement/Ankle-Skeletal.png": "522e5e57da3d3d6eccd9df629c569e16e7336a9371f6b09bc9bade3a3782aa19",
+    "proof/refinement/Ankle-Structural.png": "d3d0c0f2f45e5cd5e672968a380b498f8b695b6fc54e8836ef7c0a4af24afff6",
+    "proof/refinement/BLACKBOX.json": "3a6cc8bdb22d15acf0c13f506f13360596d94f53738dc3dcf4567e568cf77a1b",
+    "proof/refinement/Body.mp4": "7cdc17dccf46e3417207a1ff681453351cc9261348c50eb91d9abc375a2e20de",
+    "proof/refinement/Contacts.png": "dc39c66d9ca2e5d9da905a0677e11f963ca080011626e40df689516bc12d9abc",
+    "proof/refinement/Feet-Silhouette.png": "d01f2cd8811204cc30ba503e90cc67a4092ec34c38d2507f9e207e5ba1be3b50",
+    "proof/refinement/Feet-Skeletal.png": "8f23ea2d913c4dc8d57e41572e15d24060cada3f518443655119469e72f7684e",
+    "proof/refinement/Feet-Structural.png": "d9cef8860b7443ab8c759a104dc4d6f32c878967c60c883d97f5a4c0938feb48",
+    "proof/refinement/Feet-passes.png": "3fc0e3fdeb5639c59e2396e0bd12f8ce2d9812ae0aad4e135ac84e873696a0ff",
+    "proof/refinement/Feet.png": "1ce9703ad1147d341278f8c90357ff39609092d4a5496fa23669e69f419a3920",
+    "proof/refinement/Foot.mp4": "18df443a80b286f07cc1418fa627df737c95b507fc89fe45b5f1ba57ee144061",
+    "proof/refinement/Hand.mp4": "1d45000f5b479aa7346cec00179ab2fc747600d6b781bc7d4f559ca6354fc9f4",
+    "proof/refinement/Hands-Silhouette.png": "253e476101e4bba6c7fdc7f739c916cfe167c0e81fda565288db65823ba0d5b0",
+    "proof/refinement/Hands-Skeletal.png": "7056f8d854a7c7ab419f8653d3c5ec4707c0a739a8a34fd82bc0a98a1b0099c9",
+    "proof/refinement/Hands-Structural.png": "d7c779bccfd42f6480e8dc2285c919a7cf96c04c1e8c2222868584a6d72d02a7",
+    "proof/refinement/Hands-passes.png": "d8d243e97ced5aba497d9e0b7d82fd216a9a4b9da03ad10e46db51eab6f8cb0e",
+    "proof/refinement/Hands.png": "8e7f271287129de3cbe31502a66902d9e4b9cff915cbeb6ff553b8a8eed67a37",
+    "proof/refinement/Lift.mp4": "6df8ae77062e6339d7ddc36f8e5dc9a9b779beae320b974c9da8e35d0f3e8c7a",
+    "proof/refinement/Postures.png": "897caca2c3f1ef26a1e2a6f466a0e723a52f87889367bb658dcec3a4e520138d",
+    "proof/refinement/Regions.png": "e5cd1a408cc66b29d5075cf9b201e9418fc6410c0a7df7a4e433bc33fdf005b1",
+    "proof/refinement/Turnaround.png": "e4d72e71b77c024d3ab8ccb4f5e3b26ebe2cb4c15fba19b02bc448e7865f51e7",
+    "proof/refinement/anatomy.json": "b668ace7cfd212230d198f26da97f5d147ab89a183e768fc61eec578dbff2440",
+    "proof/refinement/ankle-authority.sha256": "c253c86a3f8316f666b0e9499918a04d50ec368897dc65aa63cec81e3613452d",
+    "proof/refinement/authority.sha256": "cc218717b6003fbf9ed2a6ed279480424bc89c3cc9aa0ea9fb72af986ea10b33",
+    "proof/refinement/browser.json": "70dcb85b7d638a250ef5d51cd7c82eb4ac55950e9a88dc110ac6fbfebb879051",
+    "proof/refinement/clefts.json": "9cc65ebf30d32dbb8de1c572ea3c91ceda150e0a0fd666e5e984d6511dcd5a60",
+    "proof/refinement/contact.json": "4d654b0b22e001484f80e61f374e6fe842cabc9a1ebe1c0d5b15bd35395f8854",
+    "proof/refinement/contacts.json": "8dc9e8345ed1bcc149fdf1cef3842e5a4d9d4bf8cef66c1b4785e1a22288ee38",
+    "proof/refinement/diagnostics.json": "2805fc90ef377832e9d51bfd1ef2b8e0df48f383cbd55aa2b9514337d3964091",
+    "proof/refinement/digits.json": "c61fd1816ae5fc827b69ee7c3d7d23464ab5f0436514952b5697081a371f55cf",
+    "proof/refinement/films.json": "074fa26d5e7cb5d010c39525e2704bea5ab3edada4b756010ddc9c2d4bdc7c92",
+    "proof/refinement/hand-ui.json": "ab5f412ae6915eca2bb63ffda65bec9a999be04fb1788969eb51912000c71f7a",
+    "proof/refinement/kinematics.json": "6a76f52ae1baed472c259c0a9c3fd6c93842ebab6103a683a92c488378fe7c7b",
+    "proof/refinement/ledger.jsonl": "d5d3fff0373f2ced257ccd6fc6349c84332fbeed3b5c736ba41084bb37ddcb5c",
+    "proof/refinement/lift.json": "d8f06b42537f0f7477105fc4f14d53d96832dc5b1e085fee2386dadce67428b2",
+    "proof/refinement/pads.json": "b23b3b2d6da3dda9f77aeb2fbb810a201b15b9e4b8f88de173a07023c63331fe",
+    "proof/refinement/study-ui.json": "9f13fc58ff3ebe50e0e2169e6cedff3b3b1d1a04900eeffc0d22c22f4715feaa",
+    "proof/refinement/unloaded.json": "d65e75fa2f0c01f4f0286dfa0d91bc2b42bff6e50fc8b3c2bb9eb5cf7efec104",
+    "proof/refinement/whole-body.json": "acefb13d266ba972dd702632a708c0fe0792331e9e6f8b930b6a1825527eb5c7",
+    "src/anatomy.js": "e7a97345be18aec6c573d71aba172800c54a542edfe8def36b82ac774e6d8176",
     "src/app.js": "bdf16f57977b0e9dea2e3f4a465ba9e4e75789ccb38202574960b57f8774f1a0",
     "src/contact.js": "a45a658ca02c2490f543df5e8d0306bf05deebd0f68684c4f4694534fa973a63",
     "src/digits.js": "0e8a8a0c50e1d9f41701fdbb130204b119394f3df2acc500d0813df53e4339d1",
     "src/export.js": "ddb6737cd99111076e9b6e2e77882c45f2d168862b3a8322336bd692ba754b27",
     "src/feet.js": "d07ed38e0540faf57f7a4bd423ba902180e83096e57abb220e06b028e2ca8f06",
     "src/ink.js": "ede1765421c225b0e01167356d80a012080b6d1d12e309bde02358e00874c5bc",
+    "src/morphology.js": "cc19f377870629d10c24f260895dd57efb33399b760cd5ee09aaf1d68042cf66",
     "src/motion.js": "2c96825ae9823393a3cc02c068dcada94e52cfe19951396763ec979d4913f7b4",
     "src/page.html": "02b541fc79aab9e08fd91a7c7d8fcf5b53e6b6b471ba8ed6f39ce379fb0e39f0",
     "src/poses.js": "7aa9f89b40fd96b79a8301c87c2f1a44e2ce51b31f14c0df9ed227bc3743da4f",
@@ -413,6 +400,14 @@
     "tools/inspect.mjs": "8b914e525b20f6c3bb232c17746c7b55516eabbb2fa7eb1e4a9729c3b3603f51",
     "tools/integrity-gate.py": "5d44779c373a96ccebd5e006f7aec23bf6b65c017d03c4503d33e4ef5f138f2b",
     "tools/integrity.mjs": "14f9e26d9cc36fdd89acb2fdf291d51571e1c736b16df78c7c546bd8f2cd2944",
+    "tools/morph-ankles.mjs": "57090997867b1376997aaf87da3be9fadf8ba111b1ee3a65683b17467d62ba93",
+    "tools/morph-clefts.mjs": "a66025c7efd20e237e8ba3c6d5567a2cff3e21e632fbe31300a73b1e72d154b5",
+    "tools/morph-contact.mjs": "753366d83893e93020c0293dced3c95fcd016950376b1f2e01fc7af7c88fb5e1",
+    "tools/morph-film.mjs": "0e173c60cf08bdbfc5faf7e8479eb45a7cdedef66de561af2d28e18da92de162",
+    "tools/morph-landmarks.mjs": "84693d362fec4e9e9f9b5a1525dd493251ab65e028d77ece2c723dae157540b3",
+    "tools/morph-lift.mjs": "6770806fadafcba6518d47e0b903b55c01ed2e5640251847416672bd94d4dcd7",
+    "tools/morph-sheets.mjs": "cc49508f6bc9b8ce179f90aa60931f9a14db20d18eddf11b426f18ab4c302c45",
+    "tools/morph-views.mjs": "176d7574ef9a7ff7a2f0536bdb9024c17b339b6d8fb4fb3da70a62784ce9b155",
     "tools/neck.js": "0a7c9afed3bb79d373eab136377bd7038e242474c00271b723c634800cf68bd3",
     "tools/neck.mjs": "764c9f60babbcf79c32b47ecb0e445a05b8c0609adba592afe3165a877cef04a",
     "tools/open.mjs": "d9771c1b45336089b8b43cc38631201b2fee949fa496d147d2141a4183a90c46",

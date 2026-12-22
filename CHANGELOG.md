@@ -1,5 +1,11 @@
 # MotionForge Studio release history
 
+## Studio v0.2.0-rc.3 · Local review only
+
+- Reshaped the palms, thumbs, wrist transitions and articulated digits.
+- Refined both arches, toe spacing, heel volumes and ankle landmarks. Separated heel motion from shin motion during lift.
+- Added four matched ankle views, synchronized movement clips and bilateral deformation checks. See the [review record](04_Engines/MotionForge/HumanFoundation/docs/Refinement-002.md).
+
 ## 22 December 2026 · Public repository
 
 John P. Barros III requested public GitHub access for portfolio review. The Studio source, tests and release evidence are now public. The [visibility record](docs/Preservation.md) corrects the earlier attribution. The v0.1.0 tag and application are unchanged.

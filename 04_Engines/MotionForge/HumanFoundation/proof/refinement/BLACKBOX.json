@@ -1,0 +1,97 @@
+{
+  "order": "MF-HUMAN-REFINEMENT-002",
+  "timestamp": "2026-12-22T20:51:31.130092+00:00",
+  "version": "0.2.0-rc.3",
+  "product": "BARROS MotionForge",
+  "app": "MotionForge Studio",
+  "parentRevision": "e6e71972a502bd1a847a95a0096b360ee3d7fb89",
+  "foundation": "1.2.1 with local morphology revision",
+  "status": "Local review only",
+  "publicRelease": false,
+  "operatorAccepted": null,
+  "productionPromotion": false,
+  "physicalPhoneAcceptance": null,
+  "postures": 49,
+  "mesh": [
+    167366,
+    334732,
+    1
+  ],
+  "handCases": 16,
+  "digitTests": 30,
+  "toeChecks": 28,
+  "sequences": 11,
+  "frames": 5711,
+  "movingMeshSamples": 283,
+  "ankles": {
+    "Left": {
+      "heel": [
+        0.000345,
+        0.001114
+      ],
+      "medial": [
+        0.000274,
+        0.000375
+      ],
+      "lateral": [
+        0.009693,
+        0.017079
+      ],
+      "floor": [
+        0,
+        1.7e-05
+      ],
+      "toeZ": [
+        -20.076336,
+        -20.076336
+      ],
+      "heelY": [
+        49,
+        136.341466
+      ]
+    },
+    "Right": {
+      "heel": [
+        0.000345,
+        0.001114
+      ],
+      "medial": [
+        0.000274,
+        0.000375
+      ],
+      "lateral": [
+        0.009693,
+        0.017079
+      ],
+      "floor": [
+        0,
+        1.7e-05
+      ],
+      "toeZ": [
+        -20.076336,
+        -20.076336
+      ],
+      "heelY": [
+        49,
+        136.341466
+      ]
+    }
+  },
+  "minTransverseGapMm": 0.4148930311203003,
+  "spanningTriangles": 0,
+  "verified": [
+    "Legacy integrity-gate on scratch outputs. Historical 865-frame assertion retained separately from new films.",
+    "Offline Chrome desktop and emulated touch viewport. Pass projection parity, timeline, comparison, exports.",
+    "36 angles per side. Heel and malleolar sample residuals in mm. See lift.json and clefts.json."
+  ],
+  "inspected": [
+    "Four ankle views",
+    "Selected frames of all four new films",
+    "Whole-body sheets"
+  ],
+  "limits": [
+    "Sampled geometry. No exhaustive collision proof or validated biomechanics.",
+    "Inner prominence remains softer and raised toe transition more angular. Grip correspondence remains subjective.",
+    "No physical phone test of this build. No remote publication or recovery claim."
+  ]
+}

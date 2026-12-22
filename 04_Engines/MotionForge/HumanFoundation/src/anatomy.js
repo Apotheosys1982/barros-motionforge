@@ -1,3 +1,4 @@
+import {footField,toeSection,ankleSection} from './morphology.js'
 import * as T from 'three'
 import {rest,V,Q,rad,digits,stages,toes,joints} from './motion.js'
 // A single continuous surface net over the union of anatomical fields in the rest frame.
@@ -59,16 +60,22 @@ export function body(){
   add('Elbow',0,.006,-.005,.042,.057,.046,.017)
   add('Elbow',0,-.083,.002,.045,.111,.045,.022)
   add('Elbow',0,-.174,0,.032,.115,.033,.022)
-  add('Wrist',0,-.007,0,.024,.052,.032,.012)
-  add('Hand',-.002,-.007,0,.023,.052,.044,.011)
-  add('Hand',-.005,-.031,0,.018,.023,.044,.009)
-  add('Hand',-.009,-.005,.023,.016,.036,.019,.009,-18)
+  // The wrist flows into a flatter metacarpal fan with an offset thumb saddle.
+  add('Wrist',0,-.003,0,.020,.052,.029,.012)
+  add('Hand',-.002,-.007,-.001,.020,.052,.043,.012)
+  add('Hand',-.005,-.030,.002,.017,.024,.042,.010,-6)
+  add('Hand',-.014,.001,.024,.019,.034,.026,.014,-33)
+  // Continue the first metacarpal pad toward the thumb and wrist.
+  add('Hand',-.008,-.001,.040,.017,.026,.017,.012,-43)
+  add('Hand',-.007,-.011,-.023,.014,.036,.017,.011,8)
   // Tapered phalanges share one implicit skin with the palm. Keep joint IDs
   // separate from the field labels so the diffusion never welds adjacent digits.
   for(const [finger,,,,radii] of digits){
    const names=stages(finger).map(stage=>name+finger+stage)
    for(let j=0;j<3;j++){
     const a=rest.nodes[names[j]].p,b=rest.nodes[names[j+1]].p
+    const normal=V(1,0,0).applyQuaternion(rest.nodes[names[j]].q)
+    const fullness=finger==='Thumb'?.22:[.26,.19,.09][j]
     const r=radii[j],delta=b.clone().sub(a),len2=delta.lengthSq()
     const lo=a.clone().min(b).addScalar(-r-.005).toArray().map((v,i)=>lower(i,v))
     const hi=a.clone().max(b).addScalar(r+.005).toArray().map((v,i)=>upper(i,v))
@@ -76,8 +83,17 @@ export function body(){
     for(let iz=lo[2];iz<=hi[2];iz++)for(let iy=lo[1];iy<=hi[1];iy++)for(let ix=lo[0];ix<=hi[0];ix++){
      const x=xs[ix]-a.x,y=ys[iy]-a.y,z=zs[iz]-a.z
      const u=Math.min(1,Math.max(0,(x*delta.x+y*delta.y+z*delta.z)/len2))
-     const d=Math.hypot(x-u*delta.x,y-u*delta.y,z-u*delta.z)-r*(1-.095*u)
-     const idx=ix+iy*nx+iz*m,prev=field[idx],k=.0035,h=Math.max(0,k-Math.abs(d-prev))
+     // Ease the radius through each joint instead of stepping at segment ends.
+     const endRadius=j===2?r*.943:radii[j+1]
+     const saddle=finger==='Thumb'&&j===0?.0048*(1-u*u):0
+     const belly=finger==='Thumb'?.00125:j===0?.00065:.00036
+     const taper=r+(endRadius-r)*u*u*(3-2*u)+saddle+belly*4*u*(1-u)
+       +(finger==='Thumb'&&j===1?.001*(1-u):0)
+     const offset=x-u*delta.x,dy=y-u*delta.y,dz=z-u*delta.z
+     // Fill out the flexor side while retaining the transverse joint clearance.
+     const along=offset*normal.x+dy*normal.y+dz*normal.z
+     const d=Math.sqrt(Math.max(0,offset*offset+dy*dy+dz*dz-along*along*fullness))-taper
+     const idx=ix+iy*nx+iz*m,prev=field[idx],k=j===0?.003+.006*Math.max(0,1-3*u):.0025,h=Math.max(0,k-Math.abs(d-prev))
      field[idx]=Math.min(d,prev)-h*h/(4*k)
      if(d<prev)owner[idx]=root
     }
@@ -92,19 +108,31 @@ export function body(){
   add('Knee',.003,-.144,-.022,.057,.153,.061,.023)
   add('Knee',0,-.209,.001,.042,.191,.046,.024)
   add('Knee',0,-.339,-.006,.032,.111,.034,.018)
-  add('Ankle',0,.012,0,.036,.065,.041,.014)
-  add('Heel',0,0,.011,.04,.047,.059,.011)
-  add('Midfoot',0,-.007,.012,.046,.041,.084,.013,9)
-  add('Forefoot',0,0,-.003,.058,.027,.050,.009)
-  for(const [digit,x,z,lengths,r] of toes){
-   let offset=z-.118
-   lengths.forEach((l,i)=>{
-    add('Forefoot',x,-.026+r,offset+l*.5,r*.91,r,l*.5+r*.88,.0007)
-    offset+=l
-   })
-  }
+  add('Ankle',0,.010,-.007,.032,.070,.041,.012)
+  // Posterior column spanning the heel and lower leg.
+  add('Ankle',0,.016,-.031,.022,.074,.020,.011)
+  add('Knee',0,-.349,-.029,.022,.11,.021,.011)
+  add('Ankle',.026,-.003,-.004,.012,.022,.017,.008)
+  add('Ankle',-.025,.004,.004,.012,.020,.017,.008)
+  const labelsByPart=Object.fromEntries(['Heel','Midfoot','Forefoot'].map(k=>[k,keys.indexOf(name+k)]))
+  footField({side:s,ankle:rest.nodes[name+'Ankle'].p,toes,grid:grids,lower,upper,
+   join(i,j,k,part,d,blend){
+    const index=i+j*nx+k*m,prev=field[index]
+    if(d<prev)owner[index]=labelsByPart[part]
+    const h=Math.max(blend-Math.abs(prev-d),0)
+    field[index]=Math.min(prev,d)-h*h/(4*blend)
+   }})
   mass('Head',s*.086,.008,-.002,.012,.031,.019,.006)
  }
+ // The neutral sole is the zero plane in the bind frame. Smoothly
+ // limit union overshoot at the heel and metatarsal pad before skinning.
+ for(let iz=lower(2,-.08);iz<=upper(2,.22);iz++)
+  for(let iy=lower(1,-.009);iy<=upper(1,.009);iy++)
+   for(let ix=0;ix<nx;ix++){
+    const idx=ix+iy*nx+iz*m,d=field[idx],sole=-ys[iy]
+    const h=Math.max(0,.0012-Math.abs(d-sole))
+    field[idx]=Math.max(sole,d)+h*h/.0048
+   }
  // Form the axillary recess in the shared bind surface, before extracting
  // connectivity or diffusing skin weights. Keep the chest and arm walls
  // distinct below the fold. Preserve anterior and posterior insertions.
@@ -188,6 +216,24 @@ export function body(){
   const ids=stages(name).map(stage=>keys.indexOf(side+name+stage)),base=ref[ids[0]]
   return {ids,p:base.p,axis:V(0,-1,0).applyQuaternion(base.q),lengths,thumb:j===0}
  })
+ const ease=(x,r)=>{const t=Math.max(0,Math.min(1,.5+.5*x/r));return t*t*(3-2*t)}
+ // Recover the terminal pad curvature lost by voxel averaging. Keep the
+ // distal axes and contact radii tied to the original phalanx definitions.
+ for(const [side,group] of Object.entries(chains))for(const [j,chain] of group.entries()){
+  const palm=keys.indexOf(side+'Hand'),tip=ref[chain.ids[3]].p,axis=chain.axis,r=digits[j][4][2]*(j===0?1.005:.969)
+  const p=V()
+  for(let i=0;i<count;i++){
+   if(labels[i]!==palm)continue
+   p.fromArray(smooth,3*i).sub(tip)
+   const t=p.dot(axis)
+   if(t<-.013)continue
+   p.addScaledVector(axis,-Math.min(t,0))
+   const d=p.length()
+   if(d<.001||d>r*1.25)continue
+   const v=(r-d)*ease(t+.006,.007)/d
+   for(let k=0;k<3;k++)smooth[3*i+k]+=p.getComponent(k)*v
+  }
+ }
  const region=new Int16Array(count).fill(-1)
  const armMask=new Float32Array(count),ids=new Uint8Array(count*4),wt=new Float32Array(count*4)
  for(let i=0;i<count;i++){
@@ -198,7 +244,7 @@ export function body(){
   top.forEach(([id,v],j)=>{ids[i*4+j]=id;wt[i*4+j]=v/sum})
  }
  // Skin each digit along its own centerline with smooth overlaps at knuckles.
- const probe=V(),ease=(x,r)=>{const t=Math.max(0,Math.min(1,.5+.5*x/r));return t*t*(3-2*t)}
+ const probe=V()
  for(let i=0;i<count;i++){
   const k=keys[ids[4*i]]
   if(!k.endsWith('Hand'))continue
@@ -209,9 +255,9 @@ export function body(){
    if(dist<score){score=dist;choice=a;h=u}
   }
   const {ids:chain,lengths,thumb}=choice
-  if(h<-(thumb?.014:.012)||score>(thumb?.022:.019))continue
+  if(h<-(thumb?.020:.012)||score>(thumb?.032:.019))continue
   const base=keys.indexOf(k),j=4*i
-  const flex=thumb?ease(h-.007,.018)*ease(.021-score,.009):ease(h,.012)
+  const flex=thumb?ease(h-.006,.026)*ease(.021-score,.014):ease(h,.012)
   const mid=ease(h-lengths[0],.009),last=ease(h-lengths[0]-lengths[1],.007)
   const weights=[[base,1-flex],[chain[0],flex*(1-mid)],[chain[1],flex*(mid-last)],[chain[2],flex*last]].sort((a,b)=>b[1]-a[1])
   weights.forEach(([n,v],q)=>{ids[j+q]=n;wt[j+q]=v})
@@ -234,17 +280,39 @@ export function body(){
    rank.forEach(([id,v],k)=>{ids[4*i+k]=id;wt[4*i+k]=v/total})
   }
  }
+ // Assign heel and shin about the anatomical ankle pivot, independent of
+ // the nearest surface label. Preserve distal midfoot and toe influences.
+ for(let i=0;i<count;i++){
+  const sign=smooth[3*i]>0?1:-1, side=sign>0?'Left':'Right'
+  const a=rest.nodes[side+'Ankle'].p
+  const y=(smooth[3*i+1]-a.y)*1000,z=(smooth[3*i+2]-a.z)*1000
+  if(y>140||z>85)continue
+  const x=sign*(smooth[3*i]-a.x)*1000
+  const {dx,dz,shin}=ankleSection(x,y,z)
+  smooth[3*i]+=sign*dx*.001
+  smooth[3*i+2]+=dz*.001
+  const mid=ease(z-20,34)
+  const weights=[['Knee',shin],['Heel',(1-shin)*(1-mid)],['Midfoot',(1-shin)*mid]]
+  wt.fill(0,4*i,4*i+4)
+  weights.sort((a,b)=>b[1]-a[1]).forEach(([k,v],j)=>{ids[4*i+j]=keys.indexOf(side+k);wt[4*i+j]=v})
+ }
  // Independent toe skin. Separate the surface branches distal to the metatarsal pad.
  for(let i=0;i<count;i++){
-  if(smooth[3*i+1]>.065||smooth[3*i+2]<.109)continue
+  if(smooth[3*i+1]>.069||smooth[3*i+2]<.093)continue
   const side=smooth[3*i]>0?'Left':'Right'
-  const x=Math.abs(smooth[3*i])-.144
-  const [name,,z,l]=toes.reduce((a,b)=>Math.abs(x-a[1])<Math.abs(x-b[1])?a:b)
+  const sign=side==='Left'?1:-1
+  const local=smooth[3*i]-rest.nodes[side+'Ankle'].p.x
+  const {index,shift}=toeSection(sign*local*1000,smooth[3*i+2]*1000)
+  smooth[3*i]+=sign*shift*.001
+  const [name,,z,l]=toes[index]
   const t=smooth[3*i+2]-z
-  if(t<-.016)continue
+  // Round the convex transition on the extended upper surface. Keep
+  // the plantar weight window short so that the underside can remain planted.
+  const dorsal=ease(smooth[3*i+1]-.016,.008)
+  if(t<-.020-.013*dorsal)continue
   const chain=[side+'Forefoot',...joints(name).slice(0,-1).map(k=>side+name+k)]
-  const b=ease(t,.016),c=ease(t-l[0],.008),d=l.length>2?ease(t-l[0]-l[1],.006):0
-  const weights=[1-b,b-c,c-d,d]
+  const b=ease(t,.020+.013*dorsal),c=ease(t-l[0],.008),d=l.length>2?ease(t-l[0]-l[1],.006):0
+  const weights=[1-Math.max(b,c),Math.max(0,b-c),c-d,d]
   wt.fill(0,i*4,i*4+4)
   chain.map((k,j)=>[keys.indexOf(k),weights[j]]).sort((a,b)=>b[1]-a[1]).forEach(([id,v],j)=>{ids[4*i+j]=id;wt[4*i+j]=v})
  }
@@ -272,15 +340,50 @@ export function body(){
   if((y>1.19&&y<1.53&&x>.092)||(y>.82&&y<1.09)||(y>.438&&y<.59))folds.push(i)
  }
  const deltoid=folds.filter(i=>smooth[3*i+1]>1.234&&Math.abs(smooth[3*i])>.094)
+ // Bind-space radial slices distribute the closing hand's volume along
+ // the knuckle arc. Limit transverse expansion inside each digit's lane.
+ const flexPads={Left:[],Right:[]}
+ for(let i=0;i<count;i++){
+  if(region[i]<0)continue
+  const key=keys[region[i]],side=key.startsWith('Left')?'Left':'Right'
+  const group=chains[side],j=group.findIndex(c=>c.ids[0]===region[i])
+  if(j<0)continue
+  const chain=group[j],v=V().fromArray(smooth,i*3).sub(chain.p),d=v.dot(chain.axis)
+  const [first,second]=chain.lengths
+  const segment=d<first?0:d<first+second?1:2
+  const local=v.addScaledVector(chain.axis,-d).applyQuaternion(ref[region[i]].q.clone().invert())
+  const fade=ease(d-.008,.011)*ease(first+second+.003-d,.013)
+  if(fade>0)flexPads[side].push([i,chain.ids[segment],j,local.x,local.z,fade])
+ }
+ const saddleZone=[],toeWeb=[],widthLimit=[.013,.010,.010,.0095,.009]
  const cuffs={LeftWrist:[],RightWrist:[]}
  for(let i=0;i<count;i++){
+  if(smooth[3*i+1]<.075&&smooth[3*i+2]>.084&&smooth[3*i+2]<.167){
+   const u=ease(smooth[3*i+2]-.104,.020)*ease(.165-smooth[3*i+2],.014)
+   toeWeb.push([i,u*ease(smooth[3*i+1]-.010,.008)])
+  }
   const key=keys[ids[i*4]]
   if(!/Elbow|Wrist|Hand|Thumb|Index|Middle|Ring|Little/.test(key))continue
   const k=key.startsWith('Left')?'LeftWrist':'RightWrist',b=rest.nodes[k]
   const z=-P.fromArray(smooth,i*3).sub(b.p).applyQuaternion(q.copy(b.q).invert()).y
+  if(z>.002&&z<.075&&P.z>.004){
+   const blend=ease(z-.017,.015)*ease(.082-z,.023)*ease(P.z-.013,.009)*ease(.072-P.z,.016)
+   if(blend>0)saddleZone.push([i,blend])
+  }
   if(z>-.255){
    const ramp=Math.max(0,Math.min(1,(z+.255)/.090))
    cuffs[k].push([i,z,ramp*ramp*(3-2*ramp)])
+  }
+ }
+ function relax(zone,passes,strength){
+  for(let pass=0;pass<passes;pass++){
+   for(const [i,blend] of zone)for(let j=0;j<3;j++){
+    const k=3*i+j,nb=neighbors[i]
+    let total=0
+    for(const a of nb)total+=pos.array[3*a+j]
+    temporary[k]=pos.array[k]+strength*blend*(total/nb.length-pos.array[k])
+   }
+   for(const [i] of zone)for(let j=0;j<3;j++)pos.array[3*i+j]=temporary[3*i+j]
   }
  }
  function deform(state){
@@ -345,6 +448,24 @@ export function body(){
     for(const i of zone){const m=i*3;s[m]=temporary[m];s[m+1]=temporary[m+1];s[m+2]=temporary[m+2]}
    }
   }
+  // Flexion restores lost pad thickness at bent fingers. The correction
+  // depends on joint angle, so intermediate poses and manual edits share it.
+  for(const side of ['Left','Right']){
+   const closure=chains[side].map(({ids})=>ease(state.digitAngles[keys[ids[1]]][2]-48,36))
+   for(const [i,id,j,x,z,fade] of flexPads[side]){
+    const amount=closure[j]*fade
+    if(amount<=0)continue
+    const extra=Math.min(.0015,Math.abs(z)*.30,Math.max(0,widthLimit[j]-Math.abs(z)))
+    U.set(x*(j===0?.09:.18),0,Math.sign(z)*extra).applyQuaternion(state.nodes[keys[id]].q)
+    P.fromBufferAttribute(pos,i).addScaledVector(U,amount)
+    pos.setXYZ(i,P.x,P.y,P.z)
+   }
+  }
+  // Distribute the thumb-base bend along neighboring vertices before
+  // conforming to the cylinder or floor. Never smooth across digit gaps.
+  relax(saddleZone,12,.62)
+  // Round the dorsal break at toe extension while leaving bearing pads fixed.
+  relax(toeWeb,15,.55)
   // Distribute axial rotation along the forearm, retaining a rigid distal frame.
   for(const [key,verts] of Object.entries(cuffs)){
    const wrist=state.nodes[key],elbow=state.nodes[wrist.parent]
