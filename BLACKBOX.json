@@ -329,11 +329,11 @@
     "AGENTS.md": "357bf6a6b3ed3943c1223f246086aa2f0b308a0064df694d2c9b3503d5196f7e",
     "ARCHITECTURE.md": "0df5c22e4aa54e691a71d369aec4666f90fdd5de42c55df002a962068f7a8a74",
     "CAPABILITIES.md": "c06a48c70cbb8a02c09077e7dd3fe333b5cb03ddb00e1acfb16071f895467927",
-    "CHANGELOG.md": "c488fa11f962a9d464f6ab92513d9a3ca1cfca72a6d630837c40a0872b9d5c99",
-    "QUICKSTART.md": "f682e6a1a6295de52842787b7d66b5e841f848e0ab6d29208ecf78f51916c9dd",
-    "README.md": "307248fc0e6dedc611ee6a88f646dad9a2547c40e82ad6403ba1f854e3afa063",
+    "CHANGELOG.md": "7624e8741d9be3c2138be305d8333d83f003d2c99ad0f5de0955e1e4c2a78d74",
+    "QUICKSTART.md": "b5055f7331ca236822158febdf595a3db12b04f50651a9758eb9ac76418c05c2",
+    "README.md": "2c0e2a3b5035e91362675d192d2b0fe4ff26657733b6b18233c518457c3e431a",
     "docs/MF-Human-1.2.1-recovery.json": "08d2cb8217acd90af6f64dbe9fe9ae86912da07e7630a3d659b2a4102f3e9813",
-    "docs/Preservation.md": "16c066ed065e038662675b2b816e8d31acac461d2f0f93c0bffec2bd4e9f5151",
+    "docs/Preservation.md": "adb59539e656538eaed6b305037aa5d18dd9c57ca8c03b23d83b2bcb01e7bb7e",
     "docs/badges/architecture.svg": "0946b438c9c454ad0cc846ea5b388d43cf4bddd347d888938b5862fd28318018",
     "docs/badges/quickstart.svg": "15998c4cdc55a32d83455691c5c3bf280618785f3fdba159272aeea10d81924c",
     "docs/badges/sources.txt": "fa098c8446f6f9b5094e1bd61040a24067b69a44609e0db44c43642f2f98bc7d",
@@ -351,5 +351,16 @@
     "tools/integrity.py": "37837ffd38b39fe01df9ac9e6ff5661313c848643cec1d3f2174f33cfd697043",
     "tools/site.mjs": "c996ae61915b6dafb814e99529918685f136775fbb3e26425adabbf7c4c25705",
     "tools/smoke.mjs": "aad4849baefeab5461483189efeedce1f134f435418c1d8665a874bb2a638ff5"
+  },
+  "visibilityCorrection": {
+    "recorded": "2026-12-22T20:16:46.422904+00:00",
+    "order": "MF-PRESERVATION-002",
+    "step": 10,
+    "stage": "Public GitHub correction",
+    "operatorDirection": "Make barros-motionforge public for proof of work.",
+    "issue": "Agent applied public direction only to Netlify and misattributed continued privacy in BLACKBOX-INTEGRATION-002.json.",
+    "action": "Changed GitHub visibility to public and corrected the active documentation. Original tag preserved.",
+    "result": "Anonymous GitHub API public, repository page HTTP 200, anonymous v0.1.0 clone c88344ce9e1ff9800df6aa7f3015b8aad6604b3a, 330 pins verified.",
+    "limits": "Anatomical acceptance and device performance remain open."
   }
 }

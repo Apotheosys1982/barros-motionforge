@@ -2,10 +2,10 @@
 
 Open [Studio](https://barros-motionforge.netlify.app/) or download and open the self-contained [HTML](04_Engines/MotionForge/HumanFoundation/HumanFoundationLab.html) in a WebGL2 browser. The original macOS launcher is beside it. No network or account is required for local playback.
 
-For independent reconstruction, start in an empty directory with private GitHub access. Use Node 22.22.3, npm, Python 3 and Chrome. The optional schema check uses jsonschema 4.26.0. FFmpeg is only needed to repeat film capture.
+For independent reconstruction, start in an empty directory with Git installed. Anyone can clone the public repository. Use Node 22.22.3, npm, Python 3 and Chrome. The optional schema check uses jsonschema 4.26.0. FFmpeg is only needed to repeat film capture.
 
 ```sh
-gh repo clone Apotheosys1982/barros-motionforge recovered -- --branch v0.1.0
+git clone --branch v0.1.0 --single-branch https://github.com/Apotheosys1982/barros-motionforge.git recovered
 cd recovered
 git rev-parse HEAD
 python3 -B tools/integrity.py

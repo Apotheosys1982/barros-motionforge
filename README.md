@@ -24,6 +24,6 @@ MotionForge Studio is the BARROS Spatial workstation for inspecting how a rig mo
 
 All figures are lab captures. The header uses the Running anchor with the same camera across passes. The atlas and comparison come from the original 1.2.1 evidence.
 
-This private engineering checkpoint preserves Human Foundation 1.2.1. The public proof of work contains only the browser application and web assets. Anatomy and physical iPhone acceptance remain open.
+This public repository preserves Human Foundation 1.2.1, including the Studio source, tests and engineering evidence. [Recover the release](QUICKSTART.md) without a GitHub account or [review the visibility correction](docs/Preservation.md). Anatomy and physical iPhone acceptance remain open.
 
 [Capabilities](CAPABILITIES.md) · [Changes](CHANGELOG.md) · [Evidence](BLACKBOX.json) · [Handoff](AGENTS.md)
