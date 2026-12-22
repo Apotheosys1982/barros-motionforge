@@ -10,7 +10,15 @@
 
 MotionForge Studio is the BARROS Spatial workstation for inspecting how a rig moves. Open the lab, choose **Movement studies**, press Play and switch between Skeletal and Structural while the body moves. The camera stays put.
 
-## What’s new in MotionForge Studio v0.1.0
+## MotionForge Studio v0.2.0
+
+- Preserved the approved heel, ankle, arch and first four toes while refining the little toes. [Inspect the matching structural and skeletal views](04_Engines/MotionForge/HumanFoundation/proof/fifth/Forefoot.png).
+- Retained the hand, wrist and foot revisions, all 49 postures, eight studies and three render passes.
+- Separated playback speed from slow frame delivery. Updated the comparison viewport, mobile controls and landscape timeline. Reduced work per frame and retained full resolution when paused.
+
+The [geometry checkpoint](https://github.com/Apotheosys1982/barros-motionforge/tree/v0.2.0-geometry) precedes the playback changes. Operator approval covers the isolated toe correction. Physical iPhone performance and full anatomical acceptance remain open.
+
+## Original Studio v0.1.0
 
 - Inspect 49 postures and eight movement studies, from walking and takeoff to snowboard grabs and floor contact.
 - Follow the skeleton through the surface. Compare a posture with C03 and inspect individual fingers, toes and contact points.

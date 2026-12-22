@@ -1,5 +1,13 @@
 # MotionForge Studio release history
 
+## MotionForge Studio v0.2.0
+
+- Preserved the approved heel, ankle, arch and first four toes while refining the little toes. [Inspect the matching structural and skeletal views](04_Engines/MotionForge/HumanFoundation/proof/fifth/Forefoot.png).
+- Retained the hand, wrist and foot revisions, all 49 postures, eight studies and three render passes.
+- Separated playback speed from slow frame delivery. Updated the comparison viewport, mobile controls and landscape timeline. Reduced work per frame and retained full resolution when paused.
+
+The [geometry checkpoint](https://github.com/Apotheosys1982/barros-motionforge/tree/v0.2.0-geometry) precedes the playback changes. Operator approval covers the isolated toe correction. Physical iPhone performance and full anatomical acceptance remain open.
+
 ## Studio v0.2.0-rc.3 · Local review only
 
 - Reshaped the palms, thumbs, wrist transitions and articulated digits.

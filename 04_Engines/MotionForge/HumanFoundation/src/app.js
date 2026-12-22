@@ -1,8 +1,9 @@
+import {accelerate} from './runtime.js'
 import * as old from '../baseline/motion.js'
 import {renderer as legacy} from '../baseline/ink.js'
 import {studies,studyNames} from './sequences.js'
 let previous,study=''
-const baseline=()=>previous??=legacy()
+const baseline=()=>previous??=accelerate(legacy())
 import {V,rad,poses,byId,library,profiles,sequences,limits,rest,evaluate,path,sample,serialize,clamp,digitKey,handStudy,smooth} from './motion.js'
 import {angles,modes,renderer} from './ink.js'
 import {exportsFor,canvas} from './export.js'
@@ -12,7 +13,7 @@ const icon=k=>`<svg width="18" height="18" viewBox="0 0 24 24" fill="${k==='play
 document.querySelectorAll('[data-i]').forEach(b=>{b.insertAdjacentHTML('afterbegin',icon(b.dataset.i));if(b.title)b.setAttribute('aria-label',b.title)})
 const names=s=>s.replace(/([a-z])([A-Z])/g,'$1 $2')
 const fill=(id,opts)=>$(id).replaceChildren(...opts.map(([k,v])=>new Option(v,k)))
-const d=$('draw'),ink=renderer(),sheet=exportsFor(ink),ctx=d.getContext('2d'),tmp=canvas(1,1)
+const d=$('draw'),ink=accelerate(renderer()),sheet=exportsFor(ink),ctx=d.getContext('2d'),tmp=canvas(1,1)
 const narrow=matchMedia('(max-width:680px),(max-height:510px)')
 function responsive(){const label=document.querySelector('.profile');if(narrow.matches)$('profileSlot').append(label);else $('inspect').before(label)}
 responsive();narrow.onchange=responsive
@@ -23,7 +24,7 @@ const dur=()=>interval*(list.length-1)
 const current=()=>sequence?(state.t<.5?state.a:state.b):p
 const frame=()=>{state=sequence?sample(list,percent,opts()):evaluate(p,p,0,opts());dirty=true}
 const progress=(el,t)=>el.style.setProperty('--v',(100*t)+'%')
-const layout=()=>{const r=Math.min(devicePixelRatio||1,2);return [Math.max(2,Math.round(d.clientWidth*r)),Math.max(2,Math.round(d.clientHeight*r))]}
+const layout=()=>{const r=Math.min(devicePixelRatio||1,playing&&comparison?1.5:2);return [Math.max(2,Math.round(d.clientWidth*r)),Math.max(2,Math.round(d.clientHeight*r))]}
 function fit(reset=false){
  const [w,h]=layout(),ratio=w/h/(comparison?2:1)
  const yaw=reset?0:view?.yaw??0,tilt=reset?0:view?.tilt??0
@@ -32,7 +33,9 @@ function fit(reset=false){
  if(sequence||comparison==='rest'){
   const yoga=study==='E'||(!study&&p.family==='Yoga')
   view.ctr.set(0,yoga?1.05:1.03,yoga?.26:study==='C'?-.12:0)
-  view.span=Math.max(2.34,(yoga?2.32:1.96)/ratio)
+  // Ordinary movement stays close to the sagittal plane in the front view.
+  const front=study==='A'&&tilt===0&&yaw%180===0&&!Object.keys(edits).length
+  view.span=Math.max(2.34,(front?.93:yoga?2.32:1.96)/ratio)
  }
  if(comparison)view.span*=1.09
  dirty=true;autoFrame=true
@@ -76,7 +79,7 @@ function render(){
  $('handInfo').textContent=state.blocked.length?'Edit blocked · '+state.blocked.join(', ')+' contact conflict':c?Object.values(c.digits).filter(d=>d.engaged).length+' / 5 digit targets · '+(c.result.locked?'Wrist locked':'Wrist released'):'15 digit joints · 5 fingertips'
  dirty=false
 }
-const stop=()=>{playing=false;$('play').innerHTML=icon('play');$('play').title='Play';$('play').ariaLabel='Play'}
+const stop=()=>{playing=false;dirty=true;$('fps').textContent='Paused';$('play').innerHTML=icon('play');$('play').title='Play';$('play').ariaLabel='Play'}
 function show(x,refit=false){
  const first=!sequence
  sequence=true;percent=clamp(x);frame()
@@ -85,7 +88,7 @@ function show(x,refit=false){
 function play(){
  if(playing)return stop()
  show(percent>=1?0:percent)
- playing=true;$('play').innerHTML=icon('pause');$('play').title='Pause';$('play').ariaLabel='Pause'
+ stamp=startTime=performance.now();ticks=0;playing=true;$('play').innerHTML=icon('pause');$('play').title='Pause';$('play').ariaLabel='Pause'
 }
 function axes(){
  const k=$('joint').value,lim=limits(k)
@@ -281,6 +284,7 @@ function save(kind){
 $('export').onclick=()=>{stop();menu('Export reference',{single:'Current angle · PNG',views:'Six views · PNG',passes:'Three passes · PNG',family:'Posture family · PNG',sequence:'Sequence · PNG',pose:'Posture definition · JSON',points:'Landmarks · JSON'},save)}
 select(poses[0]);pass(mode);$('loading').remove()
 let stamp=performance.now(),startTime=stamp,ticks=0
+document.addEventListener('visibilitychange',()=>{stamp=startTime=performance.now();ticks=0})
 function loopFrame(now){
  if(transition){
   const {from,to,start,side}=transition,x=clamp((now-start)/760)
@@ -288,17 +292,17 @@ function loopFrame(now){
   if(x===1){hands[side]=to;transition=null}
   frame()
  }
- if(playing) {
-  let t=percent+Math.min(.08,(now-stamp)/1000)*Number($('speed').value)/dur()
+ if(playing&&!document.hidden) {
+  let t=percent+Math.max(0,(now-stamp)/1000)*Number($('speed').value)/dur()
   if(t>=1){if(loop)t%=1;else{stop();t=1}}
   show(t)
  }
- if(dirty){render();ticks++}
+ if(dirty){render();if(playing)ticks++}
  if(now-startTime>700){
   $('fps').textContent=playing?Math.round(1000*ticks/(now-startTime))+' FPS':'Paused'
   startTime=now;ticks=0
  }
- stamp=now;requestAnimationFrame(loopFrame)
+ stamp=Math.max(stamp,now);requestAnimationFrame(loopFrame)
 }
 new ResizeObserver(()=>{dirty=true;if(autoFrame)fit()}).observe(d)
 render()

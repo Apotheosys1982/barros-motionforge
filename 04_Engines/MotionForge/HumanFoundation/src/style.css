@@ -36,3 +36,43 @@ footer{padding:4px 12px 9px}.timeline{gap:8px}.transport{display:flex;justify-co
 #handInfo{font-size:12px;color:#56595c}#axes .digit{grid-template-columns:66px 1fr 41px;font-size:12px}
 @media(min-width:681px) and (min-height:511px) and (max-height:750px){aside section,#edit{gap:7px;padding:10px 18px}aside select{height:32px}#axes .axis{height:26px}}
 .extras,.extras label{display:flex;align-items:center;gap:5px;font-size:12px}.extras{justify-content:space-between}.extras button{background:transparent;font-size:12px;padding:0}#report,#flag{font:12px/1.45 system-ui;color:#555}#flag{position:absolute;top:6px;left:10px;max-width:70%;background:#ffffffde;border:1px solid #ddd;border-radius:6px;padding:4px 8px;pointer-events:none}#report{padding-bottom:9px}
+
+/* Leave the public hosting badge its own lane. The offline app uses all rows. */
+html:has(script[data-nf-variant="public"]) body{--badge:60px}
+footer{padding-bottom:max(9px,var(--badge,0px))}
+@media(max-width:680px){
+ .controls{grid-template-columns:minmax(0,1fr) minmax(0,1.32fr) 42px}
+ .controls select{font-size:12px}
+ .now strong,.now small{min-width:0}
+ .settings #speed{width:64px}
+ .settings,.keys{flex-shrink:0}
+}
+@media(max-width:360px){
+ .keys button{width:33px}
+ .settings .picker{padding-inline:1px}
+ .settings button{width:34px}
+ .controls{gap:4px}
+}
+@media(max-height:510px){
+ body{grid-template-rows:minmax(0,1fr) auto}
+ main{grid-row:1;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) 182px}
+ footer{grid-row:2;padding-bottom:max(3px,var(--badge,0px))}
+ header{bottom:calc(65px + var(--badge,0px));padding:0 12px;border:0}
+ #fps{display:inline-block}
+ .controls{grid-template-columns:minmax(0,1fr);padding:4px 10px}
+ .controls select{margin-top:1px}
+ #inspect{height:32px}
+ .transport{flex-wrap:nowrap}
+ .now{min-width:0}
+ .toolbar,.camera{padding:0 6px;top:3px}
+ .segment button{padding-inline:6px}
+ #compare span{display:none}
+ .camera button{height:32px}
+ #views{margin:0 50px 0 82px}
+ #captions span{font-size:10px}
+}
+@media(max-height:390px){
+ html:has(script[data-nf-variant="public"]) body footer{padding-bottom:3px;padding-right:198px}
+ header{bottom:66px}
+ .now{width:0;overflow:hidden}
+}

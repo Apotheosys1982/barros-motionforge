@@ -6,7 +6,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const base='104dc01200f744a92db945e7b1c843ea50689da9'
 const read=f=>execFileSync('git',['show',base+':./'+f],{maxBuffer:8e6})
-for(const f of [...fs.readdirSync('src').filter(f=>f!=='anatomy.js').map(f=>'src/'+f),'MotionForge.mjs','Postures.json'])
+for(const f of [...fs.readdirSync('src').filter(f=>!['anatomy.js','app.js','style.css','runtime.js'].includes(f)).map(f=>'src/'+f),'MotionForge.mjs','Postures.json'])
  assert.deepEqual(read(f),fs.readFileSync(f),f)
 async function load(file){
  const code=await bundle(file,true)

@@ -1,10 +1,10 @@
 {
   "order": "MF-HUMAN-REFINEMENT-002",
-  "timestamp": "2026-12-22T21:17:45.938767+00:00",
-  "status": "Local fifth-toe study only",
-  "publicRelease": false,
-  "operatorAccepted": null,
-  "version": "operator-fifth-01",
+  "timestamp": "2026-12-22T21:23:04.487254+00:00",
+  "status": "Public engineering checkpoint. Operator approved the isolated fifth-toe result. Further anatomical review remains open.",
+  "publicRelease": true,
+  "operatorAccepted": "Fifth toe on recovered foot only",
+  "version": "0.2.0",
   "scope": {
     "base": "104dc01200f744a92db945e7b1c843ea50689da9",
     "vertices": 167092,
@@ -15,10 +15,10 @@
     "liftChecks": 16,
     "indicesAndWeightsEqual": true
   },
-  "record": "RC3 and subsequent broader trial were incorrect baselines for the requested edit. Recovered the operator-selected four-panel study and reproduced its PNG byte for byte before modifying only the fifth toes and their roots. Both captures use the original diagnostic loadedRoll settings. Contact outside the sampled poses and visual match are unqualified.",
+  "record": "Matched the selected prior render before changing the fifth toes. Preserved source and skin weights for the Studio playback update. The full lift capture uses the diagnostic loadedRoll settings. Phone hardware and complete contact behavior remain unqualified.",
   "pinned": {
     "HandProfiles.json": "9e97320918e2583a4b7f3c12698b6be97fe2f42aed1518cd43aca7827f35dd28",
-    "HumanFoundationLab.html": "478fcfbbeff52f23d8a81de4c083b215ba4ab8a132439dbf41f390a30eb2a597",
+    "HumanFoundationLab.html": "2ecfa23c800dafc5721a0ca13868a4be4657753af7ecd9148e192cf5e37ea85c",
     "MotionForge.mjs": "a358b9b6a2020e1a256daf94aee98434015d6780068b01bdf78eaa3198bf37ab",
     "Open Human Foundation.command": "f9255ee712c44199cf74d6332648ff739ff1aae08679cbfc72af78b0d6a75de6",
     "Postures.json": "64ac7f468f348982ca44fba77e806d9a5c358eccdefdc7fa759580c0cf529d72",
@@ -291,7 +291,7 @@
     "proof/refinement/unloaded.json": "d65e75fa2f0c01f4f0286dfa0d91bc2b42bff6e50fc8b3c2bb9eb5cf7efec104",
     "proof/refinement/whole-body.json": "acefb13d266ba972dd702632a708c0fe0792331e9e6f8b930b6a1825527eb5c7",
     "src/anatomy.js": "22f11982e99b03cda3b2c4fc8926da48838a1aaf03cc41cb9458a7c68ab8c8b4",
-    "src/app.js": "bdf16f57977b0e9dea2e3f4a465ba9e4e75789ccb38202574960b57f8774f1a0",
+    "src/app.js": "c6e09d558cc4160b164228e8dfca6f83d440d7fc5db6ab9522fb3bb2f86ed756",
     "src/contact.js": "a45a658ca02c2490f543df5e8d0306bf05deebd0f68684c4f4694534fa973a63",
     "src/digits.js": "0e8a8a0c50e1d9f41701fdbb130204b119394f3df2acc500d0813df53e4339d1",
     "src/export.js": "ddb6737cd99111076e9b6e2e77882c45f2d168862b3a8322336bd692ba754b27",
@@ -301,8 +301,9 @@
     "src/motion.js": "2c96825ae9823393a3cc02c068dcada94e52cfe19951396763ec979d4913f7b4",
     "src/page.html": "02b541fc79aab9e08fd91a7c7d8fcf5b53e6b6b471ba8ed6f39ce379fb0e39f0",
     "src/poses.js": "7aa9f89b40fd96b79a8301c87c2f1a44e2ce51b31f14c0df9ed227bc3743da4f",
+    "src/runtime.js": "4f94346aadedab4c40af2ce74d0bba366fe8425cb0512b9535cf38aeaa3dd51e",
     "src/sequences.js": "1b569897d31da554b9de3747544421ce36b9aa94d9c15c304af533a17b71e736",
-    "src/style.css": "95d31bf977cd1c6d9a6f6f9d5bab69a87165645f61966b2890db33cc2cb4eb4a",
+    "src/style.css": "542ce79848cbf36e9317713cb89f329573a5fab0f8d7117db5093435bcf53e6d",
     "src/whole.js": "5882f8279b52e96cd76343484b1cf99e076b8fe0c0448421466b012e9f9ec914",
     "tools/angle.mjs": "abc3020e50216d09fb036bb1d1cdaa574d274264dfad8c833bd87f65c0b77914",
     "tools/axilla-check.mjs": "454b4336582cce92ed8398e9f21c09bfb094998ecf6b34b3b531af031195a0d7",
@@ -314,7 +315,7 @@
     "tools/contact.mjs": "970a53b77dede86212e93c5a7237fac49928b8cabf37580de74d427a4ad94865",
     "tools/cylinderfit.mjs": "3762d89ce104f2a92c8b8c7821cc7449233517897aaba675e14984ba8fab7c09",
     "tools/demo.mjs": "0f8e88d05991b196e82db595239c94dd11699d090e3d8bbc413520ba7db887a1",
-    "tools/fifth-check.mjs": "6d8ec9f17a0c76a17f9ee62141f85005b0baa95119d92a635ef47dd4e01234ed",
+    "tools/fifth-check.mjs": "cb7d70d4e17a0d2a90510bdce52440eecb460ede2944fc8cbfaf3ac5bbfde839",
     "tools/fifth-pair.mjs": "195a4070acaae711d9dbba5d5257458c593952210d4522445f7a13f95168c682",
     "tools/fifth-roll.mjs": "823103b7f7a3f533924bed89916ccfa72dde1adafb075f8fa48903195a0b2ee3",
     "tools/fifth-view.mjs": "4536e77ff4db04afdfbde888b47049bc2d7434900e5c79b1f230f524c4538def",
@@ -368,5 +369,6 @@
     "tools/verify.py": "0d1afef20f9320410431b29b9cbb20702bac535064a5f22e01677843f7b4271c",
     "tools/whole-film.mjs": "dae6b195ef34192329d914fa70af53fcd91a21691914d09f05e80e13a604694f",
     "tools/wrist.mjs": "8bef16371cc9c1eae3596172d72d4050728a4a170ceb6a7d7f7236603d63bf7b"
-  }
+  },
+  "geometryCheckpoint": "4ccfe6e4cd9a25d11fd8b81a5fa814c8ebbcbcb1"
 }
