@@ -1,0 +1,337 @@
+{
+  "base": "104dc01200f744a92db945e7b1c843ea50689da9",
+  "vertices": 167092,
+  "changed": 1180,
+  "unchanged": 165912,
+  "outsideFifthAndRoot": 0,
+  "anchors": 49,
+  "liftChecks": 16,
+  "indicesAndWeightsEqual": true,
+  "results": [
+    {
+      "label": "Neutral Standing",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Walking",
+      "n": 1178,
+      "maxMm": 4.409261501319398
+    },
+    {
+      "label": "Running",
+      "n": 1178,
+      "maxMm": 4.16203206052408
+    },
+    {
+      "label": "Crouching",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Sitting",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Kneeling",
+      "n": 1178,
+      "maxMm": 4.941808223571003
+    },
+    {
+      "label": "Reaching",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Turning",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Athletic Ready Stance",
+      "n": 1178,
+      "maxMm": 4.162054154239668
+    },
+    {
+      "label": "Deep Compression",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Forward Lunge",
+      "n": 1178,
+      "maxMm": 4.47438751474764
+    },
+    {
+      "label": "Lateral Lunge",
+      "n": 1178,
+      "maxMm": 4.162001194659468
+    },
+    {
+      "label": "Jump Preparation",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Takeoff",
+      "n": 1178,
+      "maxMm": 4.442194770516798
+    },
+    {
+      "label": "Airborne Extension",
+      "n": 1178,
+      "maxMm": 4.162029545095291
+    },
+    {
+      "label": "Landing Preparation",
+      "n": 1178,
+      "maxMm": 4.267606514798752
+    },
+    {
+      "label": "Landing Compression",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Recovery",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Neutral Riding",
+      "n": 1178,
+      "maxMm": 4.162069775081134
+    },
+    {
+      "label": "Heel Side Carve",
+      "n": 1177,
+      "maxMm": 4.162071378746374
+    },
+    {
+      "label": "Toe Side Carve",
+      "n": 1176,
+      "maxMm": 4.162068300681264
+    },
+    {
+      "label": "Tuck",
+      "n": 1178,
+      "maxMm": 4.162069775081134
+    },
+    {
+      "label": "Brake",
+      "n": 1178,
+      "maxMm": 4.162067672554906
+    },
+    {
+      "label": "Pre Jump Compression",
+      "n": 1178,
+      "maxMm": 4.162069775081134
+    },
+    {
+      "label": "Takeoff Extension",
+      "n": 1178,
+      "maxMm": 4.162069775081134
+    },
+    {
+      "label": "Airborne Extension",
+      "n": 1176,
+      "maxMm": 4.162065752496041
+    },
+    {
+      "label": "Weddle",
+      "n": 1176,
+      "maxMm": 4.162070649134211
+    },
+    {
+      "label": "Indy",
+      "n": 1176,
+      "maxMm": 4.162074353558744
+    },
+    {
+      "label": "Melon",
+      "n": 1176,
+      "maxMm": 4.162095866184062
+    },
+    {
+      "label": "Stalefish",
+      "n": 1176,
+      "maxMm": 4.162076247919197
+    },
+    {
+      "label": "Trick Release",
+      "n": 1176,
+      "maxMm": 4.162079302315868
+    },
+    {
+      "label": "Landing Preparation",
+      "n": 1176,
+      "maxMm": 4.162072527384793
+    },
+    {
+      "label": "Landing Compression",
+      "n": 1178,
+      "maxMm": 4.162069775081134
+    },
+    {
+      "label": "Return To Neutral",
+      "n": 1178,
+      "maxMm": 4.162069775081134
+    },
+    {
+      "label": "Mountain",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Chair",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Warrior One",
+      "n": 1178,
+      "maxMm": 4.162025830967236
+    },
+    {
+      "label": "Warrior Two",
+      "n": 1179,
+      "maxMm": 4.162032828072201
+    },
+    {
+      "label": "Warrior Three",
+      "n": 1179,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Tree",
+      "n": 1180,
+      "maxMm": 4.162028056106935
+    },
+    {
+      "label": "Downward Facing Dog",
+      "n": 1178,
+      "maxMm": 4.162025830967236
+    },
+    {
+      "label": "Cobra",
+      "n": 1178,
+      "maxMm": 4.941849426560739
+    },
+    {
+      "label": "Seated Forward Fold",
+      "n": 1178,
+      "maxMm": 4.1620259253325385
+    },
+    {
+      "label": "Bridge",
+      "n": 1178,
+      "maxMm": 4.162025830967236
+    },
+    {
+      "label": "Wheel",
+      "n": 1178,
+      "maxMm": 4.162029518099552
+    },
+    {
+      "label": "Lotus",
+      "n": 1176,
+      "maxMm": 4.162016991375976
+    },
+    {
+      "label": "Overhead Reach",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Plank",
+      "n": 1178,
+      "maxMm": 4.903256120504499
+    },
+    {
+      "label": "Quadruped",
+      "n": 1178,
+      "maxMm": 4.959390934281485
+    },
+    {
+      "label": "Left 0",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Left 8",
+      "n": 1178,
+      "maxMm": 4.222851440574529
+    },
+    {
+      "label": "Left 17.5",
+      "n": 1178,
+      "maxMm": 4.277725824822443
+    },
+    {
+      "label": "Left 23",
+      "n": 1178,
+      "maxMm": 4.310364482292229
+    },
+    {
+      "label": "Left 29",
+      "n": 1178,
+      "maxMm": 4.346921943415754
+    },
+    {
+      "label": "Left 35",
+      "n": 1178,
+      "maxMm": 4.384911409667666
+    },
+    {
+      "label": "Left 17.5",
+      "n": 1178,
+      "maxMm": 4.277725824822443
+    },
+    {
+      "label": "Left 0",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Right 0",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    },
+    {
+      "label": "Right 8",
+      "n": 1178,
+      "maxMm": 4.222851440574529
+    },
+    {
+      "label": "Right 17.5",
+      "n": 1178,
+      "maxMm": 4.277725824822443
+    },
+    {
+      "label": "Right 23",
+      "n": 1178,
+      "maxMm": 4.310364482292229
+    },
+    {
+      "label": "Right 29",
+      "n": 1178,
+      "maxMm": 4.346921943415754
+    },
+    {
+      "label": "Right 35",
+      "n": 1178,
+      "maxMm": 4.384911409667666
+    },
+    {
+      "label": "Right 17.5",
+      "n": 1178,
+      "maxMm": 4.277725824822443
+    },
+    {
+      "label": "Right 0",
+      "n": 1178,
+      "maxMm": 4.162027674427103
+    }
+  ]
+}

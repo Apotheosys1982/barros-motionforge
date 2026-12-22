@@ -1,103 +1,24 @@
 {
   "order": "MF-HUMAN-REFINEMENT-002",
-  "timestamp": "2026-12-22T20:51:31.130092+00:00",
-  "version": "1.2.1-refinement.3",
-  "product": "BARROS MotionForge",
-  "app": "MotionForge Studio",
-  "parentRevision": "e6e71972a502bd1a847a95a0096b360ee3d7fb89",
-  "foundation": "1.2.1 with local morphology revision",
-  "status": "Local review only",
+  "timestamp": "2026-12-22T21:17:45.938767+00:00",
+  "status": "Local fifth-toe study only",
   "publicRelease": false,
   "operatorAccepted": null,
-  "productionPromotion": false,
-  "physicalPhoneAcceptance": null,
-  "postures": 49,
-  "mesh": [
-    167366,
-    334732,
-    1
-  ],
-  "handCases": 16,
-  "digitTests": 30,
-  "toeChecks": 28,
-  "sequences": 11,
-  "frames": 5711,
-  "movingMeshSamples": 283,
-  "ankles": {
-    "Left": {
-      "heel": [
-        0.000345,
-        0.001114
-      ],
-      "medial": [
-        0.000274,
-        0.000375
-      ],
-      "lateral": [
-        0.009693,
-        0.017079
-      ],
-      "floor": [
-        0,
-        1.7e-05
-      ],
-      "toeZ": [
-        -20.076336,
-        -20.076336
-      ],
-      "heelY": [
-        49,
-        136.341466
-      ]
-    },
-    "Right": {
-      "heel": [
-        0.000345,
-        0.001114
-      ],
-      "medial": [
-        0.000274,
-        0.000375
-      ],
-      "lateral": [
-        0.009693,
-        0.017079
-      ],
-      "floor": [
-        0,
-        1.7e-05
-      ],
-      "toeZ": [
-        -20.076336,
-        -20.076336
-      ],
-      "heelY": [
-        49,
-        136.341466
-      ]
-    }
+  "version": "operator-fifth-01",
+  "scope": {
+    "base": "104dc01200f744a92db945e7b1c843ea50689da9",
+    "vertices": 167092,
+    "changed": 1180,
+    "unchanged": 165912,
+    "outsideFifthAndRoot": 0,
+    "anchors": 49,
+    "liftChecks": 16,
+    "indicesAndWeightsEqual": true
   },
-  "minTransverseGapMm": 0.4148930311203003,
-  "spanningTriangles": 0,
-  "verified": [
-    "Legacy integrity-gate on scratch outputs. Historical 865-frame assertion retained separately from new films.",
-    "Offline Chrome desktop and emulated touch viewport. Pass projection parity, timeline, comparison, exports.",
-    "36 angles per side. Heel and malleolar sample residuals in mm. See lift.json and clefts.json."
-  ],
-  "inspected": [
-    "Four ankle views",
-    "Selected frames of all four new films",
-    "Whole-body sheets"
-  ],
-  "limits": [
-    "Sampled geometry. No exhaustive collision proof or validated biomechanics.",
-    "Inner prominence remains softer and raised toe transition more angular. Grip correspondence remains subjective.",
-    "No physical phone test of this build. No remote publication or recovery claim."
-  ],
-  "previousReceipt": "e6e71972a502bd1a847a95a0096b360ee3d7fb89:04_Engines/MotionForge/HumanFoundation/proof/BLACKBOX.json",
+  "record": "RC3 and subsequent broader trial were incorrect baselines for the requested edit. Recovered the operator-selected four-panel study and reproduced its PNG byte for byte before modifying only the fifth toes and their roots. Both captures use the original diagnostic loadedRoll settings. Contact outside the sampled poses and visual match are unqualified.",
   "pinned": {
     "HandProfiles.json": "9e97320918e2583a4b7f3c12698b6be97fe2f42aed1518cd43aca7827f35dd28",
-    "HumanFoundationLab.html": "7a078bd9fdf81e875ad7e387b153257195b3ec909cb7d4b9eeedb85d5b4bd029",
+    "HumanFoundationLab.html": "478fcfbbeff52f23d8a81de4c083b215ba4ab8a132439dbf41f390a30eb2a597",
     "MotionForge.mjs": "a358b9b6a2020e1a256daf94aee98434015d6780068b01bdf78eaa3198bf37ab",
     "Open Human Foundation.command": "f9255ee712c44199cf74d6332648ff739ff1aae08679cbfc72af78b0d6a75de6",
     "Postures.json": "64ac7f468f348982ca44fba77e806d9a5c358eccdefdc7fa759580c0cf529d72",
@@ -236,6 +157,13 @@
     "proof/desktop-hand.png": "65dbed760fa44566445209768382892c9738520c29f62ce764229c0b54115ac5",
     "proof/desktop.png": "141404ea56ddb792e7aee44e74c6fc4bed4fcc4ac969d848f543f99b1cab9084",
     "proof/digits.json": "cbde130ff47c1054234cb19c1954ff38ca4b93449d3d5900407322fd79fa91ec",
+    "proof/fifth/Bones.png": "0ffce35e82f48693e42f514fdc1d037576c7b696fea7c00fe0d1c2ee10729d80",
+    "proof/fifth/Forefoot.png": "f70149d4924d04b5cbba4bca59ed8164bc814303c2efa5c7634a5baa56b78a75",
+    "proof/fifth/Original.png": "2714ffd9228c898363c940dfe47d6fb56e96cfa9d16ad0cc108ca017a90231f1",
+    "proof/fifth/Pair.png": "ed2bb85cdd18ed4f6a8bd6bfa67d2cb1c68a0464435e6b353d8011b527615793",
+    "proof/fifth/Shape.png": "05ec40772b97643d290848bb2ec020e9efed500b28028b7fc85eec1f2c4caeec",
+    "proof/fifth/clefts.json": "6a7f2540d68c071a21116170c5613472554145b018535f1dbeaf54b5a152cb08",
+    "proof/fifth/scope.json": "660d19540278f7e82e2942c0fa034248d29110a0518eb6a26b235948a495889b",
     "proof/folds/rejected-weight-mask.png": "8c2ed065e9acaf7a62cd84c9755709324c559639427053c650e48faec740dff0",
     "proof/hand-ui.json": "60f51165145afe1a4799e8258c3f2edf764f4f95474ddfdbc185c9e41d1715f5",
     "proof/initial/clearance.log": "ca78f3561ff8e988e437e917f38aedaaf921bf82bc8f04299895cc0820f1b9c9",
@@ -362,14 +290,14 @@
     "proof/refinement/study-ui.json": "9f13fc58ff3ebe50e0e2169e6cedff3b3b1d1a04900eeffc0d22c22f4715feaa",
     "proof/refinement/unloaded.json": "d65e75fa2f0c01f4f0286dfa0d91bc2b42bff6e50fc8b3c2bb9eb5cf7efec104",
     "proof/refinement/whole-body.json": "acefb13d266ba972dd702632a708c0fe0792331e9e6f8b930b6a1825527eb5c7",
-    "src/anatomy.js": "e7a97345be18aec6c573d71aba172800c54a542edfe8def36b82ac774e6d8176",
+    "src/anatomy.js": "22f11982e99b03cda3b2c4fc8926da48838a1aaf03cc41cb9458a7c68ab8c8b4",
     "src/app.js": "bdf16f57977b0e9dea2e3f4a465ba9e4e75789ccb38202574960b57f8774f1a0",
     "src/contact.js": "a45a658ca02c2490f543df5e8d0306bf05deebd0f68684c4f4694534fa973a63",
     "src/digits.js": "0e8a8a0c50e1d9f41701fdbb130204b119394f3df2acc500d0813df53e4339d1",
     "src/export.js": "ddb6737cd99111076e9b6e2e77882c45f2d168862b3a8322336bd692ba754b27",
     "src/feet.js": "d07ed38e0540faf57f7a4bd423ba902180e83096e57abb220e06b028e2ca8f06",
     "src/ink.js": "ede1765421c225b0e01167356d80a012080b6d1d12e309bde02358e00874c5bc",
-    "src/morphology.js": "cc19f377870629d10c24f260895dd57efb33399b760cd5ee09aaf1d68042cf66",
+    "src/morphology.js": "e71e6681ca655460973c97e2d01e2786b354e6ebf719a91bbe51439c9bf2f746",
     "src/motion.js": "2c96825ae9823393a3cc02c068dcada94e52cfe19951396763ec979d4913f7b4",
     "src/page.html": "02b541fc79aab9e08fd91a7c7d8fcf5b53e6b6b471ba8ed6f39ce379fb0e39f0",
     "src/poses.js": "7aa9f89b40fd96b79a8301c87c2f1a44e2ce51b31f14c0df9ed227bc3743da4f",
@@ -386,6 +314,10 @@
     "tools/contact.mjs": "970a53b77dede86212e93c5a7237fac49928b8cabf37580de74d427a4ad94865",
     "tools/cylinderfit.mjs": "3762d89ce104f2a92c8b8c7821cc7449233517897aaba675e14984ba8fab7c09",
     "tools/demo.mjs": "0f8e88d05991b196e82db595239c94dd11699d090e3d8bbc413520ba7db887a1",
+    "tools/fifth-check.mjs": "6d8ec9f17a0c76a17f9ee62141f85005b0baa95119d92a635ef47dd4e01234ed",
+    "tools/fifth-pair.mjs": "195a4070acaae711d9dbba5d5257458c593952210d4522445f7a13f95168c682",
+    "tools/fifth-roll.mjs": "823103b7f7a3f533924bed89916ccfa72dde1adafb075f8fa48903195a0b2ee3",
+    "tools/fifth-view.mjs": "4536e77ff4db04afdfbde888b47049bc2d7434900e5c79b1f230f524c4538def",
     "tools/film-border.py": "8316827d92d015179b253b38b1a8f8064a238927f1a9432eb6a5d6363e1161a6",
     "tools/final-check.sh": "ef2b2ebf9addd462a52bbc308b64ed951c0ba52788f1b1c33cf66a50c4460783",
     "tools/fingers.mjs": "4b42e50fb5c8df011bea500de20e9a6530dbe8b1e8a0cf52964e89c24ec43e36",
