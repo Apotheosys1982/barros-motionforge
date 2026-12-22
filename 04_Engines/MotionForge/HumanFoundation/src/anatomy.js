@@ -296,6 +296,8 @@ export function body(){
   wt.fill(0,4*i,4*i+4)
   weights.sort((a,b)=>b[1]-a[1]).forEach(([k,v],j)=>{ids[4*i+j]=keys.indexOf(side+k);wt[4*i+j]=v})
  }
+ // Bind the compressible outer pads to the same branches as the toes.
+ const outerPads={Left:[],Right:[]}
  // Independent toe skin. Separate the surface branches distal to the metatarsal pad.
  for(let i=0;i<count;i++){
   if(smooth[3*i+1]>.069||smooth[3*i+2]<.093)continue
@@ -306,6 +308,10 @@ export function body(){
   smooth[3*i]+=sign*shift*.001
   const [name,,z,l]=toes[index]
   const t=smooth[3*i+2]-z
+  if(index>=2&&t>0&&smooth[3*i+1]<.037){
+   const fade=ease(t-.011,.011)*ease(.026-smooth[3*i+1],.011)
+   if(fade)outerPads[side].push([3*i,fade])
+  }
   // Round the convex transition on the extended upper surface. Keep
   // the plantar weight window short so that the underside can remain planted.
   const dorsal=ease(smooth[3*i+1]-.016,.008)
@@ -466,6 +472,18 @@ export function body(){
   relax(saddleZone,12,.62)
   // Round the dorsal break at toe extension while leaving bearing pads fixed.
   relax(toeWeb,15,.55)
+  // During roll, compress the underside of a loaded pad progressively,
+  // then taper displacement toward the upper surface. Leave unloaded toes,
+  // joint transforms and board contacts alone. Maximum flattening 1.35 mm.
+  if(!state.board)for(const side of ['Left','Right']){
+   const h=state.nodes[side+'Heel'].p.y
+   const amount=ease(h-.087,.038)*.00135
+   if(!amount)continue
+   for(const [j,fade] of outerPads[side]){
+    const y=pos.array[j+1]
+    if(y>0&&y<.018)pos.array[j+1]-=Math.min(y,amount*fade*ease(.009-y,.009))
+   }
+  }
   // Distribute axial rotation along the forearm, retaining a rigid distal frame.
   for(const [key,verts] of Object.entries(cuffs)){
    const wrist=state.nodes[key],elbow=state.nodes[wrist.parent]
