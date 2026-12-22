@@ -4,7 +4,7 @@
   "version": "0.2.1",
   "status": "Public GitHub engineering checkpoint. Visual acceptance pending.",
   "publicRelease": true,
-  "netlifyDeployed": false,
+  "netlifyDeployed": true,
   "operatorAccepted": null,
   "previousHTML": "4633b271f2bd8d49e6b91192782497a0d435b948eec8d6f1ca993355af2df6dd",
   "referenceSHA256": "aa297c9e890944e2f94b7aca81fe11199203826562ba871386e9fe0a2699d0c4",
@@ -81,7 +81,7 @@
     "04_Engines/MotionForge/HumanFoundation/docs/recovery.md": "70ff2d30f3fcac30c8ad9bfa3c7c46b9e376c6ef9784704960d3db36ae6fa28b",
     "04_Engines/MotionForge/HumanFoundation/docs/review.md": "0c3d7ab7b457bffb7f894831d72233932ca185f20d91812d10d7dc743b8cfc69",
     "04_Engines/MotionForge/HumanFoundation/proof/Athletic.png": "9e7439f9627833fe58ba519b8cb9ba952478047bb859c9430234f8b930ea38ec",
-    "04_Engines/MotionForge/HumanFoundation/proof/BLACKBOX.json": "b48d69cab42e3603f2ce1f225460e56453c4179cba3455749fed557b9b4600c5",
+    "04_Engines/MotionForge/HumanFoundation/proof/BLACKBOX.json": "dbf64bdb98e1bb07942c7fe7c6f58ad10c4d68e112094e475261411348f13de8",
     "04_Engines/MotionForge/HumanFoundation/proof/C01/0--90.png": "0f591e37a5863842f00d29091ca5e0b777c38c55feae398ec16e593490f37510",
     "04_Engines/MotionForge/HumanFoundation/proof/C01/0-0.png": "639632607dfdac2e21fc6cafc9877cc2091657e594bdd77c1b52f6b87e628054",
     "04_Engines/MotionForge/HumanFoundation/proof/C01/0-143.png": "924da3c53164d42a1d6b1cac5e1294873ae3c9eac4439b38ff2cf2f1bc503f8f",
@@ -302,7 +302,7 @@
     "04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Foot-check.png": "c1b00cbf05562d42818593cc7d1b4e314c389daf5150f17e1075f3eeeabe9be6",
     "04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Foot-deltas.json": "9a323767752a1efb87d636a040578d9a209df533c783ced53ed1266f9733b1ce",
     "04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Foot.png": "e956716b6cc2e190ff9a4d25a06304e9d302cb156c2fa31d804d0af55136e283",
-    "04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Review.md": "1de73ef521dd6efdf5b796168121f9ab6cff51cfc8032ce02a50d0b841ed1176",
+    "04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Review.md": "b10a46ccc58996cb077f531787f2f27d96021600c4c80db0a928ddac3a37294b",
     "04_Engines/MotionForge/HumanFoundation/proof/reconstruction/candidate.json": "080f9b1ee9722304d2c967da3b7658f672bdee8780f6376e3b2706894ffdfb97",
     "04_Engines/MotionForge/HumanFoundation/proof/reconstruction/film.json": "33b81cd1b115c6f5488f2aa36cd96cd51dd8975eb33de385f58b7592a9994f78",
     "04_Engines/MotionForge/HumanFoundation/proof/reconstruction/foot.status": "42b9feb44192073a87eaef7edfe5ec905ba8af2b5b0ca30d6be22f8e9ab3ace2",
@@ -455,9 +455,9 @@
     "AGENTS.md": "e466166cb4d4731769b0430b845b4b9ddd470a76adabf6363a2e9085949e08e8",
     "ARCHITECTURE.md": "0df5c22e4aa54e691a71d369aec4666f90fdd5de42c55df002a962068f7a8a74",
     "CAPABILITIES.md": "c06a48c70cbb8a02c09077e7dd3fe333b5cb03ddb00e1acfb16071f895467927",
-    "CHANGELOG.md": "766eddf2ce090f37629306ce70933fc2c68d0e458dd959d8f5f1478c63fb2404",
+    "CHANGELOG.md": "bcdb9597e0455d9f6165d33a5c5243087846bfbd2fc8ee876b28e529ddc14307",
     "QUICKSTART.md": "340a23687ac23996a38e3c8afedeb7d64e684d5a792ca1a7e9a9d6c7302a22bd",
-    "README.md": "c06efd8ae17853ac5b6fa7a43251a2925b80cfb76173cb0a5b83d905ac59fed1",
+    "README.md": "3c1ed86c392df9ad5a6c7578fcd57560435963041487762f16110d67953805e9",
     "docs/MF-Human-1.2.1-recovery.json": "08d2cb8217acd90af6f64dbe9fe9ae86912da07e7630a3d659b2a4102f3e9813",
     "docs/Preservation.md": "adb59539e656538eaed6b305037aa5d18dd9c57ca8c03b23d83b2bcb01e7bb7e",
     "docs/badges/architecture.svg": "0946b438c9c454ad0cc846ea5b388d43cf4bddd347d888938b5862fd28318018",
@@ -480,5 +480,12 @@
     "tools/smoke.mjs": "aad4849baefeab5461483189efeedce1f134f435418c1d8665a874bb2a638ff5"
   },
   "previousTag": "v0.2.0",
-  "record": "GitHub engineering checkpoint. Identical executable to the last local reconstruction. Hosted Studio remains at v0.2.0."
+  "record": "Operator requested production deployment of GitHub v0.2.1. Live Studio and offline application now match. Visual acceptance pending.",
+  "deployment": {
+    "url": "https://barros-motionforge.netlify.app/",
+    "id": "6b2af4b83168eb980d6d23f9",
+    "publishedAt": "2026-12-22T22:07:54.538Z",
+    "source": "0295d830f05f6442a2556b22e7b23bc6d630c85a",
+    "verification": "Live application CSS, markup and script match the packaged build. Chrome desktop and touch emulation loaded 49 poses and 113 landmarks and switched all three passes."
+  }
 }

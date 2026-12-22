@@ -1,6 +1,6 @@
 # MotionForge Studio • Foot reconstruction
 
-GitHub engineering checkpoint v0.2.1 for MF-HUMAN-REFINEMENT-002. The operator selected the six-panel foot sheet as the shape specification and rejected the independent pinky extension shown in Photo 2. Photo 1 matches the original sheet by SHA-256. The immediate prior build is preserved under proof/preClearance. The previous clearance measurements are retained there. The deployed Studio remains at v0.2.0. Visual acceptance remains open.
+GitHub engineering checkpoint v0.2.1 for MF-HUMAN-REFINEMENT-002. The operator selected the six-panel foot sheet as the shape specification and rejected the independent pinky extension shown in Photo 2. Photo 1 matches the original sheet by SHA-256. The immediate prior build is preserved under proof/preClearance. The previous clearance measurements are retained there. At the initial checkpoint the site ran v0.2.0. The subsequent production deployment brought the site to v0.2.1. Visual acceptance remains open.
 
 ## Geometry and movement
 

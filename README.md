@@ -12,13 +12,14 @@ Inspect human movement, pose an articulated rig and compare silhouette, structur
 
 ## What’s new in MotionForge Studio v0.2.1
 
+- [Open MotionForge Studio v0.2.1](https://barros-motionforge.netlify.app/) in your browser or download the same build for offline use.
 - Both feet have new toe shapes, a smoother outer forefoot and a revised transition from heel to ankle.
 - Each toe bends under load. Raising the pinky alone now moves it outward to clear the fourth toe.
-- All 49 poses remain available. In the offline build, select a foot under Joint controls, choose the fifth toe’s base joint and adjust its first axis. Switch between Structural and Skeletal to inspect the same pose.
+- All 49 poses remain available. To try the new movement, select a foot under Joint controls, choose the fifth toe’s base joint and adjust its first axis. Switch between Structural and Skeletal to inspect the same pose.
 
 **[Download the v0.2.1 offline Studio](https://github.com/Apotheosys1982/barros-motionforge/releases/download/v0.2.1/HumanFoundationLab.html)** · [Watch the eight-second demonstration](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Articulation.mp4) · [Release notes](CHANGELOG.md)
 
-The Open Studio badge launches the hosted v0.2.0. This GitHub build is an engineering checkpoint pending visual acceptance.
+The live app and offline download share the same application code. Visual acceptance and physical iPhone performance testing remain open.
 
 | Whole foot · six views | Independent fifth-toe movement |
 | --- | --- |

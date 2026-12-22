@@ -4,7 +4,7 @@
   "version": "0.2.1",
   "status": "Public GitHub engineering checkpoint. Visual acceptance pending.",
   "publicRelease": true,
-  "netlifyDeployed": false,
+  "netlifyDeployed": true,
   "operatorAccepted": null,
   "previousHTML": "4633b271f2bd8d49e6b91192782497a0d435b948eec8d6f1ca993355af2df6dd",
   "referenceSHA256": "aa297c9e890944e2f94b7aca81fe11199203826562ba871386e9fe0a2699d0c4",
@@ -123,7 +123,7 @@
     "proof/refinement/clefts.json": "15e0f472be5540dfffc0179419fc1e0d67ac5605ee8b718c02785b9795d514e1",
     "proof/refinement/contacts.json": "9a292865209561eec8345f31bf21057812577341ca9909db68eee4ec9de03b36",
     "proof/roll/contacts.json": "29fbfe412fcd2d4e305e7a89470dd8d8e12d74aa7101baeedd0e5039af19b240",
-    "proof/reconstruction/Review.md": "1de73ef521dd6efdf5b796168121f9ab6cff51cfc8032ce02a50d0b841ed1176",
+    "proof/reconstruction/Review.md": "b10a46ccc58996cb077f531787f2f27d96021600c4c80db0a928ddac3a37294b",
     "proof/reconstruction/Articulation.mp4": "eec00b80242bea42172f887989fd18db8a2428d7bcbf75979b0250aca857a63e",
     "proof/reconstruction/Comparison.png": "4ac9775d13d58a91cb9350fa9affbd4671298a491c3624577c8e6f56871c9142",
     "proof/reconstruction/reference.sha256": "18621eb91e0fa47128be4b6f65635555cfa7d7607825a4a0c5a94227914089e3",
@@ -134,5 +134,12 @@
     "proof/reconstruction/ui.status": "25067544f5329eb5934d226bba0ec689877e98fc613b3a011b7dcea449220bd5",
     "proof/reconstruction/foot.status": "42b9feb44192073a87eaef7edfe5ec905ba8af2b5b0ca30d6be22f8e9ab3ace2",
     "proof/reconstruction/numeric.status": "a0f0fadb135644c027ca06a450228c1dfba754a0c59a92265827be2f02ae3c34"
+  },
+  "deployment": {
+    "url": "https://barros-motionforge.netlify.app/",
+    "id": "6b2af4b83168eb980d6d23f9",
+    "publishedAt": "2026-12-22T22:07:54.538Z",
+    "source": "0295d830f05f6442a2556b22e7b23bc6d630c85a",
+    "verification": "Live application CSS, markup and script match the packaged build. Chrome desktop and touch emulation loaded 49 poses and 113 landmarks and switched all three passes."
   }
 }

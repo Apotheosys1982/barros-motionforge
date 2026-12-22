@@ -2,13 +2,14 @@
 
 ## What’s new in MotionForge Studio v0.2.1
 
+- [Open MotionForge Studio v0.2.1](https://barros-motionforge.netlify.app/) in your browser or download the same build for offline use.
 - Both feet have new toe shapes, a smoother outer forefoot and a revised transition from heel to ankle.
 - Each toe bends under load. Raising the pinky alone now moves it outward to clear the fourth toe.
-- All 49 poses remain available. In the offline build, select a foot under Joint controls, choose the fifth toe’s base joint and adjust its first axis. Switch between Structural and Skeletal to inspect the same pose.
+- All 49 poses remain available. To try the new movement, select a foot under Joint controls, choose the fifth toe’s base joint and adjust its first axis. Switch between Structural and Skeletal to inspect the same pose.
 
 [Six-view study](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Foot.png) · [Clearance](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Clearance.png) · [Motion](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Articulation.mp4) · [Verification](04_Engines/MotionForge/HumanFoundation/proof/BLACKBOX.json)
 
-The 49 posture and 28 toe-joint checks passed. Sampled fourth and fifth toe clearance was at least 1.55 mm on both sides. The [review](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Review.md) describes the test limits. The hosted build remains at v0.2.0 and visual acceptance is pending.
+The 49 posture and 28 toe-joint checks passed. Sampled fourth and fifth toe clearance was at least 1.55 mm on both sides. The [review](04_Engines/MotionForge/HumanFoundation/proof/reconstruction/Review.md) describes the test limits. The production deployment passed desktop and touch-emulated Chrome checks. Visual acceptance and physical iPhone performance testing remain open.
 
 ## MotionForge Studio v0.2.0
 
