@@ -502,9 +502,9 @@
     "AGENTS.md": "ca5820343cfe23a8ce901444aaab5ffd2d4f1ac9c1e6ce1bd4a2c12e971a9fd2",
     "ARCHITECTURE.md": "f34e35216a1c01441d9552a0efeb29a74f46be1b79457283841a167466b102ee",
     "CAPABILITIES.md": "2171033fe7e5fd4f8c9818cbddfbd08e9d0744c625f8905a0a9e4c205734e901",
-    "CHANGELOG.md": "2ca82b8c0b50039f072000fc8b51b5145b490f603bf57487bb9d0304ea7b4035",
+    "CHANGELOG.md": "bff018bd09b8933db7fed70d0550fd0732af4622360880996aa35e081cc1a1a3",
     "QUICKSTART.md": "829b35cabffe900b25a8b1347d4c0475b2793a2df7f4f6c89cab35f3252ea206",
-    "README.md": "e595f1cbe61f307100c0c49b0c126af58fcdb3b7f8102553fbf6c6ea00a691b3",
+    "README.md": "76bac5ac001a827584f506d48947452306561fcc4de7ae2c80883f5f59ef3224",
     "docs/MF-Human-1.2.1-recovery.json": "08d2cb8217acd90af6f64dbe9fe9ae86912da07e7630a3d659b2a4102f3e9813",
     "docs/Preservation.md": "adb59539e656538eaed6b305037aa5d18dd9c57ca8c03b23d83b2bcb01e7bb7e",
     "docs/badges/architecture.svg": "ebd32ccfcc7138053ca5957dccfa4d84abfae046ec0f03e34529b2a0b69c6a3e",
@@ -523,7 +523,12 @@
     "tools/captures.mjs": "1b62119196aac970e6321fe27a18f19a2591d94c646c3ee9c68bd5ee763a3f7e",
     "tools/integrity.py": "37837ffd38b39fe01df9ac9e6ff5661313c848643cec1d3f2174f33cfd697043",
     "tools/release-notes.py": "d574b549726d9c2679d43bb67f515ad56bd26c909227719faac8d5079ea37d2c",
-    "tools/site.mjs": "1cd846f17d4b5357b66f39d4cf5f841ab9d81e48c333f9226be7675b48652ec5",
+    "tools/site.mjs": "2f62b06be4141241d6b84268824e7704b2fbbe55841fadf7869b49f2829a586d",
     "tools/smoke.mjs": "a8ea64cc2a886cce26bf0f407b4ab7922fc73de2a535b9355a8ebe295a4d7dae"
+  },
+  "websiteUpdate": {
+    "id": "6b2c1a41f512b35657464c85",
+    "change": "Manifest Content-Type only. The application and artwork hashes match the preceding deployment.",
+    "verified": "Live desktop and touch emulation, 49 poses, 113 landmarks, four passes and jump. Physical device pending."
   }
 }

@@ -12,6 +12,7 @@ Pose a human rig, compare movement timing and inspect how estimated muscle activ
 
 ## What’s new in MotionForge Studio v0.3.0
 
+- **Save Studio to your Home Screen.** The hosted app now serves the install manifest with its proper content type. The Studio icon, shared preview and movement studies are unchanged.
 - [Play the countermovement jump](https://barros-motionforge.netlify.app/?study=jump). Compare it with Athletic Compression in the same camera or switch timing feedback off in Details.
 - Inspect estimated activation, relative length, velocity and elastic response in the new grayscale Muscular pass. Try the biceps curl and landing recovery under Muscle studies.
 - Reverse playback and scrub the three new studies. The original 49 poses and eight movement studies remain available. Fresh regression checks now reject stale evidence and propagate individual failures.
