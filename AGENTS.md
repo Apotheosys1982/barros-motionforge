@@ -13,3 +13,7 @@ Keep three centered, locally stored ShieldCN badges and their generation URLs in
 ## MF-SSC-001
 
 Use npm test for a new run. The original preflight ID list is comparison input. Never certify a build with historical proof alone. Check the three new studies, controls and movement timing against the [study guide](04_Engines/MotionForge/HumanFoundation/docs/Musculotendon.md). Check desktop, emulated touch and physical phone separately. Publish the same checkpoint and site only with operator direction. Refresh the matching VoiceForge evidence after publication.
+
+## Public presentation
+
+Apply the [Surface v0.1.0 presentation gate](https://github.com/Apotheosys1982/barros-surface/blob/main/PRESENTATION.md) before closing any public release. Verify the linked demo, desktop and mobile task, installed identity, server-delivered social preview and GitHub presentation. Run the Surface negative controls and compare live bytes against the approved build. Preserve runtime ownership and private boundaries.

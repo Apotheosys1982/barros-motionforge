@@ -17,7 +17,7 @@ const output=html.replace(/<title>.*?<\/title><link rel="icon" href="data:,">/,(
 assert(output.includes(head)&&output.slice(output.indexOf('<style>'))===html.slice(html.indexOf('<style>')))
 const sizes=[32,180,192,512]
 const allowed=['motionforge.png',...sizes.map(s=>'icon-'+s+'.png')]
-const permitted=[...allowed,'_headers','site.webmanifest','robots.txt','sitemap.xml','index.html']
+const permitted=[...allowed,...fs.readdirSync('presentation/files'),'_headers','site.webmanifest','robots.txt','sitemap.xml','index.html']
 fs.mkdirSync('dist',{recursive:true})
 for(const f of fs.readdirSync('dist'))assert(permitted.includes(f)&&fs.lstatSync('dist/'+f).isFile(),f)
 for(const f of allowed)fs.copyFileSync('public/'+f,'dist/'+f)
@@ -27,3 +27,5 @@ fs.writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\nSitemap: '+url+'sit
 fs.writeFileSync('dist/sitemap.xml','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+url+'</loc></url></urlset>')
 fs.writeFileSync('dist/_headers','/*\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Content-Type-Options: nosniff\n  Cache-Control: public, max-age=0, must-revalidate\n/site.webmanifest\n  Content-Type: application/manifest+json; charset=utf-8\n')
 console.log('Verified original CSS and body. Allowlisted',permitted.length,'deployment files.')
+import presentPublicIdentity from "../presentation/install.mjs";
+presentPublicIdentity("dist");

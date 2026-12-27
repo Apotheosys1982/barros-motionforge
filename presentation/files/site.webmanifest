@@ -1,0 +1,30 @@
+{
+  "name": "BARROS MotionForge Studio",
+  "short_name": "MotionForge",
+  "id": "/",
+  "scope": "/",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0B513B",
+  "background_color": "#F5F7F4",
+  "icons": [
+    {
+      "src": "https://barros-motionforge.netlify.app/barros-192-00c32e94c1.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://barros-motionforge.netlify.app/barros-512-cb79879772.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "https://barros-motionforge.netlify.app/barros-512-cb79879772.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -59,3 +59,9 @@ All figures are lab captures. The header uses the Running anchor with the same c
 This public repository preserves Human Foundation 1.2.1, including the Studio source, tests and engineering evidence. [Recover the release](QUICKSTART.md) without a GitHub account or [review the visibility correction](docs/Preservation.md). Anatomy and physical iPhone acceptance remain open.
 
 [Capabilities](CAPABILITIES.md) · [Changes](CHANGELOG.md) · [Evidence](BLACKBOX.json) · [Handoff](AGENTS.md)
+
+## Public presentation
+
+[Open MotionForge](https://barros-motionforge.netlify.app/) · [Install identity and release notes](presentation/RELEASE.md)
+
+[![Public preview for MotionForge](presentation/files/barros-card-00b4da200a.jpg)](https://barros-motionforge.netlify.app/)
