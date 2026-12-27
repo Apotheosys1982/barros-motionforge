@@ -7,9 +7,10 @@
   "publicRelease": true,
   "netlifyDeployed": true,
   "deployment": {
-    "id": "6b2af98c82f15855f0873219",
-    "url": "https://barros-motionforge.netlify.app/?study=jump",
-    "verification": "Matched inline application and styles, production smoke check and Chrome 390 x 844 touch emulation with play and pause."
+    "id": "6b3058b242bcb4fe444ec54c",
+    "url": "https://barros-motionforge.netlify.app/",
+    "verification": "BRS-SURFACE-PRESENTATION-003. Production HTML and 14 files matched. Chrome desktop and touch emulation exercised all four modes and the jump study with hash-verified asset caching.",
+    "sourceRevision": "7025ce8cda93c7f8b876bd61ba4b76be1570035e"
   },
   "operatorAccepted": null,
   "offlineHtmlSha256": "339716f28a4846bbddddb5d798ac8d4745889fdf5a8a7d09969560966aca1fa5",
@@ -499,12 +500,12 @@
     "04_Engines/WorldForge/package-lock.json": "ce18d9c1d18a7f7c46cc8f9cb832a0e880deaeb204a0285637436133b9819076",
     "04_Engines/WorldForge/package.json": "02701381a378e1507d454af67c1a36698e7b21695727852df43bd4892dff3d42",
     "08_EngineeringKnowledge/motionforge-character-contract.md": "05fafaa8ef468655e6c0107d5d75c7d4f101d96ec4a2c7c5851ba0fb99074ace",
-    "AGENTS.md": "ca5820343cfe23a8ce901444aaab5ffd2d4f1ac9c1e6ce1bd4a2c12e971a9fd2",
+    "AGENTS.md": "48aacc76d6c77c20fdb83627f0c3d5da1b260fa55b9681c89288b2c7b7cfa0db",
     "ARCHITECTURE.md": "f34e35216a1c01441d9552a0efeb29a74f46be1b79457283841a167466b102ee",
     "CAPABILITIES.md": "2171033fe7e5fd4f8c9818cbddfbd08e9d0744c625f8905a0a9e4c205734e901",
-    "CHANGELOG.md": "bff018bd09b8933db7fed70d0550fd0732af4622360880996aa35e081cc1a1a3",
+    "CHANGELOG.md": "61b76b7c5b8441462c5d14c6cc61f73a3704cb42abac41d28b99b9f1aac45b57",
     "QUICKSTART.md": "829b35cabffe900b25a8b1347d4c0475b2793a2df7f4f6c89cab35f3252ea206",
-    "README.md": "76bac5ac001a827584f506d48947452306561fcc4de7ae2c80883f5f59ef3224",
+    "README.md": "8a189632f9ec97c1417791f203ee53e122ca0e25741c7faa72832609ceca0de8",
     "docs/MF-Human-1.2.1-recovery.json": "08d2cb8217acd90af6f64dbe9fe9ae86912da07e7630a3d659b2a4102f3e9813",
     "docs/Preservation.md": "adb59539e656538eaed6b305037aa5d18dd9c57ca8c03b23d83b2bcb01e7bb7e",
     "docs/badges/architecture.svg": "ebd32ccfcc7138053ca5957dccfa4d84abfae046ec0f03e34529b2a0b69c6a3e",
@@ -523,12 +524,27 @@
     "tools/captures.mjs": "1b62119196aac970e6321fe27a18f19a2591d94c646c3ee9c68bd5ee763a3f7e",
     "tools/integrity.py": "37837ffd38b39fe01df9ac9e6ff5661313c848643cec1d3f2174f33cfd697043",
     "tools/release-notes.py": "d574b549726d9c2679d43bb67f515ad56bd26c909227719faac8d5079ea37d2c",
-    "tools/site.mjs": "2f62b06be4141241d6b84268824e7704b2fbbe55841fadf7869b49f2829a586d",
-    "tools/smoke.mjs": "a8ea64cc2a886cce26bf0f407b4ab7922fc73de2a535b9355a8ebe295a4d7dae"
+    "tools/site.mjs": "24f426ec2e077e80a3506e08a8dafc36423825a60b08665f7152f573f744a6a2",
+    "tools/smoke.mjs": "a8ea64cc2a886cce26bf0f407b4ab7922fc73de2a535b9355a8ebe295a4d7dae",
+    "presentation/RELEASE.md": "db2fbdb6a50b70dbbe88efa3fbe60ce11bc51a700bfdba58329407aa7451c257",
+    "presentation/symbol.svg": "3b25bb7bfb2e53d83cc60c00e729ea7bd3b39c30ad0bab84ab941a8ca996002d",
+    "presentation/install.mjs": "0a3f30fbe11055fc2a1150b581ec840e59d397aaa8cb9aa62d4a18e755ce2dc3",
+    "presentation/head.html": "5fd4323aa53cec29bb3abcfc4811e6132a5731528249416b8572f092e1dc9807",
+    "presentation/files/barros-512-cb79879772.png": "cb79879772ed566f91aadc0a18351141d3ccb138f47630cd0b788fae45789d50",
+    "presentation/files/barros-32-d564191436.png": "d564191436d85414ae7d1de635876c9883bf3778fe922d5db1581cbe7f7ce777",
+    "presentation/files/barros-192-00c32e94c1.png": "00c32e94c12b46f113381defdf4f3a5d4a21ed8f429cba36c1c0825b4fa2ecc3",
+    "presentation/files/site.webmanifest": "8f8da8905224b6691595925c8a762a1a3e73a4228faded0fd70f01661ae4b3b7",
+    "presentation/files/barros-180-33894f6056.png": "33894f605618db792c86e0fd810fb4f0fa2f8eda8b862c6f4db5dea3b8234d9e",
+    "presentation/files/barros-card-00b4da200a.jpg": "00b4da200af3f45a31531970483b957b9b90cf6b198e1296b0dddbcbbb7484de"
   },
   "websiteUpdate": {
     "id": "6b2c1a41f512b35657464c85",
     "change": "Manifest Content-Type only. The application and artwork hashes match the preceding deployment.",
     "verified": "Live desktop and touch emulation, 49 poses, 113 landmarks, four passes and jump. Physical device pending."
+  },
+  "priorSiteDeployment": {
+    "id": "6b2af98c82f15855f0873219",
+    "url": "https://barros-motionforge.netlify.app/?study=jump",
+    "verification": "Matched inline application and styles, production smoke check and Chrome 390 x 844 touch emulation with play and pause."
   }
 }
