@@ -3,7 +3,7 @@
 ## What’s new in MotionForge Studio v0.3.0
 
 - **Preview Studio before opening it.** The linked demo has a new movement icon and a dedicated BARROS sharing card. The player and studies are unchanged. Phone layouts were tested in emulation.
-- **Save Studio to your Home Screen.** The hosted app now serves the install manifest with its proper content type. The Studio icon, shared preview and movement studies are unchanged.
+- **Save Studio to your Home Screen.** The hosted app now serves the install manifest with its proper content type. The same route opens the existing movement studies.
 - [Play the countermovement jump](https://barros-motionforge.netlify.app/?study=jump). Compare it with Athletic Compression in the same camera or switch timing feedback off in Details.
 - Inspect estimated activation, relative length, velocity and elastic response in the new grayscale Muscular pass. Try the biceps curl and landing recovery under Muscle studies.
 - Reverse playback and scrub the three new studies. The original 49 poses and eight movement studies remain available. Fresh regression checks now reject stale evidence and propagate individual failures.
